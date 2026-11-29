@@ -3688,7 +3688,7 @@
   .cal-veil.on { opacity: 1; pointer-events: auto; background: rgba(0,0,0,0.64); -webkit-backdrop-filter: blur(10px) saturate(1.1); backdrop-filter: blur(10px) saturate(1.1);
     transition: opacity .2s ease-out, -webkit-backdrop-filter .28s ease-out, backdrop-filter .28s ease-out, background .2s ease-out; }
   .cal-pop { position: fixed; z-index: 2147482601; left: 50%; top: 50%; width: min(340px, calc(100vw - 48px)); max-height: calc(100vh - 64px); overflow-y: auto; box-sizing: border-box;
-    padding: 24px; border-radius: 28px; isolation: isolate; color: #fff; text-align: left; touch-action: none;
+    padding: 24px; border-radius: 28px; isolation: isolate; color: #fff; text-align: left; touch-action: pan-y; overscroll-behavior: contain;
     background: linear-gradient(180deg, rgba(14,14,18,0.46), rgba(14,14,18,0.58)),
                 linear-gradient(140deg, rgba(255,255,255,0.20) 0%, rgba(255,255,255,0.06) 42%, rgba(255,255,255,0.03) 60%, rgba(255,255,255,0.12) 100%);
     -webkit-backdrop-filter: blur(0px) saturate(1) brightness(1); backdrop-filter: blur(0px) saturate(1) brightness(1);
@@ -6356,7 +6356,7 @@ Lord you are Holy, Holy, Holy</p>
   (function () {
     var seedsEl = document.getElementById('dv-seeds');
     if (!seedsEl) return;
-    var busy = false, coolUntil = 0, below = false, touchY = null, pulling = false;
+    var busy = false, coolUntil = 0, below = false, touchY = null, pulling = false, inCal = false;
     function seedsTop() { return seedsEl.offsetTop; }
     /* section 3, the 2027 calendar (29 Nov, Emmanuel: 'one scroll should take you to section 3') */
     var calEl = document.getElementById('dv-cal');
@@ -6523,6 +6523,9 @@ Lord you are Holy, Holy, Holy</p>
       var ct0 = calTop();
       if (pulling || top0 < st - 1 || (top0 <= st + 1 && dy < 0) || (top0 < ct0 - 1 && dy > 0) || (top0 >= ct0 - 1 && top0 <= ct0 + 1 && dy < 0)) {
         if (e.cancelable) e.preventDefault();
+        /* 29 Nov: past the dove, the first 8px of a touch move nothing — a finger resting on a date always drifts a pixel or
+           two, and that drift was nudging the page and cancelling the hold */
+        if (!pulling && top0 >= st - 1 && Math.abs(dy) < 8) return;
         pulling = true; pullDy = dy;
         var H = scroller.clientHeight;
         if (top0 < st - 1) {
@@ -6553,6 +6556,7 @@ Lord you are Holy, Holy, Holy</p>
     window.addEventListener('keydown', function (e) {
       if (off() || /INPUT|TEXTAREA/.test((e.target && e.target.tagName) || '')) return;
       var k = e.key;
+      if (k === ' ' && e.target && e.target.closest && e.target.closest('button, a, [role="button"], summary, select')) return;   /* 29 Nov: Space on a focused project opens it; it had started jumping to the calendar */
       if (k === 'ArrowDown' || k === 'PageDown' || k === ' ') intent(1, e);
       else if (k === 'ArrowUp' || k === 'PageUp') intent(-1, e);
     });
@@ -6562,6 +6566,10 @@ Lord you are Holy, Holy, Holy</p>
       if (busy || off()) return;
       var top = scroller.scrollTop, st = seedsTop();
       if (pulling) return;
+      var ctS = calTop();
+      if (top >= ctS - 1) inCal = true;
+      else if (inCal && top > st + 1) { if (performance.now() >= coolUntil) scroller.scrollTop = ctS; return; }   /* 29 Nov: a fling inside a tall calendar (a phone on its side) stops at the calendar's top instead of coasting to rest between sections */
+      else inCal = false;
       if (top >= st - 1) { below = true; seedsEl.classList.remove('dv-wait'); }
       else if (below && top > 2) { if (performance.now() < coolUntil) return; scroller.scrollTop = st; }   /* a fling stops at the top of the projects; a deliberate swipe back goes on */
       else if (top <= 2) below = false;
@@ -9089,7 +9097,7 @@ Lord you are Holy, Holy, Holy</p>
   if (pop) {
     pop.addEventListener('click', closePop); veil.addEventListener('click', closePop);
     /* the page behind is held still while it is open (DESIGN §6.1: lock the scroll behind a scrim) */
-    [pop, veil].forEach(function (el) { ['touchmove', 'wheel'].forEach(function (n) { el.addEventListener(n, function (e) { if (e.cancelable) e.preventDefault(); }, { passive: false }); }); });
+    [pop, veil].forEach(function (el) { ['touchmove', 'wheel'].forEach(function (n) { el.addEventListener(n, function (e) { if (el === pop && pop.scrollHeight > pop.clientHeight + 1) return; if (e.cancelable) e.preventDefault(); }, { passive: false }); }); });
     /* while it is open the keys belong to it: Escape (or Enter/Space) closes, and the arrow keys don't move the page behind */
     window.addEventListener('keydown', function (e) {
       if (pop.hidden) return;
@@ -9098,17 +9106,19 @@ Lord you are Holy, Holy, Holy</p>
       else if (e.key === 'Tab' || /^Arrow|^Page/.test(e.key)) e.preventDefault();
     }, true);
   }
-  var holdT = 0, holdBtn = null, hx = 0, hy = 0, held = false;
+  var holdT = 0, holdBtn = null, hx = 0, hy = 0, held = false, hs = 0, hl = 0, scr0 = document.getElementById('dv-scroll');
   function holdOff() { clearTimeout(holdT); if (holdBtn) holdBtn.classList.remove('holding'); holdBtn = null; }
   track.addEventListener('pointerdown', function (e) {
     var btn = e.target.closest('.cal-day'); if (!btn || (e.pointerType === 'mouse' && e.button !== 0)) return;
     holdOff(); held = false; holdBtn = btn; hx = e.clientX; hy = e.clientY; btn.classList.add('holding');
+    hs = scr0 ? scr0.scrollTop : 0; hl = track.scrollLeft;
     holdT = setTimeout(function () { var b2 = holdBtn; holdOff(); if (b2) { held = true; openPop(b2); } }, 450);
   });
   track.addEventListener('pointermove', function (e) { if (holdBtn && (Math.abs(e.clientX - hx) > 10 || Math.abs(e.clientY - hy) > 10)) holdOff(); });
   ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (n) { track.addEventListener(n, holdOff); });
-  track.addEventListener('scroll', holdOff, { passive: true });
-  var scr0 = document.getElementById('dv-scroll'); if (scr0) scr0.addEventListener('scroll', holdOff, { passive: true });
+  function holdScroll() { if (holdBtn && (Math.abs(track.scrollLeft - hl) > 8 || (scr0 && Math.abs(scr0.scrollTop - hs) > 8))) holdOff(); }   /* a real scroll cancels the hold; a pixel of drift doesn't */
+  track.addEventListener('scroll', holdScroll, { passive: true });
+  if (scr0) scr0.addEventListener('scroll', holdScroll, { passive: true });
   track.addEventListener('contextmenu', function (e) { if (e.target.closest('.cal-day')) e.preventDefault(); });   /* a long press must not open the browser's own menu */
   track.addEventListener('click', function (e) {
     var btn = e.target.closest('.cal-day'); if (!btn) return;
@@ -9301,6 +9311,18 @@ Lord you are Holy, Holy, Holy</p>
       });
     }, { threshold: [0, 0.55, 0.8] }).observe(sec);
   }
+  /* a refresh on the calendar: if this tab was left here, show it complete once the layout has settled (29 Nov: this
+     used to rely on the dove's script calling in after this one had run) */
+  (function () {
+    var was = null; try { was = sessionStorage.getItem('dvAt'); } catch (_) {}
+    if (was !== 'cal' || location.hash) return;
+    var tries = 0;
+    (function check() {
+      var sc = document.getElementById('dv-scroll');
+      if (sc && sc.scrollTop >= sec.offsetTop - 2 && sec.offsetTop > 0) { window.__calShowNow(); return; }
+      if (++tries < 40) requestAnimationFrame(check);
+    })();
+  })();
   function ease(u) { return u * u * u * (u * (u * 6 - 15) + 10); }
   var last = performance.now(), t = 0;
   function frame(now) {
