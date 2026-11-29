@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <!-- Security (29 Nov 2026, SECURITY-GUIDELINES §9): what this page may load. Everything is on the site itself except Google
      Fonts; the dove's helpers are workers made in the page (blob:). A new outside source must be added here or it is blocked. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' blob:; worker-src 'self' blob:; child-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob: data:; connect-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' blob:; worker-src 'self' blob:; child-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' blob: data:; connect-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://pvathecreated.co/#site","url":"https://pvathecreated.co/","name":"thecreated","inLanguage":"en-GB"},{"@type":"Organization","@id":"https://pvathecreated.co/#org","url":"https://pvathecreated.co/","name":"thecreated","logo":"https://pvathecreated.co/og-card.jpg"}]}</script>
 <script>
@@ -50,7 +50,7 @@
 </script>
 <link rel="preload" as="image" href="dove-frames.jpg" />   <!-- the dove's frames start loading with the page, not after the scripts (23 Nov) -->
 <title>thecreated</title>
-<meta name="description" content="thecreated — Powered by pvaOS™." />
+<meta name="description" content="The Format — revealing Yahweh. Powered by pvaOS™." />
 <!-- theme-color is created by the first script in <head>, already in the right colour (24 Nov) -->
 <link rel="canonical" href="https://pvathecreated.co/" />
 
@@ -63,7 +63,7 @@
 <meta property="og:type"        content="website" />
 <meta property="og:site_name"   content="thecreated" />
 <meta property="og:title"       content="thecreated" />
-<meta property="og:description" content="Powered by pvaOS™." />
+<meta property="og:description" content="The Format — revealing Yahweh. Powered by pvaOS™." />
 <meta property="og:url"         content="https://pvathecreated.co/" />
 <meta property="og:image"       content="https://pvathecreated.co/og-card.jpg" />
 <meta property="og:image:secure_url" content="https://pvathecreated.co/og-card.jpg" />
@@ -75,13 +75,13 @@
 <!-- Twitter Card — for X / Twitter unfurls -->
 <meta name="twitter:card"        content="summary_large_image" />
 <meta name="twitter:title"       content="thecreated" />
-<meta name="twitter:description" content="Powered by pvaOS™." />
+<meta name="twitter:description" content="The Format — revealing Yahweh. Powered by pvaOS™." />
 <meta name="twitter:image"       content="https://pvathecreated.co/og-card.jpg" />
 <meta name="twitter:image:alt"   content="thecreated — a blended painting of purple, red and gold light." />
 
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Caveat+Brush&family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&family=Special+Elite&display=swap" rel="stylesheet" />
+<!-- fonts served from this site, not Google's (29 Nov 2026): fonts/fonts.css, licences beside the files -->
+<link rel="preload" href="fonts/courier-prime-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link href="fonts/fonts.css" rel="stylesheet" />
 <style>
   /* Prefer locally-installed Petapon (the one in Canva). If a
      visitor doesn't have it, fall through to Caveat from Google. */
