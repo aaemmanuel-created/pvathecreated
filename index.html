@@ -3605,15 +3605,19 @@
      One month at a time, swiped sideways like the projects; ‹ › on a mouse. Colours: Air Support lilac,
      Formation Council red, TF: Alignment gold — the site's own purple, red and gold. */
   .dv-cal { --cal-ink: #1a1612; --cal-soft: rgba(26,22,18,0.68); --cal-line: rgba(26,22,18,0.14);
-    --cal-air: #7e48c0; --cal-fc: #c8323c; --cal-tfa: #a07818;
+    --cal-air: #c8323c; --cal-fc: #7e48c0; --cal-tfa: #8a8580;   /* specks (Emmanuel, 29 Nov): Air Support red, Formation Council purple, TF: Alignment white (grey on the paper look) */
     position: relative; z-index: 2; margin-top: -1px; background: #fff; color: var(--cal-ink);
     min-height: 100vh; min-height: 100svh; box-sizing: border-box;
     padding: calc(48px + env(safe-area-inset-top)) 16px calc(48px + env(safe-area-inset-bottom));
     display: flex; flex-direction: column; align-items: center; justify-content: center; }
   .dv-night .dv-cal { --cal-ink: #fff; --cal-soft: rgba(255,255,255,0.68); --cal-line: rgba(255,255,255,0.16);
-    --cal-air: #b48ee8; --cal-fc: #ff5c66; --cal-tfa: #e2b74a; background: #000; }
+    --cal-air: #ff5c66; --cal-fc: #b48ee8; --cal-tfa: #ffffff; background: #000; }
   .cal-count { width: 100%; max-width: 420px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 12px 0 0; text-align: left; }   /* left aligned (Emmanuel, 29 Nov) */
   .cal-cd p { margin: 0; }
+  .cal-cd[hidden], .cal-count[hidden], .cal-cd-head[hidden] { display: none; }
+  .cal-count.one { grid-template-columns: 1fr; }
+  .cal-cd-head { width: 100%; max-width: 420px; margin: 12px 0 0; text-align: left; font: 400 11px/1.4 'Helvetica Neue', Helvetica, Arial, sans-serif; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cal-soft); }   /* 'Next event' over the countdowns (Emmanuel, 29 Nov) */
+  .cal-cd-head + .cal-count { margin-top: 8px; }
   .cal-cd-name { font: 400 13px/1.4 'Helvetica Neue', Helvetica, Arial, sans-serif; color: var(--cal-ink); }
   .cal-cd-time { margin-top: 8px !important; display: flex; justify-content: flex-start; gap: 8px; font: 200 24px/1 'Helvetica Neue', Helvetica, Arial, sans-serif; color: var(--cal-ink); font-variant-numeric: tabular-nums; min-height: 38px; }
   .cal-cd-time span { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 30px; }
@@ -3831,9 +3835,10 @@ window.__tint = function (top, bot) {
         <div class="cal-track" id="cal-track" aria-roledescription="carousel" aria-label="Months of 2027"></div>
         <p class="cal-detail" id="cal-detail" aria-live="polite"></p>
         <!-- countdowns (Emmanuel, 29 Nov; moved to the foot in place of the 'dates to come' line the same day): to the next Formation Council and to TF: Alignment; no start times given yet, so each counts to the start of its day -->
+        <p class="cal-cd-head" id="cal-cd-head">Next event</p>
         <div class="cal-count" id="cal-count">
           <div class="cal-cd" id="cd-fc"><p class="cal-cd-name">Formation Council</p><p class="cal-cd-time" aria-live="off"></p><p class="cal-cd-date"></p></div>
-          <div class="cal-cd" id="cd-tfa"><p class="cal-cd-name">TF: Alignment</p><p class="cal-cd-time" aria-live="off"></p><p class="cal-cd-date"></p></div>
+          <div class="cal-cd" id="cd-tfa" hidden><p class="cal-cd-name">TF: Alignment</p><p class="cal-cd-time" aria-live="off"></p><p class="cal-cd-date"></p></div>
         </div>
       </div>
     </section>
@@ -9054,6 +9059,7 @@ Lord you are Holy, Holy, Holy</p>
   lineEls.forEach(function (li) { at += split(li, at, 0.07) * 0.07 + 0.06; });
   /* the countdowns' names, at the foot, last */
   var atFoot = at + 0.2;
+  atFoot += split(document.getElementById('cal-cd-head'), atFoot, 0.07) * 0.07;
   [].forEach.call(sec.querySelectorAll('.cal-cd-name'), function (el) { atFoot += split(el, atFoot, 0.07) * 0.07; });
 
   // ---- the countdowns (Emmanuel, 29 Nov: 'next Formation Council and alignment retreat'). Formation Council starts at
@@ -9089,7 +9095,18 @@ Lord you are Holy, Holy, Holy</p>
     if (tEl.innerHTML !== html) tEl.innerHTML = html;
     if (dEl.textContent !== date) dEl.textContent = date;
   }
-  function tick() { paint('cd-fc', FC_DATES, 19, ' · 7pm', 'Dates to come'); paint('cd-tfa', TFA_DATES, 0, '', 'Dates to come'); }
+  /* a countdown shows only once its event has a date to come (Emmanuel, 29 Nov: 'only show countdown to the Formation
+     Council and TF: Alignment when you have their dates') */
+  var countEl = document.getElementById('cal-count'), headEl = document.getElementById('cal-cd-head');
+  function tick() {
+    var now = Date.now(), fcOn = !!nextOf(FC_DATES, 19, now), tfOn = !!nextOf(TFA_DATES, 0, now);
+    var f = document.getElementById('cd-fc'), g = document.getElementById('cd-tfa');
+    if (f.hidden === fcOn) f.hidden = !fcOn; if (g.hidden === tfOn) g.hidden = !tfOn;
+    countEl.classList.toggle('one', fcOn !== tfOn);
+    countEl.hidden = headEl.hidden = !fcOn && !tfOn;
+    if (fcOn) paint('cd-fc', FC_DATES, 19, ' · 7pm', '');
+    if (tfOn) paint('cd-tfa', TFA_DATES, 0, '', '');
+  }
   tick(); setInterval(tick, 1000);
   var cur = 0, shownTitle = null;
   function setTitle(i) {
