@@ -21,7 +21,7 @@
   (function () {
     var c = document.documentElement, h = location.hash, at = null, tab = null, auth = [];
     try { at = sessionStorage.getItem('dvAt'); tab = sessionStorage.getItem('dvHall'); auth = JSON.parse(sessionStorage.getItem('pvathecreated:auth') || '[]') || []; } catch (e) {}
-    var kind = (h === '#project' && tab && auth.indexOf(tab) >= 0) ? 'hall' : ((h === '#project') || (!h && at === 'seeds')) ? 'seeds' : '';
+    var kind = (h === '#project' && tab && auth.indexOf(tab) >= 0) ? 'hall' : ((h === '#project') || (!h && (at === 'seeds' || at === 'cal'))) ? 'seeds' : '';   /* the calendar (section 3) is on the same black */
     /* the bar colour (theme-color) is written here, already right, so Safari never sees the dove's purple first */
     var tm = document.createElement('meta'); tm.name = 'theme-color'; tm.content = kind === 'hall' ? '#ffffff' : kind === 'seeds' ? '#000000' : '#7e48c0';   /* the purple at the very top of the dove page (24 Nov: the bar was a darker purple on refresh) */
     document.head.appendChild(tm);
@@ -3599,6 +3599,82 @@
   .dv-night .dv-yah { color: #b48cff; background-image: linear-gradient(100deg, #b48cff 0%, #ff7d86 14%, #f0b860 28%, #62d4b0 42%, #7aa6ff 56%, #c890ff 70%, #ff86ac 84%, #b48cff 100%); }
   .dv-night .dv-pass { background: rgba(255,255,255,0.06); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--pc, #fff) 46%, transparent); }
   .dv-night .dv-pass:focus-within { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--pc, #fff) 70%, transparent); }
+
+  /* ---- 3 · the 2027 calendar (Emmanuel, 29 Nov): Air Support Monday to Friday, Formation Council (fellowship
+     dinners) on the 2nd and 4th Friday of each month, TF: Alignment (the retreat) twice a year, dates to come.
+     One month at a time, swiped sideways like the projects; ‹ › on a mouse. Colours: Air Support lilac,
+     Formation Council red, TF: Alignment gold — the site's own purple, red and gold. */
+  .dv-cal { --cal-ink: #1a1612; --cal-soft: rgba(26,22,18,0.68); --cal-line: rgba(26,22,18,0.14);
+    --cal-air: #7e48c0; --cal-fc: #c8323c; --cal-tfa: #a07818;
+    position: relative; z-index: 2; margin-top: -1px; background: #fff; color: var(--cal-ink);
+    min-height: 100vh; min-height: 100svh; box-sizing: border-box;
+    padding: calc(48px + env(safe-area-inset-top)) 16px calc(48px + env(safe-area-inset-bottom));
+    display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .dv-night .dv-cal { --cal-ink: #fff; --cal-soft: rgba(255,255,255,0.68); --cal-line: rgba(255,255,255,0.16);
+    --cal-air: #b48ee8; --cal-fc: #ff5c66; --cal-tfa: #e2b74a; background: #000; }
+  .cal-count { width: 100%; max-width: 420px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 12px 0 0; text-align: left; }   /* left aligned (Emmanuel, 29 Nov) */
+  .cal-cd p { margin: 0; }
+  .cal-cd-name { font: 400 13px/1.4 'Helvetica Neue', Helvetica, Arial, sans-serif; color: var(--cal-ink); }
+  .cal-cd-time { margin-top: 8px !important; display: flex; justify-content: flex-start; gap: 8px; font: 200 24px/1 'Helvetica Neue', Helvetica, Arial, sans-serif; color: var(--cal-ink); font-variant-numeric: tabular-nums; min-height: 38px; }
+  .cal-cd-time span { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 30px; }
+  .cal-cd-time small { font: 400 11px/1 'Helvetica Neue', Helvetica, Arial, sans-serif; letter-spacing: 0.08em; color: var(--cal-soft); }
+  .cal-cd-time.soon { font: 300 16px/1.4 'Helvetica Neue', Helvetica, Arial, sans-serif; color: var(--cal-soft); align-items: center; }
+  .cal-cd-date { margin-top: 8px !important; font: 300 13px/1.4 'Helvetica Neue', Helvetica, Arial, sans-serif; color: var(--cal-soft); }
+  .dv-cal .cal-cd-time { opacity: 0; transition: opacity 1.1s cubic-bezier(.22,1,.36,1) .5s; }
+  .dv-cal.dv-in .cal-cd-time { opacity: 1; }
+  @media (prefers-reduced-motion: reduce) { .dv-cal .cal-cd-time { opacity: 1; transition: none; } }
+  .cal-lines { list-style: none; margin: 0 0 24px; padding: 0; width: 100%; max-width: 420px; display: flex; flex-direction: column; gap: 8px; }
+  .cal-lines li { display: block; text-align: left; font: 300 16px/1.4 'Helvetica Neue', Helvetica, Arial, sans-serif; color: var(--cal-soft); }
+  .cal-lines b { font: 400 16px/1.4 'Helvetica Neue', Helvetica, Arial, sans-serif; color: var(--cal-ink); }
+  /* each key is a tiny cluster of specks, like the ones above the days */
+  .cal-key { flex: none; position: relative; width: 14px; height: 10px; color: var(--cal-air); }
+  .cal-key::before { content: ''; position: absolute; left: 6px; top: 4px; width: 2px; height: 2px; border-radius: 50%; background: currentColor;
+    box-shadow: -5px 1px 0 0 currentColor, 4px -2px 0 0 currentColor, -2px -3px 0 0 currentColor, 5px 2px 0 0 currentColor, 1px 3px 0 0 currentColor, -4px -1px 0 -0.4px currentColor, 2px -4px 0 -0.4px currentColor; }
+  .cal-key.fc { color: var(--cal-fc); } .cal-key.tfa { color: var(--cal-tfa); }
+  .cal-year { width: 100%; max-width: 420px; }
+  .cal-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+  .cal-title { margin: 0; font: 300 20px/1.25 'Helvetica Neue', Helvetica, Arial, sans-serif; letter-spacing: 0.02em; color: var(--cal-ink); text-align: left; flex: 1; order: -1; }   /* month name on the left, the arrows together on the right */
+  .cal-arrow { width: 44px; height: 44px; border: 0; background: none; color: var(--cal-soft); font: 300 28px/1 'Helvetica Neue', Helvetica, Arial, sans-serif; cursor: pointer; border-radius: 50%; }
+  .cal-arrow:hover:not(:disabled), .cal-arrow:focus-visible { color: var(--cal-ink); }
+  .cal-arrow:disabled { opacity: 0.25; cursor: default; }
+  .cal-arrow:focus-visible { outline: 1px solid var(--cal-soft); outline-offset: -4px; }
+  .cal-track { position: relative; display: flex; flex-wrap: nowrap; width: 100%; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scroll-behavior: smooth;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }   /* the same as the projects' slider (#dv-grid), which works on iPhones */
+  .cal-track::-webkit-scrollbar { display: none; }
+  .cal-month { flex: 0 0 100%; width: 100%; scroll-snap-align: center; }
+  .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); margin: 0; padding: 0; list-style: none; }
+  .cal-dow { text-align: center; font: 400 11px/1 'Helvetica Neue', Helvetica, Arial, sans-serif; letter-spacing: 0.12em; color: var(--cal-soft); padding: 8px 0 12px; }
+  .cal-day { position: relative; height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 0; padding-bottom: 2px !important;
+    border: 0; background: none; padding: 0; margin: 0; cursor: pointer; color: var(--cal-ink); font: 300 16px/1 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    -webkit-tap-highlight-color: transparent; }
+  .cal-day .n { width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; border-radius: 50%; font-variant-numeric: tabular-nums; transition: background-color .2s ease, color .2s ease; }
+  .cal-day.wknd .n { color: var(--cal-soft); }
+  .cal-day.fc .n { font-weight: 400; }
+  .cal-day .dot { display: none; }   /* the events are now specks drawn above the day on #cal-dots */
+  .cal-day.sel .n { box-shadow: 0 0 0 1px var(--cal-ink); }
+  .cal-day:focus-visible { outline: none; } .cal-day:focus-visible .n { box-shadow: 0 0 0 2px var(--cal-soft); }
+  .cal-blank { height: 52px; }
+  .cal-detail { min-height: 44px; margin: 12px 0 0; text-align: left; font: 300 13px/1.5 'Helvetica Neue', Helvetica, Arial, sans-serif; color: var(--cal-soft); }
+  .cal-detail b { font-weight: 400; color: var(--cal-ink); }
+  .cal-note { margin: 16px 0 0; display: block; text-align: left; font: 300 13px/1.4 'Helvetica Neue', Helvetica, Arial, sans-serif; color: var(--cal-soft); }
+  .cal-note b { font: 400 13px/1.4 'Helvetica Neue', Helvetica, Arial, sans-serif; color: var(--cal-ink); }
+  /* the specks above the days (and the dots flying in from the house) */
+  .cal-dots { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3; display: block; }
+  .dv-cal > *:not(.cal-dots):not(.dv-sr) { position: relative; z-index: 4; }
+  .dv-cal.dv-in .cal-title.hold .dv-w { opacity: 0.1; filter: blur(7px); transform: translateY(0.18em); transition: none; }   /* a new month's name starts blurred, then sharpens */
+  /* arriving: the words sharpen in word by word like the projects' lines; the days fade in after the specks land */
+  .dv-cal .cal-grid, .dv-cal .cal-arrow { opacity: 0; transition: opacity 1.1s cubic-bezier(.22,1,.36,1) .9s; }
+  .dv-cal.dv-in .cal-grid, .dv-cal.dv-in .cal-arrow { opacity: 1; }
+  .dv-cal.dv-in .cal-arrow:disabled { opacity: 0.25; }
+  @media (prefers-reduced-motion: reduce) { .dv-cal .cal-grid, .dv-cal .cal-arrow { opacity: 1; transition: none; } .cal-track { scroll-behavior: auto; } .cal-day .n { transition: none; } }
+  /* short phones (iPhone SE and the like): tighter, so the whole calendar fits one screen */
+  @media (max-height: 740px) {
+    .dv-cal { padding-top: calc(16px + env(safe-area-inset-top)); padding-bottom: calc(16px + env(safe-area-inset-bottom)); }
+    .cal-count { margin-top: 4px; } .cal-cd-time { font-size: 20px; min-height: 32px; } .cal-cd-date { margin-top: 4px !important; }
+    .cal-lines { margin-bottom: 8px; gap: 4px; } .cal-lines li { font-size: 13px; } .cal-lines b { font-size: 13px; }
+    .cal-head { margin-bottom: 0; } .cal-dow { padding: 4px 0 4px; }
+    .cal-day, .cal-blank { height: 44px; } .cal-detail { min-height: 24px; margin-top: 4px; } .cal-note { margin-top: 4px; }
+  }
   .dv-night .dv-pass input { color: #fff; }
   .dv-night .dv-pass-ph, .dv-night .dv-pass input::placeholder { color: rgba(255,255,255,0.62); }
   .dv-night .dv-pass-err { color: #ff8a90; }
@@ -3735,6 +3811,32 @@ window.__tint = function (top, bot) {
       </form>
       <p class="dv-count dv-sr" id="dv-count" aria-live="polite">01 / 05</p>
     </div>
+
+    <!-- 3 · The 2027 calendar (Emmanuel, 29 Nov). The days are worked out in the script below
+         (Air Support Monday–Friday; Formation Council the 2nd and 4th Friday; TF: Alignment dates to come). -->
+    <section class="dv-cal" id="dv-cal" aria-labelledby="cal-h">
+      <h2 class="dv-sr" id="cal-h">Calendar 2027</h2>
+      <canvas class="cal-dots" id="cal-dots" aria-hidden="true"></canvas>
+      <ul class="cal-lines">
+        <li><span><b>Air Support</b> 5 days a week.</span></li>
+        <li><span><b>Formation Council</b> twice a month.</span></li>
+        <li><span><b>TF: Alignment</b> twice a year.</span></li>
+      </ul>
+      <div class="cal-year">
+        <div class="cal-head">
+          <button class="cal-arrow" type="button" id="cal-prev" aria-label="Previous month">&#8249;</button>
+          <p class="cal-title" id="cal-title" aria-live="polite">January 2027</p>
+          <button class="cal-arrow" type="button" id="cal-next" aria-label="Next month">&#8250;</button>
+        </div>
+        <div class="cal-track" id="cal-track" aria-roledescription="carousel" aria-label="Months of 2027"></div>
+        <p class="cal-detail" id="cal-detail" aria-live="polite"></p>
+        <!-- countdowns (Emmanuel, 29 Nov; moved to the foot in place of the 'dates to come' line the same day): to the next Formation Council and to TF: Alignment; no start times given yet, so each counts to the start of its day -->
+        <div class="cal-count" id="cal-count">
+          <div class="cal-cd" id="cd-fc"><p class="cal-cd-name">Formation Council</p><p class="cal-cd-time" aria-live="off"></p><p class="cal-cd-date"></p></div>
+          <div class="cal-cd" id="cd-tfa"><p class="cal-cd-name">TF: Alignment</p><p class="cal-cd-time" aria-live="off"></p><p class="cal-cd-date"></p></div>
+        </div>
+      </div>
+    </section>
 
     <!-- 3 · The original home, kept at the foot of the white page. -->
     <div class="home-center">
@@ -6240,6 +6342,9 @@ Lord you are Holy, Holy, Holy</p>
     if (!seedsEl) return;
     var busy = false, coolUntil = 0, below = false, touchY = null, pulling = false;
     function seedsTop() { return seedsEl.offsetTop; }
+    /* section 3, the 2027 calendar (29 Nov, Emmanuel: 'one scroll should take you to section 3') */
+    var calEl = document.getElementById('dv-cal');
+    function calTop() { return calEl ? calEl.offsetTop : 1e9; }
     function heroEnd() { return hero.offsetHeight - scroller.clientHeight; }
     /* a critically damped spring (23 Nov, Emmanuel: 'the whole spring feel'): starts gently, settles softly, never overshoots */
     var SPR = 1 - (1 + 7.4) * Math.exp(-7.4);
@@ -6289,13 +6394,14 @@ Lord you are Holy, Holy, Holy</p>
     function finish(isBelow) { window.__dvTrip = 0; seedsEl.classList.toggle('dv-wait', !isBelow && !reduceQ.matches); busy = false; below = isBelow; coolUntil = performance.now() + 700; savePlace(); }
     /* a refresh keeps your place (Emmanuel, 23 Nov: 'refreshing on section 2 shouldn't take users back to
        section 1'): which section you're in is kept for this tab, and on load the page opens there */
-    function savePlace() { try { sessionStorage.setItem('dvAt', scroller.scrollTop >= seedsTop() - 2 ? 'seeds' : 'dove'); } catch (_) {} }
+    function savePlace() { try { var tp = scroller.scrollTop; sessionStorage.setItem('dvAt', tp >= calTop() - 2 ? 'cal' : tp >= seedsTop() - 2 ? 'seeds' : 'dove'); } catch (_) {} }
     window.__dvToSeeds = function () { if (window.__dvNight) { window.__dvBar = { top: '#000000', bot: '#000000' }; window.__dvSnap = true; } scroller.scrollTop = seedsTop(); below = true; seedsEl.classList.remove('dv-wait'); requestAnimationFrame(function () { scroller.scrollTop = seedsTop(); savePlace(); if (window.__dvChrome) window.__dvChrome(); setTimeout(function () { if (window.__dvChrome) window.__dvChrome(); }, 400); }); };   /* the bars take the projects' black */
     (function restorePlace() {
       var at = null; try { at = sessionStorage.getItem('dvAt'); } catch (_) {}
-      if (at !== 'seeds' || location.hash) return;
-      scroller.scrollTop = seedsTop(); below = true;
-      requestAnimationFrame(function () { scroller.scrollTop = seedsTop(); });   /* again once the layout has settled */
+      if ((at !== 'seeds' && at !== 'cal') || location.hash) return;
+      var to = at === 'cal' ? calTop : seedsTop;
+      scroller.scrollTop = to(); below = true;
+      requestAnimationFrame(function () { scroller.scrollTop = to(); if (at === 'cal' && window.__calShowNow) window.__calShowNow(); });   /* again once the layout has settled */
     })();
     window.addEventListener('pagehide', savePlace);
     if (!below && !reduceQ.matches) seedsEl.classList.add('dv-wait');   /* on the dove: the projects' words wait unseen until you arrive */
@@ -6329,6 +6435,21 @@ Lord you are Holy, Holy, Holy</p>
         })(t0);
       }, v0, sheet, true);
     }
+    /* 2 → 3: the house's dots fly down into the calendar's specks while the page moves on */
+    function goCal(v0) {
+      if (busy) return;
+      busy = true;
+      if (window.__calArrive) window.__calArrive();
+      /* an even, unhurried pace (like the dove → projects move) so you can watch the dots stream down into the days */
+      run(calTop(), 2200, function () { busy = false; coolUntil = performance.now() + 700; savePlace(); }, Math.max(v0 || 0, 0.0001), null, true);
+    }
+    /* 3 → 2: the specks lift away and the house comes back */
+    function goSeedsBack(v0) {
+      if (busy) return;
+      busy = true;
+      if (window.__calLeave) window.__calLeave();
+      run(seedsTop(), 1300, function () { busy = false; coolUntil = performance.now() + 700; savePlace(); }, v0);
+    }
     function goUp(v0) {
       if (busy) return;
       busy = true;
@@ -6346,6 +6467,10 @@ Lord you are Holy, Holy, Holy</p>
         if (dir > 0) goDown(v0); else if (top > 2) goUp(v0);
       } else if (top <= st + 1 && dir < 0) {              // at the top of the projects, heading back
         e.preventDefault(); goUp(v0);
+      } else if (dir > 0 && top < calTop() - 1) {         // on the projects, heading on: one move to the calendar
+        e.preventDefault(); goCal(v0);
+      } else if (dir < 0 && top <= calTop() + 1) {        // at the top of the calendar, heading back to the projects
+        e.preventDefault(); goSeedsBack(v0);
       }
     }
     /* 23 Nov (Emmanuel: 'I don't want to swipe all over the page and go to the next section with
@@ -6359,7 +6484,8 @@ Lord you are Holy, Holy, Holy</p>
       if (now - wLast > 250) { wAcc = 0; wLock = false; }
       wLast = now;
       var dy = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? scroller.clientHeight : 1);
-      var gate = top < st - 1 || (top <= st + 1 && dy < 0);   /* on the dove, or at the top of the projects heading back */
+      var ct = calTop();
+      var gate = top < st - 1 || (top <= st + 1 && dy < 0) || (top < ct - 1 && dy > 0) || (top >= st - 1 && top <= ct + 1 && dy < 0);   /* on the dove, at the top of the projects heading back, on the projects heading on, or at the top of the calendar heading back */
       if (!gate && !busy) { wAcc = 0; return; }
       e.preventDefault();
       if (busy || wLock || now < coolUntil) return;
@@ -6378,7 +6504,8 @@ Lord you are Holy, Holy, Holy</p>
       var now = performance.now();
       if (now > lastT) { vel = vel * 0.6 + ((lastY - y) / (now - lastT)) * 0.4; lastY = y; lastT = now; }   /* px per ms, + = onward */
       if (busy) { if (e.cancelable) e.preventDefault(); return; }
-      if (pulling || top0 < st - 1 || (top0 <= st + 1 && dy < 0)) {
+      var ct0 = calTop();
+      if (pulling || top0 < st - 1 || (top0 <= st + 1 && dy < 0) || (top0 < ct0 - 1 && dy > 0) || (top0 >= ct0 - 1 && top0 <= ct0 + 1 && dy < 0)) {
         if (e.cancelable) e.preventDefault();
         pulling = true; pullDy = dy;
         var H = scroller.clientHeight;
@@ -7691,9 +7818,11 @@ Lord you are Holy, Holy, Holy</p>
       var v = 0.5 + 0.5 * Math.sin(q.x * 0.0055 + 1.9 * Math.sin(q.y * 0.0047 + t * 0.32) + t * 0.22 + 1.3 * Math.sin((q.x + q.y) * 0.0028 - t * 0.17));
       var lv = 0.18 + 0.5 * lam * (0.4 + 0.6 * q.f) + 0.42 * (v - 0.5) + 0.12 * (1 - q.rv);   /* a soft light and a liquid play of the project's colours, richer in the middle */
       var bi = Math.max(0, Math.min(BINS - 1, Math.floor(lv * BINS)));
-      buckets[q.ri * BINS + bi].push(i);
+      q.cb = q.ri * BINS + bi;
+      buckets[q.cb].push(i);
     }
     var fade = clamp01(gather * 0.8);
+    var calKeep = 1 - (window.__dvCalOut || 0);   /* the house fades as its dots fly down into the calendar (29 Nov) */
     /* no tinted disc behind the cloud: the page stays pure white (22 Nov) */
     for (var bb = 0; bb < FILL.length; bb++) {
       var list = buckets[bb]; if (!list.length) continue;
@@ -7703,7 +7832,7 @@ Lord you are Holy, Holy, Holy</p>
         if (pp.x < -4 || pp.x > W + 4) continue;
         var seen = gg.vis * (1 - 0.35 * pp.dk); if (seen < 0.02) continue;   /* the dust thins a little as it spreads */
         var low = (pp.y - (gg.y + gg.R * 0.98)) / (gg.R * 0.2); if (low >= 1 && gg.door < 0.01 && gg.vis > 0.9) continue;   /* the dots thin out before the title */
-        ctx.globalAlpha = Math.min(1, pp.a * (0.45 + 0.55 * pp.f) * (pp.rv > 1 ? Math.max(0.15, 1.6 - 0.6 * pp.rv) : 1) * (1 + 0.3 * gg.hov + 0.25 * gg.pulse)) * (fallOn ? pp.fa : fade * clamp01(arr * 4)) * seen;   // unseen until the section starts to rise (or, floating down, until the dot sets off)
+        ctx.globalAlpha = Math.min(1, pp.a * (0.45 + 0.55 * pp.f) * (pp.rv > 1 ? Math.max(0.15, 1.6 - 0.6 * pp.rv) : 1) * (1 + 0.3 * gg.hov + 0.25 * gg.pulse)) * (fallOn ? pp.fa : fade * clamp01(arr * 4)) * seen * calKeep;   // unseen until the section starts to rise (or, floating down, until the dot sets off)
         if (low > 0 && gg.vis > 0.9 && gg.door < 0.01) ctx.globalAlpha *= Math.max(0, 1 - low);
         var zs = pp.sz * gg.szK * (0.65 + 0.5 * pp.f);
         ctx.fillRect(pp.x - zs / 2, pp.y - zs / 2, zs, zs);
@@ -7738,7 +7867,7 @@ Lord you are Holy, Holy, Holy</p>
           if (fl.x < -10) fl.x = W + 10; if (fl.x > W + 10) fl.x = -10;
           if (fl.y < 0) fl.y = H; if (fl.y > H) fl.y = 0;
           var c3 = cc[fl.c]; if (window.__dvNight) c3 = [c3[0] + (255 - c3[0]) * 0.45 | 0, c3[1] + (255 - c3[1]) * 0.45 | 0, c3[2] + (255 - c3[2]) * 0.45 | 0];
-          var al = fl.a * fade * clamp01(arr * 2 - 0.6) * (0.6 + 0.4 * Math.sin(t * 0.7 + fl.p));
+          var al = fl.a * fade * clamp01(arr * 2 - 0.6) * (0.6 + 0.4 * Math.sin(t * 0.7 + fl.p)) * calKeep;
           if (zf > 0.8) {   /* near: big, soft and out of focus */
             var rr = fl.r * (3 + 5 * (zf - 0.8) / 0.2), gr = ctx.createRadialGradient(fl.x, fl.y, 0, fl.x, fl.y, rr);
             gr.addColorStop(0, 'rgba(' + c3[0] + ',' + c3[1] + ',' + c3[2] + ',0.5)'); gr.addColorStop(0.55, 'rgba(' + c3[0] + ',' + c3[1] + ',' + c3[2] + ',0.2)'); gr.addColorStop(1, 'rgba(' + c3[0] + ',' + c3[1] + ',' + c3[2] + ',0)');
@@ -7753,6 +7882,14 @@ Lord you are Holy, Holy, Holy</p>
     }
     ctx.globalAlpha = 1;
   }
+  /* the house in view, as points on the screen (x, y, colour), for the calendar's specks to fly out of (29 Nov) */
+  window.__dvHousePts = function (max) {
+    var sr = sec.getBoundingClientRect(), c = Math.max(0, shown), list = [];
+    for (var i = 0; i < parts.length; i++) { var q = parts[i]; if (q.ri === c && q.cb !== undefined) list.push(q); }
+    var out = [], n = Math.min(max || 600, list.length);
+    for (var k = 0; k < n; k++) { var p = list[(Math.random() * list.length) | 0]; out.push([sr.left + p.x, sr.top + p.y, FILL[p.cb], p.sz]); }
+    return out;
+  };
   var FLOAT = [];
   for (var fq = 0; fq < 34; fq++) FLOAT.push({ x: Math.random() * 1200, y: Math.random() * 900, vx: (Math.random() - 0.5) * 9, vy: -2 - Math.random() * 5, r: 0.9 + Math.random() * 1.7, a: 0.22 + Math.random() * 0.3, p: Math.random() * 6.28, c: Math.floor(Math.random() * 3) });
   function clamp01(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
@@ -8832,6 +8969,275 @@ Lord you are Holy, Holy, Holy</p>
     if (!now && hall.classList.contains('hall-formed')) { clearTimeout(formT); hall.classList.remove('hall-formed', 'hall-arriving'); }   /* only when needed: removing an absent class still counts as a change and would call this again */
     was = now;
   }).observe(hall, { attributes: true, attributeFilter: ['class'] });
+})();
+</script>
+<script>
+/* 3 · the 2027 calendar (Emmanuel, 29 Nov 2026). Air Support: Monday to Friday. Formation Council (fellowship
+   dinners): the 2nd and 4th Friday of each month. TF: Alignment (the retreat): twice a year, dates to come — when
+   Emmanuel gives them, list them in TFA as ['2027-MM-DD', …] and they get gold specks.
+   29 Nov, later (Emmanuel: 'let the days look like mini particle dots above them where there's a TF event … show the
+   transition of the particles from section 2 to section 3 in that way'): every event day has a small cloud of specks
+   above its number (lilac Air Support, red Formation Council, gold TF: Alignment), drawn on #cal-dots; on the way
+   down from the projects the house's own dots fly into those clouds while the house fades; the words sharpen in
+   word by word like the projects' lines. */
+(function () {
+  var sec = document.getElementById('dv-cal'), track = document.getElementById('cal-track'), cv = document.getElementById('cal-dots');
+  if (!sec || !track || !cv) return;
+  var ctx = cv.getContext('2d');
+  var reduceQ = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+  var YEAR = 2027, TFA = [];
+  var MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  var DAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  var DOW = ['M','T','W','T','F','S','S'];
+  var titleEl = document.getElementById('cal-title'), prev = document.getElementById('cal-prev'), next = document.getElementById('cal-next'), detail = document.getElementById('cal-detail');
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function whatsOn(d) {
+    var wd = d.getDay(), on = [];
+    if (wd >= 1 && wd <= 5) on.push('air');
+    if (wd === 5) { var nth = Math.ceil(d.getDate() / 7); if (nth === 2 || nth === 4) on.push('fc'); }
+    if (TFA.indexOf(YEAR + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate())) >= 0) on.push('tfa');
+    return on;
+  }
+  var NAMES = { air: 'Air Support', fc: 'Formation Council', tfa: 'TF: Alignment' };
+  /* how many specks each event gets above a day */
+  var COUNT = { air: 10, fc: 13, tfa: 13 };
+
+  // ---- the months
+  var frag = document.createDocumentFragment(), selBtn = null, MONTH_DAYS = [];
+  for (var m = 0; m < 12; m++) {
+    var month = document.createElement('div'); month.className = 'cal-month'; month.setAttribute('role', 'group'); month.setAttribute('aria-label', MONTHS[m] + ' ' + YEAR);
+    var grid = document.createElement('div'); grid.className = 'cal-grid';
+    DOW.forEach(function (w) { var h = document.createElement('div'); h.className = 'cal-dow'; h.setAttribute('aria-hidden', 'true'); h.textContent = w; grid.appendChild(h); });
+    var first = new Date(YEAR, m, 1), lead = (first.getDay() + 6) % 7, days = new Date(YEAR, m + 1, 0).getDate(), list = [];
+    for (var b = 0; b < lead; b++) { var e = document.createElement('div'); e.className = 'cal-blank'; e.setAttribute('aria-hidden', 'true'); grid.appendChild(e); }
+    for (var dd = 1; dd <= days; dd++) {
+      var date = new Date(YEAR, m, dd), on = whatsOn(date), btn = document.createElement('button');
+      btn.type = 'button'; btn.className = 'cal-day' + (date.getDay() % 6 === 0 ? ' wknd' : '') + (on.length ? ' ' + on.join(' ') : '');
+      btn.innerHTML = '<span class="n">' + dd + '</span>';
+      var label = DAYS[date.getDay()] + ' ' + dd + ' ' + MONTHS[m] + ' ' + YEAR;
+      btn.setAttribute('aria-label', label + (on.length ? ': ' + on.map(function (k) { return NAMES[k]; }).join(', ') : ''));
+      btn.dataset.label = label; btn.dataset.on = on.join(' ');
+      grid.appendChild(btn);
+      if (on.length) list.push({ btn: btn, on: on });
+    }
+    month.appendChild(grid); frag.appendChild(month); MONTH_DAYS.push(list);
+  }
+  track.appendChild(frag);
+  track.addEventListener('click', function (e) {
+    var btn = e.target.closest('.cal-day'); if (!btn) return;
+    if (selBtn) selBtn.classList.remove('sel');
+    selBtn = btn; btn.classList.add('sel');
+    var on = btn.dataset.on ? btn.dataset.on.split(' ') : [];
+    detail.innerHTML = '<b>' + btn.dataset.label + '</b>' + (on.length ? ' · ' + on.map(function (k) { return NAMES[k]; }).join(' · ') : '');
+  });
+
+  // ---- words that sharpen in one by one (the projects' .dv-w reveal)
+  function split(el, d0, step) {
+    var walk = function (node) {
+      [].slice.call(node.childNodes).forEach(function (c) {
+        if (c.nodeType === 3) {
+          var parts = c.textContent.split(/(\s+)/), f = document.createDocumentFragment();
+          parts.forEach(function (w) {
+            if (!w) return;
+            if (/^\s+$/.test(w)) { f.appendChild(document.createTextNode(w)); return; }
+            var s = document.createElement('span'); s.className = 'dv-w dv-ws'; s.textContent = w;
+            s.style.setProperty('--d', (d0 + step * n++).toFixed(2) + 's'); f.appendChild(s);
+          });
+          c.parentNode.replaceChild(f, c);
+        } else if (c.nodeType === 1 && !c.classList.contains('cal-key')) walk(c);
+      });
+    };
+    var n = 0; walk(el); return n;
+  }
+  var lineEls = [].slice.call(sec.querySelectorAll('.cal-lines li'));
+  var at = 0.7;   /* after the specks have mostly landed */
+  lineEls.forEach(function (li) { at += split(li, at, 0.07) * 0.07 + 0.06; });
+  /* the countdowns' names, at the foot, last */
+  var atFoot = at + 0.2;
+  [].forEach.call(sec.querySelectorAll('.cal-cd-name'), function (el) { atFoot += split(el, atFoot, 0.07) * 0.07; });
+
+  // ---- the countdowns (Emmanuel, 29 Nov: 'next Formation Council and alignment retreat'). Formation Council starts at
+  // 7pm UK time (Emmanuel: 'dinner starts at 7pm GMT'), worked out in London time whatever the visitor's own clock;
+  // TF: Alignment has no start time yet, so it counts to the start of its day in London.
+  var FC_DATES = [];
+  for (var fm = 0; fm < 12; fm++) for (var fd = 1; fd <= 31; fd++) { var dt0 = new Date(YEAR, fm, fd); if (dt0.getMonth() !== fm) break; if (whatsOn(dt0).indexOf('fc') >= 0) FC_DATES.push(dt0); }
+  var TFA_DATES = TFA.map(function (k) { var p = k.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }).sort(function (a, b) { return a - b; });
+  /* UK summer time: from 1am UTC on the last Sunday of March to 1am UTC on the last Sunday of October */
+  function lastSun(y, m) { var d = new Date(Date.UTC(y, m + 1, 0)); return Date.UTC(y, m, d.getUTCDate() - d.getUTCDay(), 1); }
+  function london(y, m, d, h) { var t = Date.UTC(y, m, d, h); return (t >= lastSun(y, 2) && t < lastSun(y, 9)) ? t - 3600000 : t; }
+  function nextOf(list, hour, now) {
+    for (var i = 0; i < list.length; i++) { var L = list[i], at = london(L.getFullYear(), L.getMonth(), L.getDate(), hour); if (at > now - (hour ? 3 * 3600000 : 86400000)) return { day: L, at: at }; }
+    return null;   /* a dinner stays 'Now' for three hours from 7pm; a day with no time stays 'Today' all day */
+  }
+  function two(n) { return (n < 10 ? '0' : '') + n; }
+  function paint(id, list, hour, when, none) {
+    var box = document.getElementById(id); if (!box) return;
+    var tEl = box.querySelector('.cal-cd-time'), dEl = box.querySelector('.cal-cd-date');
+    var now = Date.now(), nx = nextOf(list, hour, now), html, date = '';
+    if (!nx) { html = none; tEl.classList.add('soon'); }
+    else {
+      var L = nx.day; date = DAYS[L.getDay()] + ' ' + L.getDate() + ' ' + MONTHS[L.getMonth()] + ' ' + L.getFullYear() + when;
+      var ms = nx.at - now;
+      if (ms <= 0) { html = hour ? 'Now' : 'Today'; tEl.classList.add('soon'); }
+      else {
+        tEl.classList.remove('soon');
+        var sec = Math.floor(ms / 1000), d = Math.floor(sec / 86400), h = Math.floor(sec % 86400 / 3600), mi = Math.floor(sec % 3600 / 60), se = sec % 60;
+        html = '<span>' + d + '<small>days</small></span><span>' + two(h) + '<small>hrs</small></span><span>' + two(mi) + '<small>min</small></span><span>' + two(se) + '<small>sec</small></span>';
+        box.setAttribute('aria-label', box.querySelector('.cal-cd-name').textContent + ': ' + d + ' days to ' + date);
+      }
+    }
+    if (tEl.innerHTML !== html) tEl.innerHTML = html;
+    if (dEl.textContent !== date) dEl.textContent = date;
+  }
+  function tick() { paint('cd-fc', FC_DATES, 19, ' · 7pm', 'Dates to come'); paint('cd-tfa', TFA_DATES, 0, '', 'Dates to come'); }
+  tick(); setInterval(tick, 1000);
+  var cur = 0, shownTitle = null;
+  function setTitle(i) {
+    var txt = MONTHS[i] + ' ' + YEAR; if (shownTitle === txt) return; shownTitle = txt;
+    titleEl.textContent = txt;
+    var arrived = sec.classList.contains('dv-in');
+    split(titleEl, arrived ? 0 : at - 0.4, 0.09);
+    if (arrived && !reduceQ.matches) { titleEl.classList.add('hold'); void titleEl.offsetWidth; requestAnimationFrame(function () { titleEl.classList.remove('hold'); }); }
+  }
+  function show(i) {
+    cur = Math.max(0, Math.min(11, i));
+    setTitle(cur);
+    prev.disabled = cur === 0; next.disabled = cur === 11;
+  }
+  function go(i, smooth) {
+    i = Math.max(0, Math.min(11, i));
+    if (smooth && !reduceQ.matches) track.scrollTo({ left: i * track.clientWidth, behavior: 'smooth' });
+    else { track.style.scrollBehavior = 'auto'; track.scrollLeft = i * track.clientWidth; track.style.scrollBehavior = ''; }
+    show(i);
+  }
+  var st = 0;
+  track.addEventListener('scroll', function () {
+    clearTimeout(st);
+    st = setTimeout(function () { show(Math.round(track.scrollLeft / Math.max(1, track.clientWidth))); }, 60);
+  }, { passive: true });
+  prev.addEventListener('click', function () { go(cur - 1, true); });
+  next.addEventListener('click', function () { go(cur + 1, true); });
+  var now0 = new Date(), start = now0.getFullYear() < YEAR ? 0 : now0.getFullYear() > YEAR ? 11 : now0.getMonth();
+  var lastW = 0;
+  function settle() { if (track.clientWidth && track.clientWidth !== lastW) { lastW = track.clientWidth; go(cur, false); } }
+  cur = start; show(start);
+  requestAnimationFrame(function () { go(start, false); lastW = track.clientWidth; });
+
+  // ---- the specks
+  var css = getComputedStyle(sec);
+  function col(name, fb) { var v = (css.getPropertyValue(name) || '').trim(); return v || fb; }
+  var COL = { air: col('--cal-air', '#b48ee8'), fc: col('--cal-fc', '#ff5c66'), tfa: col('--cal-tfa', '#e2b74a') };
+  function hexRgb(h) { h = h.replace('#', ''); if (h.length === 3) h = h.replace(/./g, '$&$&'); var n = parseInt(h, 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
+  function parseCol(c) { if (!c) return [255, 255, 255]; if (c[0] === '#') return hexRgb(c); var m2 = c.match(/\d+/g); return m2 ? [+m2[0], +m2[1], +m2[2]] : [255, 255, 255]; }
+  var SPECKS = [];   /* per month: every speck above every event day */
+  MONTH_DAYS.forEach(function (list) {
+    var arr = [];
+    list.forEach(function (day) {
+      day.on.forEach(function (k) {
+        for (var i = 0; i < COUNT[k]; i++) {
+          var a = Math.random() * 6.2832, r = Math.sqrt(Math.random());
+          arr.push({ btn: day.btn, ox: Math.cos(a) * r * 10, oy: Math.sin(a) * r * 4.6 - (k === 'fc' ? 1.5 : 0), rgb: hexRgb(COL[k]),
+                     sz: 1.2 + Math.random() * 1.2, al: 0.75 + Math.random() * 0.25, ph: Math.random() * 6.2832, sp: 0.6 + Math.random() * 0.9,
+                     fx: 0, fy: 0, frgb: null, fd: 0, fu: 1 });
+        }
+      });
+    });
+    SPECKS.push(arr);
+  });
+  var dpr = 1, W = 1, H = 1;
+  function size() { dpr = Math.min(window.devicePixelRatio || 1, 2); W = window.innerWidth; H = window.innerHeight; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+  size();
+  window.addEventListener('resize', function () { size(); settle(); });
+
+  var shownA = 0, shownT = 0;       /* how present the specks are (0 … 1) */
+  var outA = window.__dvCalOut || 0, outT = 0;   /* how far the house has faded (shared with the projects' dots) */
+  var fly = 0, flyOn = false, dust = [];
+  function revealWords() { sec.classList.add('dv-in'); }
+  /* arriving from the projects: each speck of the month in view sets off from a dot of the house */
+  window.__calArrive = function () {
+    leaving = false;
+    if (reduceQ.matches) { shownT = 1; shownA = 1; outT = 1; revealWords(); return; }
+    var pts = window.__dvHousePts ? window.__dvHousePts(900) : [];
+    var list = SPECKS[cur], np = pts.length;
+    for (var i = 0; i < list.length; i++) {
+      var q = list[i];
+      if (np) { var p = pts[(Math.random() * np) | 0]; q.fx = p[0]; q.fy = p[1]; q.frgb = parseCol(p[2]); }
+      else { q.fx = W * (0.3 + Math.random() * 0.4); q.fy = -20 - Math.random() * 120; q.frgb = q.rgb; }
+      q.fd = 0.1 + Math.random() * 0.6; q.fu = 0;
+    }
+    /* the rest of the house's dots drift down a little and fade, so the house dissolves rather than vanishes */
+    dust = [];
+    for (var j = 0; j < np; j += 2) { var d = pts[j]; dust.push({ x: d[0], y: d[1], vx: (Math.random() - 0.5) * 40, vy: 40 + Math.random() * 110, rgb: parseCol(d[2]), sz: (d[3] || 1.2) * 0.9, life: 0.9 + Math.random() * 0.9, age: 0 }); }
+    fly = 0; flyOn = true; shownT = 1; shownA = 1; outT = 1;
+    setTimeout(revealWords, 1000);
+  };
+  /* leaving for the projects: the specks lift and fade, the house comes back */
+  var leaving = false;   /* while it slides away, the scroll check below must not switch it back on */
+  window.__calLeave = function () { shownT = 0; outT = 0; flyOn = false; dust = []; leaving = true; };
+  /* arriving any other way (a refresh on the calendar, Reduce Motion): everything is simply there */
+  window.__calShowNow = function () { shownT = 1; shownA = 1; outT = 1; outA = 1; window.__dvCalOut = 1; flyOn = false; SPECKS.forEach(function (l) { l.forEach(function (q) { q.fu = 1; }); }); revealWords(); };
+  /* reached by an ordinary scroll (a scrollbar, a screen reader): fade the specks and words in */
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) {
+      es.forEach(function (en) {
+        if (!en.isIntersecting) { leaving = false; return; }
+        if (en.intersectionRatio > 0.55 && shownT === 0 && !flyOn && !leaving) { shownT = 1; outT = 1; SPECKS.forEach(function (l) { l.forEach(function (q) { q.fu = 1; }); }); revealWords(); }
+      });
+    }, { threshold: [0, 0.55, 0.8] }).observe(sec);
+  }
+  function ease(u) { return u * u * u * (u * (u * 6 - 15) + 10); }
+  var last = performance.now(), t = 0;
+  function frame(now) {
+    requestAnimationFrame(frame);
+    var dt = Math.min(0.05, (now - last) / 1000); last = now; t += dt;
+    var reduce = reduceQ.matches;
+    shownA += (shownT - shownA) * (1 - Math.exp(-dt * (shownT ? 6 : 4)));
+    outA += (outT - outA) * (1 - Math.exp(-dt * (outT ? 2.6 : 2.2)));
+    window.__dvCalOut = outA;
+    var r0 = sec.getBoundingClientRect();
+    var near = r0.top < H && r0.bottom > 0;
+    if (!near && !flyOn && !dust.length) { if (cv.dataset.clear !== '1') { ctx.clearRect(0, 0, W, H); cv.dataset.clear = '1'; } return; }
+    cv.dataset.clear = '0';
+    ctx.clearRect(0, 0, W, H);
+    if (flyOn) { fly += dt; if (fly > 2.8) flyOn = false; }
+    // the house's leftover dust
+    for (var di = dust.length - 1; di >= 0; di--) {
+      var d = dust[di]; d.age += dt; if (d.age > d.life) { dust.splice(di, 1); continue; }
+      d.x += d.vx * dt; d.y += d.vy * dt;
+      var da = (1 - d.age / d.life); ctx.globalAlpha = da * da * 0.7;
+      ctx.fillStyle = 'rgb(' + d.rgb[0] + ',' + d.rgb[1] + ',' + d.rgb[2] + ')';
+      ctx.fillRect(d.x - d.sz / 2, d.y - d.sz / 2, d.sz, d.sz);
+    }
+    if (shownA < 0.01) { ctx.globalAlpha = 1; return; }
+    var rects = new Map();
+    for (var mm = Math.max(0, cur - 1); mm <= Math.min(11, cur + 1); mm++) {
+      var list = SPECKS[mm];
+      for (var i = 0; i < list.length; i++) {
+        var q = list[i], rc = rects.get(q.btn);
+        if (!rc) { rc = q.btn.getBoundingClientRect(); rects.set(q.btn, rc); }
+        if (rc.right < -20 || rc.left > W + 20) continue;
+        var cx = rc.left + rc.width / 2, cy = rc.bottom - 2 - 32 - 6;   /* just above the day's number */
+        var wob = reduce ? 0 : 1;
+        var tx = cx + q.ox + wob * 1.3 * Math.sin(t * q.sp + q.ph), ty = cy + q.oy + wob * 1.0 * Math.cos(t * q.sp * 0.8 + q.ph * 1.7);
+        var x = tx, y = ty, rgb = q.rgb, a = q.al * (0.75 + 0.25 * Math.sin(t * 2.1 * q.sp + q.ph * 3) * wob);
+        if (q.fu < 1) {
+          var u = flyOn ? Math.max(0, Math.min(1, (fly - q.fd) / 1.9)) : 1; q.fu = u;
+          var e = ease(u);
+          x = q.fx + (tx - q.fx) * e + Math.sin(e * 3.1416) * 18 * Math.sin(q.ph);
+          y = q.fy + (ty - q.fy) * e;
+          rgb = [q.frgb[0] + (q.rgb[0] - q.frgb[0]) * e | 0, q.frgb[1] + (q.rgb[1] - q.frgb[1]) * e | 0, q.frgb[2] + (q.rgb[2] - q.frgb[2]) * e | 0];
+        } else if (!shownT) {
+          y -= (1 - shownA) * 26;   /* lifting away on the way back */
+        }
+        if (y < -10 || y > H + 10) continue;
+        ctx.globalAlpha = Math.min(1, a) * shownA;
+        ctx.fillStyle = 'rgb(' + rgb[0] + ',' + rgb[1] + ',' + rgb[2] + ')';
+        var z = q.sz; ctx.fillRect(x - z / 2, y - z / 2, z, z);
+      }
+    }
+    ctx.globalAlpha = 1;
+  }
+  requestAnimationFrame(frame);
 })();
 </script>
 </body>
