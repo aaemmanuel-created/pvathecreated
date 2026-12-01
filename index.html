@@ -3735,6 +3735,11 @@
   .air-page { position: fixed; inset: 0; z-index: 2147482650; background: #fff; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
     opacity: 0; transition: opacity .5s cubic-bezier(.4,0,.2,1); color: #1a1612; }
   .air-page.on { opacity: 1; }
+  .air-page { scroll-snap-type: y mandatory; scroll-padding-top: calc(76px + env(safe-area-inset-top)); scroll-behavior: smooth; }   /* scrolling settles on the next verse (Emmanuel, 1 Dec) */
+  .air-pg-card, .air-step, .air-pg-verses > li:not(:first-child) { scroll-snap-align: start; }   /* each swipe lands on the next verse; a step's first verse arrives with its title */
+  .air-pg-credit { scroll-snap-align: end; }
+  .air-pg-verses > li { min-height: 56svh; }
+  @media (prefers-reduced-motion: reduce) { .air-page { scroll-behavior: auto; } }
   .air-page[hidden] { display: none; }
   /* the back circle as real liquid glass (Emmanuel, 1 Dec; DESIGN §6.1): a clear body that blurs and (on Chromium) bends what scrolls under it,
      a lit top edge, warm/cool fringes at the sides, a highlight top-left, a soft shadow; it materialises with the page */
@@ -3771,18 +3776,16 @@
   .air-pg-focus { margin: 0; font: 400 24px/1.25 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #c8323c; }   /* red (Emmanuel, 1 Dec) */
   .air-page.no-anim, .air-page.no-anim * { transition: none !important; }   /* reopened by a refresh: simply there */
   .air-road { list-style: none; margin: 8px 0 0; padding: 0; }
-  .air-step { padding: 0 0 56px; scroll-margin-top: calc(80px + env(safe-area-inset-top)); }   /* more room between steps than between verses */
+  .air-step { padding: 0; }   /* more room between steps than between verses */
   .air-step:last-child { padding-bottom: 0; }
-  .air-step-t { margin: 0 0 16px; font: 500 18px/1.3 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #1a1612; }
-  .air-pg-verses { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 24px; }
-  .air-pg-verses q { display: block; quotes: none; font: 300 18px/1.55 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #1a1612; }
-  .air-pg-verses cite { display: block; margin: 0 0 4px; font: 500 13px/1.4 'Helvetica Neue', Helvetica, Arial, sans-serif; font-style: normal; letter-spacing: 0.02em; color: rgba(26,22,18,0.66); }   /* dark grey: red kept for the title and focus (design pass, 1 Dec) */
+  .air-step-t { margin: 0 0 32px; font: 500 24px/1.25 'Helvetica Neue', Helvetica, Arial, sans-serif; letter-spacing: -0.005em; color: #1a1612; }   /* bigger (Emmanuel, 1 Dec) */
+  .air-pg-verses { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0; }   /* one verse at a time (Emmanuel, 1 Dec) */
+  .air-pg-verses q { display: block; quotes: none; font: 300 23px/1.55 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #1a1612; }
+  .air-pg-verses cite { display: block; margin: 0 0 8px; font: 500 15px/1.4 'Helvetica Neue', Helvetica, Arial, sans-serif; font-style: normal; letter-spacing: 0.02em; color: rgba(26,22,18,0.66); }   /* dark grey: red kept for the title and focus (design pass, 1 Dec) */
   .air-pg-credit { margin: 32px 0 0; font: 400 11px/1.5 'Helvetica Neue', Helvetica, Arial, sans-serif; color: rgba(26,22,18,0.62); }
   @media (prefers-reduced-motion: reduce) { .air-page, .air-pg-card, .air-pg-back { transition: opacity .2s ease; transform: none; filter: none; } }
   @media (prefers-reduced-transparency: reduce) { .air-pg-card { background: #fff5f6; } }
-  /* Design pass (1 Dec): fade under the back button, scripture on the page, jump row, balanced titles */
-  .air-pg-fade { position: fixed; z-index: 1; top: 0; left: 0; right: 0; height: calc(76px + env(safe-area-inset-top)); pointer-events: none;
-    background: linear-gradient(to bottom, #fff 0%, #fff 55%, rgba(255,255,255,0) 100%); }
+  /* Design pass (1 Dec; top fade removed at Emmanuel's word): scripture on the page, jump row, balanced titles */
   .air-pg-body { box-sizing: border-box; width: min(560px, calc(100% - 32px)); margin: 0 auto calc(48px + env(safe-area-inset-bottom)); padding: 0 24px; text-align: left;
     opacity: 0; transform: translateY(16px); transition: opacity .7s cubic-bezier(.22,1,.36,1) .5s, transform .8s cubic-bezier(.22,1,.36,1) .5s; }
   .air-page.on .air-pg-body { opacity: 1; transform: none; }
@@ -9093,7 +9096,6 @@ Lord you are Holy, Holy, Holy</p>
 </div>
 <!-- Air Support as a page of its own (Emmanuel, 1 Dec: 'let the page turn white, and then that glass pop-up be another page') -->
 <section class="air-page" id="air-page" role="dialog" aria-modal="true" aria-labelledby="air-pg-h" hidden>
-  <div class="air-pg-fade" aria-hidden="true"></div>
   <button class="air-pg-back" id="air-pg-back" type="button" aria-label="Back to the calendar">&#8249;</button>
   <div class="air-pg-card" id="air-pg-card"></div>
   <div class="air-pg-body" id="air-pg-body"></div>
