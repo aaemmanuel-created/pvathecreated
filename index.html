@@ -3632,36 +3632,35 @@
   .cal-count.one { grid-template-columns: 1fr; }
   .cal-cd-head { width: 100%; max-width: 420px; margin: 20px 0 0; text-align: left; font: 400 11px/1.4 'Helvetica Neue', Helvetica, Arial, sans-serif; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cal-soft); }   /* 'Next event' over the countdowns (Emmanuel, 29 Nov) */
   .cal-cd-head + .cal-count { margin-top: 8px; }
-  .cal-cd-name { font: 400 16px/1.4 'Helvetica Neue', Helvetica, Arial, sans-serif; color: var(--cal-ink); }
-  .cal-cd-time { margin-top: 12px !important; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; font: 200 36px/1 'Helvetica Neue', Helvetica, Arial, sans-serif; color: var(--cal-ink); font-variant-numeric: tabular-nums; min-height: 52px; }   /* across the whole width (Emmanuel, 1 Dec: 'extend the countdown') */
-  .cal-count:not(.one) .cal-cd-time { font-size: 26px; min-height: 42px; }
-  .cal-cd-time.soon { display: block; }
+  .cal-cd-name { display: inline; font: 400 13px/1.4 'Helvetica Neue', Helvetica, Arial, sans-serif; color: var(--cal-ink); }
+  .cal-cd-time { margin-top: 8px !important; display: flex; justify-content: flex-start; gap: 8px; font: 200 24px/1 'Helvetica Neue', Helvetica, Arial, sans-serif; color: var(--cal-ink); font-variant-numeric: tabular-nums; min-height: 38px; }   /* back to the small one on the left (Emmanuel, 1 Dec) */
   .cal-cd-time span { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 30px; }
   .cal-cd-time small { font: 400 11px/1 'Helvetica Neue', Helvetica, Arial, sans-serif; letter-spacing: 0.08em; color: var(--cal-soft); }
   .cal-cd-time.soon { font: 300 16px/1.4 'Helvetica Neue', Helvetica, Arial, sans-serif; color: var(--cal-soft); align-items: center; }
-  .cal-cd-date { margin-top: 4px !important; font: 300 13px/1.4 'Helvetica Neue', Helvetica, Arial, sans-serif; color: var(--cal-soft); }
+  .cal-cd-date:not(:empty)::before { content: ', '; }   /* the event, comma, the date (Emmanuel, 1 Dec) */
+  .cal-cd-date { display: inline; margin-top: 0 !important; font: 300 13px/1.4 'Helvetica Neue', Helvetica, Arial, sans-serif; color: var(--cal-soft); }
   .dv-cal .cal-cd-date { opacity: 0; transition: opacity 1.1s cubic-bezier(.22,1,.36,1); transition-delay: var(--cd-in, .5s); }   /* the date under the countdown arrives with it */
   .dv-cal.dv-in .cal-cd-date { opacity: 1; }
-  .dv-cal .cal-name { transition: transform .4s cubic-bezier(.3,1.5,.5,1), background-color .9s ease .25s, border-color .9s ease .25s, color .2s ease, box-shadow .3s ease; } .dv-cal:not(.dv-in) .cal-name { background-color: transparent; border-color: transparent; }   /* the pill's wash arrives with its words */
+  .dv-cal .cal-name { transition: transform .4s cubic-bezier(.3,1.5,.5,1), background-color .9s ease .25s, border-color .9s ease .25s, color .2s ease, box-shadow .3s ease; } .dv-cal:not(.dv-in) .cal-name { background-color: transparent; }   /* the pill's wash arrives with its words */
   .dv-cal .cal-cd-time { opacity: 0; transition: opacity 1.1s cubic-bezier(.22,1,.36,1) .5s; transition-delay: var(--cd-in, .5s); }
   .dv-cal.dv-in .cal-cd-time { opacity: 1; }
   @media (prefers-reduced-motion: reduce) { .dv-cal .cal-cd-time { opacity: 1; transition: none; } }
   /* spacing (Emmanuel, 29 Nov: 'using the design guidelines' — DESIGN §2.3: one scale 4/8/12/16/24/32/48, small gaps inside a
      group, big between groups): three lines (8 apart) · 32 · month, weekdays, days, detail (8/8/12) · 32 · next event (8 inside) */
-  .cal-lines { list-style: none; margin: 0 0 32px; padding: 0; width: 100%; max-width: 420px; display: flex; flex-direction: column; gap: 8px; }
+  .cal-lines { list-style: none; margin: 0 0 56px;   /* more air between the lines and the calendar (Emmanuel, 1 Dec) */ padding: 0; width: 100%; max-width: 420px; display: flex; flex-direction: column; gap: 8px; }
   .cal-lines li { display: block; text-align: left; font: 300 20px/1.4 'Helvetica Neue', Helvetica, Arial, sans-serif; color: var(--cal-soft); }
   .cal-lines b { font: 400 20px/1.4 'Helvetica Neue', Helvetica, Arial, sans-serif; color: var(--cal-ink); }
   /* the three names are pills (Emmanuel, 1 Dec: 'a border around … in a way that it attracts the user to click it … not as bright,
      but once clicked, it pops out'): soft wash + hairline at rest, they brighten and spring forward when pressed */
-  .cal-name { --nc: var(--cal-air); position: relative; display: inline-flex; align-items: center; gap: 6px; margin: 0 2px 0 -10px; padding: 2px 10px; border-radius: 999px; cursor: pointer;
-    font: 400 20px/1.4 'Helvetica Neue', Helvetica, Arial, sans-serif; color: color-mix(in srgb, var(--nc) 82%, transparent);
-    background: color-mix(in srgb, var(--nc) 10%, transparent); border: 1px solid color-mix(in srgb, var(--nc) 32%, transparent);
+  .cal-name { --nc: var(--cal-air); position: relative; display: inline-flex; align-items: center; gap: 4px; margin: 0 2px 0 -6px; padding: 0 6px; border-radius: 4px; cursor: pointer;   /* a highlighter mark, not a pill (Emmanuel, 1 Dec): rectangular, soft, still reads as the sentence */
+    font: 400 20px/1.4 'Helvetica Neue', Helvetica, Arial, sans-serif; color: var(--nc);
+    background: color-mix(in srgb, var(--nc) 13%, transparent); border: 0;   /* a soft highlight, no border (Emmanuel, 1 Dec) */
     transition: transform .4s cubic-bezier(.3,1.5,.5,1), background-color .2s ease, border-color .2s ease, color .2s ease, box-shadow .3s ease; -webkit-tap-highlight-color: transparent; }
   .cal-name.fc { --nc: var(--cal-fc); } .cal-name.tfa { --nc: var(--cal-ink); }
   .cal-name::before { content: '\203A'; order: 2; font-size: 1.05em; line-height: 1; opacity: .85; transform: translateY(-1px); }
-  .cal-name:hover { background: color-mix(in srgb, var(--nc) 18%, transparent); color: var(--nc); }
-  .cal-name:active, .cal-name.pop { transform: scale(1.07); color: var(--nc); background: color-mix(in srgb, var(--nc) 26%, transparent); border-color: color-mix(in srgb, var(--nc) 70%, transparent);
-    box-shadow: 0 0 0 4px color-mix(in srgb, var(--nc) 10%, transparent), 0 8px 24px -8px color-mix(in srgb, var(--nc) 60%, transparent); transition-duration: .18s, .12s, .12s, .12s, .18s; }
+  .cal-name:hover { background: color-mix(in srgb, var(--nc) 22%, transparent); }
+  .cal-name:active, .cal-name.pop { transform: scale(1.05); background: color-mix(in srgb, var(--nc) 30%, transparent);
+    box-shadow: 0 8px 24px -8px color-mix(in srgb, var(--nc) 60%, transparent); transition-duration: .18s, .12s, .12s, .12s, .18s; }
   .cal-name::after { content: ''; position: absolute; left: -6px; right: -6px; top: 50%; height: 44px; transform: translateY(-50%); }
   .cal-name:focus-visible { outline: 1px solid var(--cal-soft); outline-offset: 3px; }
   @media (prefers-reduced-motion: reduce) { .cal-name:active, .cal-name.pop { transform: none; } }
@@ -3825,16 +3824,17 @@
     padding: calc(48px + env(safe-area-inset-top)) 16px calc(48px + env(safe-area-inset-bottom));
     display: flex; flex-direction: column; align-items: center; justify-content: flex-start; text-align: left; --loop-w: min(84vw, 50svh, 440px); }   /* title at the top (Emmanuel, 1 Dec) */
   .loop-mid { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; }
-  .loop-sub { text-align: center; }   /* the line centred, over the circles (Emmanuel, 1 Dec) */
+  /* the line sits right under the title (Emmanuel, 1 Dec) */
   .dv-night .dv-loop { background: #000; color: #fff; }
   .loop-dots { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3; display: block; }
   .dv-loop > *:not(.loop-dots) { position: relative; z-index: 4; }
   .loop-h, .loop-sub { width: var(--loop-w); box-sizing: border-box; }
-  .loop-h { width: min(420px, 100%); }   /* the words start at the circles' left edge */
+  .loop-h, .loop-sub { width: min(420px, 100%); }
+  .loop-sub2 { margin-top: 4px !important; }   /* under the line (Emmanuel, 1 Dec) */   /* the words start at the circles' left edge */
   .loop-h { margin: 0; font: 400 32px/1.15 'Helvetica Neue', Helvetica, Arial, sans-serif; letter-spacing: 0.04em; }
-  .loop-sub { margin: 0; font: 300 18px/1.4 'Helvetica Neue', Helvetica, Arial, sans-serif; color: rgba(26,22,18,0.68); text-wrap: balance; }
+  .loop-sub { margin: 8px 0 0; font: 300 18px/1.4 'Helvetica Neue', Helvetica, Arial, sans-serif; color: rgba(26,22,18,0.68); text-wrap: balance; }
   .dv-night .loop-sub { color: rgba(255,255,255,0.68); }
-  .loop-ring { width: var(--loop-w); aspect-ratio: 1; margin-top: 32px; }
+  .loop-ring { width: var(--loop-w); aspect-ratio: 1; }
   @media (max-height: 740px) { .dv-loop { --loop-w: min(80vw, 46svh, 400px); } .loop-ring { margin-top: 32px; } .loop-h { font-size: 28px; } }
   .cal-dots { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3; display: block; }
   .dv-cal > *:not(.cal-dots):not(.dv-sr) { position: relative; z-index: 4; }
@@ -3848,8 +3848,8 @@
   /* short phones (iPhone SE and the like): tighter, so the whole calendar fits one screen */
   @media (max-height: 740px) {
     .dv-cal { padding-top: calc(16px + env(safe-area-inset-top)); padding-bottom: calc(16px + env(safe-area-inset-bottom)); }
-    .cal-cd-head { margin-top: 16px; } .cal-cd-time { font-size: 32px; min-height: 48px; margin-top: 8px !important; } .cal-cd-date { margin-top: 4px !important; }
-    .cal-lines { margin-bottom: 24px; gap: 4px; } .cal-lines li { font-size: 16px; } .cal-lines b, .cal-name { font-size: 16px; }
+    .cal-cd-head { margin-top: 16px; } .cal-cd-time { font-size: 20px; min-height: 32px; }
+    .cal-lines { margin-bottom: 36px; gap: 4px; } .cal-lines li { font-size: 16px; } .cal-lines b, .cal-name { font-size: 16px; }
     .cal-head { margin-bottom: 0; } .cal-dow { padding: 4px 0 4px; }
     .cal-day, .cal-blank { height: 44px; } .cal-detail { min-height: 20px; margin-top: 8px; }
   }
@@ -4026,8 +4026,9 @@ window.__tint = function (top, bot) {
     <section class="dv-loop" id="dv-loop" aria-labelledby="loop-h">
       <canvas class="loop-dots" id="loop-dots" aria-hidden="true"></canvas>
       <h2 class="loop-h" id="loop-h">TF: LOOP</h2>
+      <p class="loop-sub">A fragrant offering pleasing to God</p>
+      <p class="loop-sub loop-sub2">Across multiple cities</p>
       <div class="loop-mid">
-        <p class="loop-sub">A fragrant offering pleasing to God</p>
         <div class="loop-ring" id="loop-ring" role="img" aria-label="Three circles of light, one inside the other: a nucleus, an inner circle and an outer circle."></div>
       </div>
     </section>
@@ -9729,7 +9730,7 @@ Lord you are Holy, Holy, Holy</p>
     words.forEach(function (w, i) { if (i) el.appendChild(document.createTextNode(' ')); var sp = document.createElement('span'); sp.className = 'dv-w dv-ws'; sp.textContent = w; sp.style.setProperty('--d', (d0 + step * n++).toFixed(2) + 's'); el.appendChild(sp); });
     return n;
   }
-  var at = 0.3; at += split(sec.querySelector('.loop-h'), at, 0.12) * 0.12 + 0.7; split(sec.querySelector('.loop-sub'), at, 0.08);   /* the title first, then the line (Emmanuel, 1 Dec) */
+  var at = 0.3; at += split(sec.querySelector('.loop-h'), at, 0.12) * 0.12 + 0.7; at += split(sec.querySelector('.loop-sub'), at, 0.08) * 0.08 + 0.2; split(sec.querySelector('.loop-sub2'), at, 0.08);   /* the title first, then the line, then 'Across multiple cities' (Emmanuel, 1 Dec) */
   function reveal() { sec.classList.add('dv-in'); }
   /* the circles: radii as parts of the ring's half-width */
   var R1 = 0.3, R2 = 0.64, R3 = 1;
