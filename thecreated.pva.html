@@ -3632,7 +3632,7 @@
   .dv-night .dv-pass:focus-within { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--pc, #fff) 70%, transparent); }
 
   /* ---- 3 · the 2027 calendar (Emmanuel, 29 Nov): Air Support Monday to Friday, Formation Council (fellowship
-     dinners) on the 2nd and 4th Friday of each month, TF: Alignment (the retreat) twice a year, dates to come.
+     dinners) on the 4th Friday of each month (once a month since 1 Dec; was the 2nd and 4th), TF: Alignment (the retreat) twice a year, dates to come.
      One month at a time, swiped sideways like the projects; ‹ › on a mouse. Colours: Air Support lilac,
      Formation Council red, TF: Alignment gold — the site's own purple, red and gold. */
   .dv-cal { --cal-ink: #1a1612; --cal-soft: rgba(26,22,18,0.68); --cal-line: rgba(26,22,18,0.14);
@@ -4039,13 +4039,13 @@ window.__tint = function (top, bot) {
     </div>
 
     <!-- 3 · The 2027 calendar (Emmanuel, 29 Nov). The days are worked out in the script below
-         (Air Support Monday–Friday; Formation Council the 2nd and 4th Friday; TF: Alignment dates to come). -->
+         (Air Support Monday–Friday; Formation Council the 4th Friday; TF: Alignment dates to come). -->
     <section class="dv-cal" id="dv-cal" aria-labelledby="cal-h">
       <h2 class="dv-sr" id="cal-h">Calendar 2027</h2>
       <canvas class="cal-dots" id="cal-dots" aria-hidden="true"></canvas>
       <ul class="cal-lines">
         <li><span><button type="button" class="cal-name air" id="cal-air-open" aria-haspopup="dialog">TF: Air Support</button> 5 days a week.</span></li>
-        <li><span><button type="button" class="cal-name fc" id="cal-fc-open" aria-haspopup="dialog">Formation Council</button> twice a month.</span></li>
+        <li><span><button type="button" class="cal-name fc" id="cal-fc-open" aria-haspopup="dialog">Formation Council</button> once a month.</span></li>
         <li><span><button type="button" class="cal-name tfa" id="cal-tfa-open" aria-haspopup="dialog">TF: Alignment</button> twice a year.</span></li>
       </ul>
       <div class="cal-year">
@@ -9234,7 +9234,7 @@ Lord you are Holy, Holy, Holy</p>
 </section>
 <script>
 /* 3 · the 2027 calendar (Emmanuel, 29 Nov 2026). Air Support: Monday to Friday. Formation Council (fellowship
-   dinners): the 2nd and 4th Friday of each month. TF: Alignment (the retreat): twice a year, dates to come — when
+   dinners): the 4th Friday of each month (once a month since 1 Dec). TF: Alignment (the retreat): twice a year, dates to come — when
    Emmanuel gives them, list them in TFA as ['2027-MM-DD', …] and they get gold specks.
    29 Nov, later (Emmanuel: 'let the days look like mini particle dots above them where there's a TF event … show the
    transition of the particles from section 2 to section 3 in that way'): every event day has a small cloud of specks
@@ -9255,7 +9255,7 @@ Lord you are Holy, Holy, Holy</p>
   function whatsOn(d) {
     var wd = d.getDay(), on = [];
     if (wd >= 1 && wd <= 5) on.push('air');
-    if (wd === 5) { var nth = Math.ceil(d.getDate() / 7); if (nth === 2 || nth === 4) on.push('fc'); }
+    if (wd === 5) { var nth = Math.ceil(d.getDate() / 7); if (nth === 4) on.push('fc'); }   /* once a month, the 4th Friday (Emmanuel, 1 Dec; was the 2nd and 4th) */
     if (TFA.indexOf(YEAR + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate())) >= 0) on.push('tfa');
     return on;
   }
@@ -9373,7 +9373,7 @@ Lord you are Holy, Holy, Holy</p>
   /* Formation Council and TF: Alignment open the same page (Emmanuel, 1 Dec), with only what is known so far */
   var PG = {
     air: { c: '#c8323c' },
-    fc: { c: '#7e48c0', when: 'Second and fourth Friday', title: 'Formation Council', time: '7pm, UK time', about: 'Fellowship dinner' },
+    fc: { c: '#7e48c0', when: 'Fourth Friday of the month', title: 'Formation Council', time: '7pm, UK time', about: 'Fellowship dinner' },
     tfa: { c: '#1a1612', when: 'Twice a year', title: 'TF: Alignment', time: 'Dates to come', about: 'The retreat' }
   };
   var airKind = 'air';
