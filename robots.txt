@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://pvathecreated.co/sitemap.xml
+Sitemap: https://theformatpva.co/sitemap.xml

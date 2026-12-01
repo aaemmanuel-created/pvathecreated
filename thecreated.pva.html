@@ -7,7 +7,7 @@
      Fonts; the dove's helpers are workers made in the page (blob:). A new outside source must be added here or it is blocked. -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' blob:; worker-src 'self' blob:; child-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' blob: data:; connect-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://pvathecreated.co/#site","url":"https://pvathecreated.co/","name":"thecreated","inLanguage":"en-GB"},{"@type":"Organization","@id":"https://pvathecreated.co/#org","url":"https://pvathecreated.co/","name":"thecreated","logo":"https://pvathecreated.co/og-dove-glide.jpg"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://theformatpva.co/#site","url":"https://theformatpva.co/","name":"thecreated","inLanguage":"en-GB"},{"@type":"Organization","@id":"https://theformatpva.co/#org","url":"https://theformatpva.co/","name":"thecreated","logo":"https://theformatpva.co/og-dove-glide.jpg"}]}</script>
 <script>
   /* not to be shown inside someone else's page (a meta tag can't set frame-ancestors on GitHub Pages) */
   if (window.top !== window.self) { document.documentElement.style.display = 'none'; try { window.top.location = window.self.location.href; } catch (e) {} }
@@ -55,7 +55,7 @@
 <title>thecreated</title>
 <meta name="description" content="The Format — revealing Yahweh. Powered by pvaOS™." />
 <!-- theme-color is created by the first script in <head>, already in the right colour (24 Nov) -->
-<link rel="canonical" href="https://pvathecreated.co/" />
+<link rel="canonical" href="https://theformatpva.co/" />
 
 <!-- Favicon + iOS Add-to-Home-Screen icon -->
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png" />
@@ -67,9 +67,9 @@
 <meta property="og:site_name"   content="thecreated" />
 <meta property="og:title"       content="thecreated" />
 <meta property="og:description" content="The Format — revealing Yahweh. Powered by pvaOS™." />
-<meta property="og:url"         content="https://pvathecreated.co/" />
-<meta property="og:image"       content="https://pvathecreated.co/og-dove-glide.jpg" />
-<meta property="og:image:secure_url" content="https://pvathecreated.co/og-dove-glide.jpg" />
+<meta property="og:url"         content="https://theformatpva.co/" />
+<meta property="og:image"       content="https://theformatpva.co/og-dove-glide.jpg" />
+<meta property="og:image:secure_url" content="https://theformatpva.co/og-dove-glide.jpg" />
 <meta property="og:image:type"  content="image/jpeg" />
 <meta property="og:image:width"  content="1200" />
 <meta property="og:image:height" content="630" />
@@ -79,7 +79,7 @@
 <meta name="twitter:card"        content="summary_large_image" />
 <meta name="twitter:title"       content="thecreated" />
 <meta name="twitter:description" content="The Format — revealing Yahweh. Powered by pvaOS™." />
-<meta name="twitter:image"       content="https://pvathecreated.co/og-dove-glide.jpg" />
+<meta name="twitter:image"       content="https://theformatpva.co/og-dove-glide.jpg" />
 <meta name="twitter:image:alt"   content="A dove made of points of light, gliding over a purple, red and black bleed." />
 
 <!-- fonts served from this site, not Google's (29 Nov 2026): fonts/fonts.css, licences beside the files -->
@@ -3331,6 +3331,23 @@
   #view-project-hall.hall-on .hall-title, #view-project-hall.hall-on .hall-desc { opacity: 0; filter: blur(6px); }
   #view-project-hall.hall-on.hall-formed .hall-title { opacity: 1; filter: none; transition-delay: 1.6s; }   /* 27 Nov: the slide is slower (2.8 s), so the words wait a little longer */
   #view-project-hall.hall-on.hall-formed .hall-desc { opacity: 1; filter: none; transition-delay: 2.2s; }
+
+  /* Arrival order (Emmanuel, 1 Dec): the particle ball forms (hall-formed), then the title, the line under it and the names;
+     then the card and the tag slide in (--cards-in, set from how many names there are) */
+  #view-project-hall.hall-on.hall-formed .hall-title { transition-delay: .2s; }
+  #view-project-hall.hall-on.hall-formed .hall-desc { transition-delay: .8s; }
+  #view-project-hall.hall-on.hall-formed .hall-names li { transition-delay: calc(var(--d, 1.3s) + .1s); }
+  #view-project-hall.hall-arriving .hall-tile { transition-delay: var(--cards-in, 3s), var(--cards-in, 3s), var(--cards-in, 3s); }
+  #view-project-hall .hall-head .hall-tagline, #view-project-hall.hall-on:not(.hall-formed) .hall-head .hall-tagline { transform: translate(100%, -50%); transition: opacity .4s ease, filter .4s ease, transform .9s cubic-bezier(.22,1,.36,1); }
+  #view-project-hall.hall-on.hall-formed .hall-head .hall-tagline { transform: translate(0, -50%); transition-delay: 0s, 0s, var(--cards-in, 3s); }
+  @media (prefers-reduced-motion: reduce) { #view-project-hall .hall-head .hall-tagline { transform: translate(0, -50%); transition: none; } }
+  /* Matte cards (Emmanuel, 1 Dec): a project with a tag wears its colour flat — Grounding purple, Righteous red, Lifted gold — no glass */
+  html #view-project-hall.hall-matte .hall-tile, html #view-project-hall.hall-matte .hall-open.has-cds .hall-open-card {
+    background: var(--mc); -webkit-backdrop-filter: none; backdrop-filter: none; border: 0;
+    box-shadow: 0 1px 2px rgba(26,22,18,0.10), 0 18px 36px -18px rgba(26,22,18,0.38); }
+  html #view-project-hall.hall-matte .hall-tile::before, html #view-project-hall.hall-matte .hall-open.has-cds .hall-open-card::before { display: none; }
+  html #view-project-hall.hall-matte .hall-tile::after, html #view-project-hall.hall-matte .hall-open.has-cds .hall-open-card::after { display: none; }
+  #view-project-hall.hall-matte .hall-label, #view-project-hall.hall-matte .hall-open-label { color: rgba(255,255,255,0.94); }
   /* A card carried into the top half (24 Nov) */
   .hall-open { position: fixed; inset: 0; z-index: 2; pointer-events: none; visibility: hidden; }
   .hall-open.on { visibility: visible; }
@@ -3647,7 +3664,7 @@
   @media (prefers-reduced-motion: reduce) { .dv-cal .cal-cd-time { opacity: 1; transition: none; } }
   /* spacing (Emmanuel, 29 Nov: 'using the design guidelines' — DESIGN §2.3: one scale 4/8/12/16/24/32/48, small gaps inside a
      group, big between groups): three lines (8 apart) · 32 · month, weekdays, days, detail (8/8/12) · 32 · next event (8 inside) */
-  .cal-lines { list-style: none; margin: 0 0 56px;   /* more air between the lines and the calendar (Emmanuel, 1 Dec) */ padding: 0; width: 100%; max-width: 420px; display: flex; flex-direction: column; gap: 8px; }
+  .cal-lines { list-style: none; margin: 0 0 56px;   /* more air between the lines and the calendar (Emmanuel, 1 Dec) */ padding: 0; width: 100%; max-width: 420px; display: flex; flex-direction: column; gap: 16px; }   /* wider between the three lines (Emmanuel, 1 Dec) */
   .cal-lines li { display: block; text-align: left; font: 300 20px/1.4 'Helvetica Neue', Helvetica, Arial, sans-serif; color: var(--cal-soft); }
   .cal-lines b { font: 400 20px/1.4 'Helvetica Neue', Helvetica, Arial, sans-serif; color: var(--cal-ink); }
   /* the three names are pills (Emmanuel, 1 Dec: 'a border around … in a way that it attracts the user to click it … not as bright,
@@ -3755,11 +3772,11 @@
     border: 1px solid rgba(255,255,255,0.85); color: #1a1612; font: 300 28px/1 'Helvetica Neue', Helvetica, Arial, sans-serif; cursor: pointer;
     display: grid; place-items: center; padding: 0 0 3px;
     background: linear-gradient(150deg, rgba(255,255,255,0.55) 0%, rgba(255,255,255,0.14) 45%, rgba(255,255,255,0.08) 62%, rgba(255,255,255,0.32) 100%);
-    -webkit-backdrop-filter: blur(4px) saturate(1.8) brightness(1.05); backdrop-filter: blur(4px) saturate(1.8) brightness(1.05);
-    box-shadow: inset 0 1px 0 #fff, inset 0 -1px 0 rgba(255,255,255,0.45), inset 1.5px 0 0 rgba(255,150,170,0.32), inset -1.5px 0 0 rgba(140,185,255,0.34),
+    -webkit-backdrop-filter: blur(4px) saturate(1.1) brightness(1.05); backdrop-filter: blur(4px) saturate(1.1) brightness(1.05);
+    box-shadow: inset 0 1px 0 #fff, inset 0 -1px 0 rgba(255,255,255,0.45), inset 0 0 0 1px rgba(26,22,18,0.07),   /* no pink/blue edge tints (Emmanuel, 1 Dec: 'remove the red ring') */
                 inset 0 0 10px rgba(255,255,255,0.35), 0 1px 2px rgba(26,22,18,0.10), 0 6px 18px -6px rgba(26,22,18,0.28);
     opacity: 0; transform: scale(.94); transition: opacity .4s ease .35s, transform .55s cubic-bezier(.3,1.35,.5,1) .35s; }
-  html.lg-bend .air-pg-back { -webkit-backdrop-filter: url(#lg) blur(1.5px) saturate(1.8) brightness(1.05); backdrop-filter: url(#lg) blur(1.5px) saturate(1.8) brightness(1.05); }
+  html.lg-bend .air-pg-back { -webkit-backdrop-filter: url(#lg) blur(1.5px) saturate(1.1) brightness(1.05); backdrop-filter: url(#lg) blur(1.5px) saturate(1.1) brightness(1.05); }
   .air-pg-back::before { content: ''; position: absolute; inset: 0; border-radius: inherit; z-index: -1; pointer-events: none;
     background: radial-gradient(70% 55% at 30% 18%, rgba(255,255,255,0.95), rgba(255,255,255,0) 60%), radial-gradient(60% 50% at 80% 90%, rgba(255,255,255,0.4), rgba(255,255,255,0) 70%); }
   .air-page.on .air-pg-back { opacity: 1; transform: none; }
@@ -3836,6 +3853,33 @@
   .dv-night .loop-sub { color: rgba(255,255,255,0.68); }
   .loop-ring { width: var(--loop-w); aspect-ratio: 1; }
   @media (max-height: 740px) { .dv-loop { --loop-w: min(80vw, 46svh, 400px); } .loop-ring { margin-top: 32px; } .loop-h { font-size: 28px; } }
+
+  /* ---- TF: LOOP page (Emmanuel, 1 Dec): ball → figures and incense → the four plans */
+  .lp-page { position: fixed; inset: 0; z-index: 2147482640; background: #000; color: #fff; opacity: 0; transition: opacity .45s cubic-bezier(.4,0,.2,1);
+    touch-action: none; overscroll-behavior: contain; -webkit-user-select: none; user-select: none; }
+  .lp-page.on { opacity: 1; } .lp-page:focus, .air-page:focus { outline: none; } .lp-page[hidden] { display: none; }
+  .lp-dots { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .lp-plans { position: absolute; inset: 0; display: grid; place-items: center; padding: calc(72px + env(safe-area-inset-top)) 16px calc(88px + env(safe-area-inset-bottom)); pointer-events: none; }
+  .lp-plans img { grid-area: 1 / 1; display: block; max-width: min(100%, 1100px); max-height: 100%; width: auto; height: auto; object-fit: contain; border-radius: 4px;
+    opacity: 0; transform: translateY(10px) scale(.985); filter: blur(4px); transition: opacity .7s cubic-bezier(.22,1,.36,1), transform .8s cubic-bezier(.22,1,.36,1), filter .7s cubic-bezier(.22,1,.36,1);
+    box-shadow: 0 2px 6px rgba(0,0,0,.4), 0 30px 80px -30px rgba(180,142,232,.35); }
+  .lp-plans img.on { opacity: 1; transform: none; filter: none; }
+  .lp-back { position: absolute; z-index: 3; top: calc(12px + env(safe-area-inset-top)); left: 12px; width: 44px; height: 44px; border-radius: 50%; cursor: pointer;
+    display: grid; place-items: center; padding: 0 0 3px; color: #fff; font: 300 28px/1 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    border: 1px solid rgba(255,255,255,.28); background: linear-gradient(150deg, rgba(255,255,255,.16), rgba(255,255,255,.04) 55%, rgba(255,255,255,.1));
+    -webkit-backdrop-filter: blur(6px) saturate(1.6); backdrop-filter: blur(6px) saturate(1.6); box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 6px 18px -6px rgba(0,0,0,.6); }
+  .lp-back:active { transform: scale(.96); }
+  .lp-back:focus-visible { outline: 1px solid rgba(255,255,255,.7); outline-offset: 3px; }
+  .lp-foot { position: absolute; z-index: 3; left: 0; right: 0; bottom: calc(24px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; align-items: center; gap: 12px; pointer-events: none; }
+  .lp-hint { margin: 0; font: 400 10px/1 'Courier Prime', monospace; letter-spacing: .4em; text-transform: uppercase; color: rgba(255,255,255,.6); transition: opacity .6s ease; }
+  .lp-hint.off { opacity: 0; }
+  .lp-dotsnav { display: flex; gap: 8px; }
+  .lp-dotsnav i { display: block; width: 16px; height: 2px; border-radius: 1px; background: rgba(255,255,255,.26); transition: background-color .3s ease, width .3s ease; }
+  .lp-dotsnav i.on { width: 24px; background: rgba(255,255,255,.86); }
+  .loop-ring { cursor: pointer; -webkit-tap-highlight-color: transparent; border-radius: 50%; }
+  .loop-ring:focus-visible { outline: 1px solid rgba(255,255,255,.5); outline-offset: 6px; }
+  @media (prefers-reduced-motion: reduce) { .lp-page, .lp-plans img { transition: opacity .2s ease; transform: none; filter: none; } }
+  @media (prefers-reduced-transparency: reduce) { .lp-back { background: rgb(28,28,30); -webkit-backdrop-filter: none; backdrop-filter: none; } }
   .cal-dots { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3; display: block; }
   .dv-cal > *:not(.cal-dots):not(.dv-sr) { position: relative; z-index: 4; }
   .dv-cal.dv-in .cal-title.hold .dv-w { opacity: 0.1; filter: blur(7px); transform: translateY(0.18em); transition: none; }   /* a new month's name starts blurred, then sharpens */
@@ -3849,7 +3893,7 @@
   @media (max-height: 740px) {
     .dv-cal { padding-top: calc(16px + env(safe-area-inset-top)); padding-bottom: calc(16px + env(safe-area-inset-bottom)); }
     .cal-cd-head { margin-top: 16px; } .cal-cd-time { font-size: 20px; min-height: 32px; }
-    .cal-lines { margin-bottom: 36px; gap: 4px; } .cal-lines li { font-size: 16px; } .cal-lines b, .cal-name { font-size: 16px; }
+    .cal-lines { margin-bottom: 36px; gap: 10px; } .cal-lines li { font-size: 16px; } .cal-lines b, .cal-name { font-size: 16px; }
     .cal-head { margin-bottom: 0; } .cal-dow { padding: 4px 0 4px; }
     .cal-day, .cal-blank { height: 44px; } .cal-detail { min-height: 20px; margin-top: 8px; }
   }
@@ -3999,7 +4043,7 @@ window.__tint = function (top, bot) {
       <h2 class="dv-sr" id="cal-h">Calendar 2027</h2>
       <canvas class="cal-dots" id="cal-dots" aria-hidden="true"></canvas>
       <ul class="cal-lines">
-        <li><span><button type="button" class="cal-name air" id="cal-air-open" aria-haspopup="dialog">Air Support</button> 5 days a week.</span></li>
+        <li><span><button type="button" class="cal-name air" id="cal-air-open" aria-haspopup="dialog">TF: Air Support</button> 5 days a week.</span></li>
         <li><span><button type="button" class="cal-name fc" id="cal-fc-open" aria-haspopup="dialog">Formation Council</button> twice a month.</span></li>
         <li><span><button type="button" class="cal-name tfa" id="cal-tfa-open" aria-haspopup="dialog">TF: Alignment</button> twice a year.</span></li>
       </ul>
@@ -4026,10 +4070,10 @@ window.__tint = function (top, bot) {
     <section class="dv-loop" id="dv-loop" aria-labelledby="loop-h">
       <canvas class="loop-dots" id="loop-dots" aria-hidden="true"></canvas>
       <h2 class="loop-h" id="loop-h">TF: LOOP</h2>
-      <p class="loop-sub">A fragrant offering pleasing to God</p>
-      <p class="loop-sub loop-sub2">Across multiple cities</p>
+      <p class="loop-sub">A fragrant offering pleasing to God.</p>
+      <p class="loop-sub loop-sub2">Across multiple cities.</p>
       <div class="loop-mid">
-        <div class="loop-ring" id="loop-ring" role="img" aria-label="Three circles of light, one inside the other: a nucleus, an inner circle and an outer circle."></div>
+        <div class="loop-ring" id="loop-ring" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Open TF: LOOP. Three circles of light, one inside the other."></div>
       </div>
     </section>
 
@@ -8765,6 +8809,8 @@ Lord you are Holy, Holy, Holy</p>
     if (ORDER[tab]) names = ORDER[tab].slice();
     list.textContent = '';
     names.forEach(function (n, k) { var li = document.createElement('li'); li.textContent = n; li.style.setProperty('--d', (1.3 + k * 0.28).toFixed(2) + 's'); list.appendChild(li); });
+    window.__hallCardsIn = names.length ? 1.4 + (names.length - 1) * 0.28 + 1.0 : 1.6;   /* the card and the tag slide in once the names are there (Emmanuel, 1 Dec) */
+    hall.style.setProperty('--cards-in', window.__hallCardsIn.toFixed(2) + 's');
     hallGo(0, true);
     people.hidden = !names.length;
     fitHallDesc();
@@ -8786,7 +8832,9 @@ Lord you are Holy, Holy, Holy</p>
     }
     /* the tiles take the tag's colour (Emmanuel, 27 Nov: 'let those tiles match the tag'): the wash on every tile and the liquid in
        the glass Music tile and its open card are the thread's colour, deep and light */
+    hall.classList.toggle('hall-matte', !!tc);   /* matte cards in the tag's colour (Emmanuel, 1 Dec: 'I'm not sure I like the glass look') */
     if (tc) {
+      hall.style.setProperty('--mc', 'rgb(' + tc[0].join(',') + ')');
       hall.style.setProperty('--hc', 'rgba(' + tc[0].join(',') + ',0.26)');
       hall.style.setProperty('--hl1', 'rgba(' + tc[0].join(',') + ',0.5)');
       hall.style.setProperty('--hl2', 'rgba(' + tc[1].join(',') + ',0.5)');
@@ -9151,7 +9199,7 @@ Lord you are Holy, Holy, Holy</p>
     var now = hall.classList.contains('active');
     if (now && !was) { was = true; if (hall.classList.contains('hall-on')) hall.classList.remove('hall-on'); if (hall.classList.contains('hall-formed')) hall.classList.remove('hall-formed'); hall.scrollTop = 0; setTimeout(function () { hall.classList.add('hall-on'); }, 350);
       /* the particle ball forms first, then the Music tile and the names fade in (Emmanuel, 26 Nov) — the dots take ~1.8 s to gather */
-      clearTimeout(formT); formT = setTimeout(function () { if (!hall.classList.contains('active')) return; hall.classList.add('hall-formed', 'hall-arriving'); formT = setTimeout(function () { hall.classList.remove('hall-arriving'); }, 2900); }, reduceM.matches ? 0 : 1900); }
+      clearTimeout(formT); formT = setTimeout(function () { if (!hall.classList.contains('active')) return; hall.classList.add('hall-formed', 'hall-arriving'); formT = setTimeout(function () { hall.classList.remove('hall-arriving'); }, 2900 + (window.__hallCardsIn || 0) * 1000); }, reduceM.matches ? 0 : 1900); }
     if (!now && hall.classList.contains('hall-on')) hall.classList.remove('hall-on');
     if (!now && hall.classList.contains('hall-formed')) { clearTimeout(formT); hall.classList.remove('hall-formed', 'hall-arriving'); }   /* only when needed: removing an absent class still counts as a change and would call this again */
     was = now;
@@ -9164,10 +9212,24 @@ Lord you are Holy, Holy, Holy</p>
   <div id="cal-pop-body"></div>
 </div>
 <!-- Air Support as a page of its own (Emmanuel, 1 Dec: 'let the page turn white, and then that glass pop-up be another page') -->
-<section class="air-page" id="air-page" role="dialog" aria-modal="true" aria-labelledby="air-pg-h" hidden>
+<section class="air-page" id="air-page" role="dialog" aria-modal="true" aria-labelledby="air-pg-h" tabindex="-1" hidden>
   <button class="air-pg-back" id="air-pg-back" type="button" aria-label="Back to the calendar">&#8249;</button>
   <div class="air-pg-card" id="air-pg-card"></div>
   <div class="air-pg-body" id="air-pg-body"></div>
+</section>
+<!-- TF: LOOP, opened from its circles (Emmanuel, 1 Dec): a particle ball → figures in a wide room with incense rising →
+     the four plans of the warehouse (Emmanuel's drawings, loop-plans/). One swipe per step. -->
+<section class="lp-page" id="lp-page" role="dialog" aria-modal="true" aria-label="TF: LOOP" tabindex="-1" hidden>
+  <canvas class="lp-dots" id="lp-dots" aria-hidden="true"></canvas>
+  <div class="lp-plans" id="lp-plans">
+    <img alt="Plan of the warehouse, scene 1 of 4: the empty room. Four walls, four sets of double doors, and nothing yet on the floor." data-src="loop-plans/scene-1-empty.webp" width="2000" height="1500">
+    <img alt="Plan of the warehouse, scene 2 of 4: the screens. Four screens stand as the pillars of the room." data-src="loop-plans/scene-2-screens.webp" width="2000" height="1500">
+    <img alt="Plan of the warehouse, scene 3 of 4: the circles. Circle I, the innermost, to Circle IV, the outermost, around the centre." data-src="loop-plans/scene-3-circles.webp" width="2000" height="1500">
+    <img alt="Plan of the warehouse, scene 4 of 4: the souls enter at every entrance and gather in, most closely at the centre." data-src="loop-plans/scene-4-souls.webp" width="2000" height="1500">
+  </div>
+  <button class="lp-back" id="lp-back" type="button" aria-label="Back to TF: LOOP">&#8249;</button>
+  <div class="lp-foot"><p class="lp-hint" id="lp-hint" aria-hidden="true">swipe</p><div class="lp-dotsnav" id="lp-dotsnav" aria-hidden="true"></div></div>
+  <p class="dv-sr" id="lp-live" aria-live="polite"></p>
 </section>
 <script>
 /* 3 · the 2027 calendar (Emmanuel, 29 Nov 2026). Air Support: Monday to Friday. Formation Council (fellowship
@@ -9196,7 +9258,7 @@ Lord you are Holy, Holy, Holy</p>
     if (TFA.indexOf(YEAR + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate())) >= 0) on.push('tfa');
     return on;
   }
-  var NAMES = { air: 'Air Support', fc: 'Formation Council', tfa: 'TF: Alignment' };
+  var NAMES = { air: 'TF: Air Support', fc: 'Formation Council', tfa: 'TF: Alignment' };
   /* how many specks each event gets above a day */
   var COUNT = { air: 10, fc: 13, tfa: 13 };
 
@@ -9329,7 +9391,7 @@ Lord you are Holy, Holy, Holy</p>
       return;
     }
     airCard.appendChild(el('p', 'air-pg-when', AIR.when));
-    var h = el('h2', 'air-pg-h', 'Air Support'); h.id = 'air-pg-h'; airCard.appendChild(h);
+    var h = el('h2', 'air-pg-h', 'TF: Air Support'); h.id = 'air-pg-h'; airCard.appendChild(h);
     airCard.appendChild(el('p', 'air-pg-time', AIR.time));
     var f = el('div', 'air-pg-sec'); f.appendChild(el('p', 'air-pg-lab', 'Focus')); f.appendChild(el('p', 'air-pg-focus', AIR.focus)); airCard.appendChild(f);
     var sc = el('div'); sc.appendChild(el('p', 'air-pg-lab', 'Scripture'));
@@ -9363,7 +9425,7 @@ Lord you are Holy, Holy, Holy</p>
     airPage.classList.add('on'); bars('#ffffff');
     if (instant) requestAnimationFrame(function () { requestAnimationFrame(function () { airPage.classList.remove('no-anim'); }); });
     if (!(history.state && history.state.airpg)) { try { history.pushState({ dv: 0, airpg: 1 }, '', location.href); } catch (_) {} }   /* after a refresh the step is already there */
-    setTimeout(function () { try { airBack.focus({ preventScroll: true }); } catch (_) {} }, 400);
+    setTimeout(function () { try { airPage.focus({ preventScroll: true }); } catch (_) {} }, 400);   /* focus the page, not ‹, so no ring is drawn round the button (Emmanuel, 1 Dec) */
   }
   function closeAir(fromPop) {
     if (!airPage || airPage.hidden) return;
@@ -9586,7 +9648,7 @@ Lord you are Holy, Holy, Holy</p>
       var q = list[i];
       if (np) { var p = pts[(Math.random() * np) | 0]; q.fx = p[0]; q.fy = p[1]; q.frgb = parseCol(p[2]); }
       else { q.fx = W * (0.3 + Math.random() * 0.4); q.fy = -20 - Math.random() * 120; q.frgb = q.rgb; }
-      q.fd = Math.max(0.1, calIn - 0.9) + Math.random() * 0.6; q.fu = 0;   /* timed so they settle on their days while the numbers come into focus (Emmanuel, 1 Dec) */
+      q.fd = 0.05 + Math.random() * 0.45; q.fu = 0;   /* they set off with the swipe and travel with the page (Emmanuel, 1 Dec: 'they stay in place, wait till the page lands … it's a bit weird') */
     }
     /* the rest of the house's dots drift down a little and fade, so the house dissolves rather than vanishes */
     dust = [];
@@ -9715,8 +9777,8 @@ Lord you are Holy, Holy, Holy</p>
 })();
 </script>
 <script>
-/* ---- 4 · TF: LOOP (Emmanuel, 1 Dec): three circles of light, one inside the other — the nucleus (white, like
-   TF: Alignment), the inner circle (purple, like Formation Council) and the outer circle (red, like Air Support).
+/* ---- 4 · TF: LOOP (Emmanuel, 1 Dec): three circles of light, one inside the other — the nucleus (red), the inner
+   circle (purple) and the outer circle (white), as Emmanuel set them.
    Arriving from the calendar, the month's specks stream down and become the circles' light; going back, the light
    flies up onto the days. The rings turn slowly, the inner and outer in opposite directions. */
 (function () {
@@ -9734,7 +9796,7 @@ Lord you are Holy, Holy, Holy</p>
   function reveal() { sec.classList.add('dv-in'); }
   /* the circles: radii as parts of the ring's half-width */
   var R1 = 0.3, R2 = 0.64, R3 = 1;
-  var C = night ? { n: [255, 255, 255], i: [180, 142, 232], o: [255, 92, 102], line: '255,255,255' } : { n: [138, 133, 128], i: [126, 72, 192], o: [200, 50, 60], line: '26,22,18' };
+  var C = night ? { n: [255, 92, 102], i: [180, 142, 232], o: [255, 255, 255], line: '255,255,255' } : { n: [200, 50, 60], i: [126, 72, 192], o: [138, 133, 128], line: '26,22,18' };   /* centre red, then purple, then white (Emmanuel, 1 Dec) */
   var P = [];
   function add(count, layer, rmin, rmax, rgb, w) {
     for (var i = 0; i < count; i++) {
@@ -9769,6 +9831,10 @@ Lord you are Holy, Holy, Holy</p>
     if (window.__calBack) window.__calBack(pts);
     flyOn = false; shownT = 0;   /* the circles fade as their light flies up */
   };
+  window.__loopPts = function () { var out = []; for (var i = 0; i < P.length; i++) out.push([P[i].lx, P[i].ly, P[i].rgb, P[i].sz]); return out; };
+  function openPage() { if (window.__lpOpen) window.__lpOpen(); }
+  ring.addEventListener('click', openPage);
+  ring.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); openPage(); } });
   window.__loopShowNow = function () { flyOn = false; shownT = shownA = 1; P.forEach(function (q) { q.fu = 1; }); reveal(); };
   /* reached by an ordinary scroll (a scrollbar, a screen reader, Reduce Motion) */
   if ('IntersectionObserver' in window) {
@@ -9820,6 +9886,196 @@ Lord you are Holy, Holy, Holy</p>
     if (was !== 'loop' || location.hash) return;
     var tries = 0;
     (function check() { var sc = document.getElementById('dv-scroll'); if (sc && sc.scrollTop >= sec.offsetTop - 2 && sec.offsetTop > 0) { window.__loopShowNow(); return; } if (++tries < 40) requestAnimationFrame(check); })();
+  })();
+})();
+</script>
+<script>
+/* ---- TF: LOOP page (Emmanuel, 1 Dec: 'when clicking on a loop, the next section should be particle ball. When a user
+   swipes on the particle ball, it turns to multiple human-like figures in a wide room with incense coming above them.
+   When they swipe again, we then see … floor plans'). Step 0: the circles' light gathers into a turning ball. Step 1:
+   the ball's specks become a crowd of figures standing in a wide room, some with hands raised, incense rising above
+   them. Steps 2–5: the four plans of the warehouse, one per swipe. Back (‹, the phone's back, Escape) returns. */
+(function () {
+  var page = document.getElementById('lp-page'), cv = document.getElementById('lp-dots'), back = document.getElementById('lp-back');
+  if (!page || !cv) return;
+  var ctx = cv.getContext('2d'), reduceQ = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var imgs = [].slice.call(document.querySelectorAll('#lp-plans img')), hint = document.getElementById('lp-hint'), nav = document.getElementById('lp-dotsnav'), live = document.getElementById('lp-live');
+  var NAMES = ['TF: LOOP', 'The room', 'The empty room', 'The screens', 'The circles', 'The souls enter'], LAST = NAMES.length - 1;
+  NAMES.forEach(function () { nav.appendChild(document.createElement('i')); });
+  var PAL = [[255, 92, 102], [180, 142, 232], [255, 255, 255]], INC = [255, 236, 206];
+  var N = 3300, NI = 520, P = [], dpr = 1, W = 1, H = 1;
+  /* incense is drawn as soft warm puffs that add up like smoke (Emmanuel, 1 Dec: 'show the incense particles better') */
+  var puff = document.createElement('canvas'); puff.width = puff.height = 64;
+  (function () { var g = puff.getContext('2d'), gr = g.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(255,236,206,1)'); gr.addColorStop(0.35, 'rgba(255,228,190,0.55)'); gr.addColorStop(1, 'rgba(255,220,180,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); })();
+  function rnd(a, b) { return a + Math.random() * (b - a); }
+  for (var i = 0; i < N; i++) {
+    var z = 1 - 2 * (i + 0.5) / N, r = Math.sqrt(1 - z * z), th = i * 2.39996;   /* points spread evenly over a sphere */
+    P.push({ sx: Math.cos(th) * r, sy: z, sz: Math.sin(th) * r, x: 0, y: 0, rgb: PAL[i % 3 === 0 ? 0 : i % 3 === 1 ? 1 : 2], s: rnd(0.9, 2.1), al: rnd(0.55, 1),
+             k: rnd(1.8, 3.6), ph: rnd(0, 6.283), inc: i >= N - NI, fx: 0, fy: 0, lt: rnd(0, 1) });
+  }
+  /* a standing figure, feet at (0,0), height 1, y up; some with hands raised */
+  function inside(u, v, raised) {
+    if ((u * u) / (0.068 * 0.068) + ((v - 0.9) * (v - 0.9)) / (0.078 * 0.078) <= 1) return true;            // head
+    if (v > 0.47 && v < 0.81) { var w = 0.1 + 0.075 * Math.min(1, (v - 0.47) / 0.28); if (v > 0.77) w *= 1 - (v - 0.77) * 4; if (Math.abs(u) < w) return true; }   // body
+    if (v <= 0.5 && v > 0.02 && Math.abs(Math.abs(u) - 0.055) < 0.04) return true;                          // legs
+    var au = Math.abs(u);
+    if (raised) { var t = (v - 0.74) / 0.32; if (t > 0 && t < 1) { var cx = 0.15 + 0.12 * t; if (Math.abs(au - cx) < 0.028) return true; } }   // hands lifted
+    else if (v > 0.43 && v < 0.76 && Math.abs(au - (0.19 - (0.76 - v) * 0.05)) < 0.03) return true;       // arms at the side
+    return false;
+  }
+  var FIG = [], room = null;
+  function layout() {
+    /* a wide room seen from the front: a floor that narrows into the distance, rows of figures, nearer rows larger */
+    var backY = H * 0.5, frontY = H * 0.86, bw = W * 0.6, fw = W * 1.04;
+    room = { backY: backY, frontY: frontY, bl: W / 2 - bw / 2, br: W / 2 + bw / 2, fl: W / 2 - fw / 2, fr: W / 2 + fw / 2 };
+    /* the worshippers stand in a circle on the floor (Emmanuel, 1 Dec: 'form a circle of sorts and add more figures'):
+       an outer ring of 16 and an inner ring of 9, seen in perspective, nearer ones larger */
+    var figs = [], H0 = Math.min(H * 0.115, W * 0.2), cx0 = W / 2, cy0 = H * 0.67, rx = Math.min(W * 0.4, H * 0.34), ry = H * 0.16;
+    [[16, 1, 0.1], [9, 0.56, 0.45]].forEach(function (ringDef) {
+      var n = ringDef[0], k0 = ringDef[1];
+      for (var k = 0; k < n; k++) {
+        var a = (k + ringDef[2]) / n * 6.2832 + rnd(-0.06, 0.06), y = cy0 + Math.sin(a) * ry * k0, d = (Math.sin(a) + 1) / 2;
+        figs.push({ x: cx0 + Math.cos(a) * rx * k0, y: y, h: H0 * (0.62 + 0.38 * d) * (k0 < 1 ? 0.94 : 1) * rnd(0.93, 1.05), raised: false });   /* simply standing (Emmanuel, 1 Dec: 'don't show the figures lifting hands') */
+      }
+    });
+    figs.sort(function (a, b) { return a.y - b.y; });
+    FIG = figs;
+    var crowd = P.filter(function (q) { return !q.inc; }), per = Math.ceil(crowd.length / figs.length), j = 0;
+    figs.forEach(function (f) {
+      for (var c = 0; c < per && j < crowd.length; c++) {
+        var u, v, tries = 0; do { u = rnd(-0.32, 0.32); v = rnd(0, 1.08); } while (!inside(u, v, f.raised) && ++tries < 60);
+        var q = crowd[j++]; q.fx = f.x + u * f.h; q.fy = f.y - v * f.h; q.fh = f.h;
+      }
+    });
+    /* incense: five plumes rising from above the crowd */
+    var top = Math.min.apply(null, figs.map(function (f) { return f.y - f.h * 1.08; }));
+    /* incense rises from the middle of the circle, and a little from among them */
+    var plumes = [[0, 0], [-0.12, 0.02], [0.12, -0.01], [-0.55, -0.6], [0.55, -0.6]].map(function (o) { return { x: cx0 + o[0] * rx, y: cy0 + o[1] * ry - H0 * 0.7, ph: rnd(0, 6.283), dr: rnd(-0.6, 0.6) }; });
+    room.top = top; room.cx = cx0; room.cy = cy0; room.rx = rx; room.ry = ry; room.h0 = H0;
+    P.forEach(function (q) { if (q.inc) { q.rr = 0.15 + Math.sqrt(Math.random()) * 1.1; q.hh = rnd(0.1, 1.05); q.dir = Math.random() < 0.5 ? -1 : 1; q.om = rnd(0.05, 0.16); } });
+    P.forEach(function (q, k) { if (q.inc) { var pl = plumes[k % 5 < 3 ? k % 3 : k % 5]; q.bx = pl.x; q.by = pl.y; q.pph = pl.ph; q.pdr = pl.dr; } });
+  }
+  function size() { dpr = Math.min(window.devicePixelRatio || 1, 2); W = window.innerWidth; H = window.innerHeight; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); layout(); }
+  var step = 0, running = false, t = 0, last = 0, fade = 0, roomA = 0, from = null;
+  function setStep(n, instant) {
+    step = Math.max(0, Math.min(LAST, n));
+    imgs.forEach(function (im, k) { var on = step - 2 === k; if (on && !im.src) im.src = im.getAttribute('data-src'); im.classList.toggle('on', on); });
+    if (step >= 1 && imgs[0] && !imgs[0].src) imgs.forEach(function (im) { im.src = im.getAttribute('data-src'); });   /* load the plans a step early */
+    [].forEach.call(nav.children, function (d, k) { d.classList.toggle('on', k === step); });
+    hint.classList.toggle('off', step === LAST);
+    live.textContent = NAMES[step] + ', ' + (step + 1) + ' of ' + NAMES.length;
+    try { sessionStorage.setItem('dvLoopPg', String(step)); } catch (_) {}
+    if (instant) P.forEach(function (q) { var tg = target(q); q.x = tg[0]; q.y = tg[1]; });
+  }
+  function target(q) {
+    if (step === 0) {
+      var a = t * 0.35, R = Math.min(W, H) * 0.3, x3 = q.sx * Math.cos(a) + q.sz * Math.sin(a);
+      return [W / 2 + x3 * R, H * 0.5 + q.sy * R * 0.98];
+    }
+    if (step === 1) {
+      if (!q.inc) return [q.fx + Math.sin(t * 0.8 + q.ph) * 0.6, q.fy + Math.cos(t * 0.6 + q.ph) * 0.4];   /* they stand, breathing a little */
+      /* incense: small warm specks drifting between the people (Emmanuel, 1 Dec), circling slowly through the ring at
+         head-to-knee height, weaving in and out, rising a little as each fades */
+      var age = ((t / 9 + q.lt) % 1), an = q.ph + t * q.om * q.dir, rr = q.rr + Math.sin(t * 0.5 + q.ph * 2) * 0.12;
+      return [room.cx + Math.cos(an) * rr * room.rx, room.cy + Math.sin(an) * rr * room.ry - room.h0 * (q.hh + age * 0.35) + Math.sin(t * 1.3 + q.ph * 4) * 3];
+    }
+    var ang = q.ph, d = Math.max(W, H) * 0.75;   /* the plans: the specks drift out and away */
+    return [W / 2 + Math.cos(ang) * d, H / 2 + Math.sin(ang) * d];
+  }
+  function frame(now) {
+    if (!running) return;
+    requestAnimationFrame(frame);
+    var dt = Math.min(0.05, (now - last) / 1000 || 0.016); last = now;
+    var calm = reduceQ.matches; if (!calm) t += dt;
+    fade += ((step >= 2 ? 0 : 1) - fade) * (1 - Math.exp(-dt * 2.2));
+    roomA += ((step === 1 ? 1 : 0) - roomA) * (1 - Math.exp(-dt * 2));
+    ctx.clearRect(0, 0, W, H);
+    if (roomA > 0.01 && room) {   /* the room: a floor narrowing into the distance, the back wall's foot */
+      ctx.globalAlpha = roomA * 0.16; ctx.strokeStyle = '#fff'; ctx.lineWidth = 1; ctx.beginPath();
+      ctx.moveTo(room.fl, room.frontY + 18); ctx.lineTo(room.bl, room.backY); ctx.lineTo(room.br, room.backY); ctx.lineTo(room.fr, room.frontY + 18);
+      ctx.moveTo(room.bl, room.backY); ctx.lineTo(room.bl, room.backY - H * 0.34); ctx.moveTo(room.br, room.backY); ctx.lineTo(room.br, room.backY - H * 0.34);
+      ctx.stroke();
+    }
+    if (fade < 0.01) { ctx.globalAlpha = 1; return; }
+    for (var i = 0; i < P.length; i++) {
+      var q = P[i], tg = target(q), e = calm ? 1 : 1 - Math.exp(-dt * q.k);
+      q.x += (tg[0] - q.x) * e; q.y += (tg[1] - q.y) * e;
+      var a = q.al, rgb = q.rgb, sz = q.s;
+      if (step === 0) { var x3 = q.sx * Math.cos(t * 0.35) + q.sz * Math.sin(t * 0.35), zf = -q.sx * Math.sin(t * 0.35) + q.sz * Math.cos(t * 0.35); a *= 0.45 + 0.55 * (zf + 1) / 2; sz *= 0.75 + 0.45 * (zf + 1) / 2; }
+      else if (step === 1 && q.inc) {
+        var age = ((t / 9 + q.lt) % 1), life = Math.sin(age * Math.PI), tw = 0.7 + 0.3 * Math.sin(t * 3 + q.ph * 5);
+        ctx.globalCompositeOperation = 'lighter';
+        ctx.globalAlpha = 0.07 * life * fade; ctx.drawImage(puff, q.x - 5, q.y - 5, 10, 10);   /* a faint glow round each speck */
+        ctx.globalAlpha = 0.72 * life * tw * fade; ctx.fillStyle = 'rgb(255,226,170)'; var zz = 1.3 + q.s * 0.5; ctx.fillRect(q.x - zz / 2, q.y - zz / 2, zz, zz);
+        ctx.globalCompositeOperation = 'source-over';
+        continue;
+      }
+      else if (step === 1) { sz *= 0.55 + 0.45 * Math.min(1, (q.fh || 60) / 160); }
+      ctx.globalAlpha = Math.max(0, Math.min(1, a)) * fade;
+      ctx.fillStyle = 'rgb(' + rgb[0] + ',' + rgb[1] + ',' + rgb[2] + ')';
+      ctx.fillRect(q.x - sz / 2, q.y - sz / 2, sz, sz);
+    }
+    ctx.globalAlpha = 1;
+  }
+  function open(instant, at) {
+    if (!page.hidden) return;
+    from = document.activeElement;
+    page.hidden = false; size();
+    /* the circles' own specks gather into the ball */
+    var src = window.__loopPts ? window.__loopPts() : [];
+    P.forEach(function (q, k) { var p = src.length ? src[k % src.length] : null; q.x = p ? p[0] : W / 2 + rnd(-40, 40); q.y = p ? p[1] : H / 2 + rnd(-40, 40); });
+    t = 0; fade = 1; roomA = 0; setStep(at || 0, instant || reduceQ.matches);
+    if (instant) page.classList.add('on'); else { void page.offsetWidth; page.classList.add('on'); }
+    window.__lpIsOpen = true;
+    if (!(history.state && history.state.lppg)) { try { history.pushState({ dv: 0, lppg: 1 }, '', location.href); } catch (_) {} }
+    if (!running) { running = true; last = performance.now(); requestAnimationFrame(frame); }
+    setTimeout(function () { try { page.focus({ preventScroll: true }); } catch (_) {} }, 300);
+  }
+  function close(fromPop) {
+    if (page.hidden) return;
+    if (!fromPop && history.state && history.state.lppg) { history.back(); return; }
+    page.classList.remove('on'); window.__lpIsOpen = false;
+    try { sessionStorage.removeItem('dvLoopPg'); } catch (_) {}
+    setTimeout(function () { page.hidden = true; running = false; }, 460);
+    if (from && from.focus) { try { from.focus({ preventScroll: true }); } catch (_) {} }
+  }
+  window.__lpOpen = function () { open(false, 0); };
+  back.addEventListener('click', function () { close(false); });
+  window.addEventListener('popstate', function () { if (!page.hidden) close(true); });
+  window.addEventListener('resize', function () { if (!page.hidden) size(); });
+  /* one swipe = one step (up or left goes on, down or right goes back) */
+  var sx = null, sy = null, st = 0;
+  page.addEventListener('touchstart', function (e) { if (e.target === back) return; sx = e.touches[0].clientX; sy = e.touches[0].clientY; st = performance.now(); }, { passive: true });
+  page.addEventListener('touchmove', function (e) { if (e.cancelable) e.preventDefault(); }, { passive: false });
+  page.addEventListener('touchend', function (e) {
+    if (sx === null) return;
+    var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; sx = null;
+    var d = Math.abs(dx) > Math.abs(dy) ? dx : dy;
+    if (Math.abs(d) < 36) return;
+    setStep(step + (d < 0 ? 1 : -1));
+  }, { passive: true });
+  var wAcc = 0, wLast = 0, wLock = false;
+  page.addEventListener('wheel', function (e) {
+    e.preventDefault();
+    var now = performance.now(); if (now - wLast > 250) { wAcc = 0; wLock = false; } wLast = now;
+    if (wLock) return;
+    wAcc += Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+    if (Math.abs(wAcc) > 60) { wLock = true; setStep(step + (wAcc > 0 ? 1 : -1)); wAcc = 0; }
+  }, { passive: false });
+  page.addEventListener('click', function (e) { if (e.target === back) return; if (step < LAST) setStep(step + 1); });   /* a tap goes on too */
+  window.addEventListener('keydown', function (e) {
+    if (page.hidden) return;
+    e.stopImmediatePropagation();
+    var k = e.key;
+    if (k === 'Escape') { e.preventDefault(); close(false); }
+    else if (k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown' || (k === ' ' && e.target !== back)) { e.preventDefault(); setStep(step + 1); }
+    else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') { e.preventDefault(); setStep(step - 1); }
+  }, true);
+  /* a refresh on this page reopens it on the same step */
+  (function () {
+    var s0 = null, at = null; try { s0 = sessionStorage.getItem('dvLoopPg'); at = sessionStorage.getItem('dvAt'); } catch (_) {}
+    if (s0 === null || at !== 'loop' || location.hash) return;
+    setTimeout(function () { open(true, parseInt(s0, 10) || 0); }, 0);
   })();
 })();
 </script>
