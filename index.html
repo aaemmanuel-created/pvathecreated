@@ -3666,9 +3666,9 @@
   .cal-year { width: 100%; max-width: 420px; }
   .cal-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
   .cal-title { margin: 0; font: 300 20px/1.25 'Helvetica Neue', Helvetica, Arial, sans-serif; letter-spacing: 0.02em; color: var(--cal-ink); text-align: left; flex: 1; order: -1; }   /* month name on the left, the arrows together on the right */
-  .cal-arrow { width: 44px; height: 44px; border: 0; background: none; color: var(--cal-soft); font: 300 28px/1 'Helvetica Neue', Helvetica, Arial, sans-serif; cursor: pointer; border-radius: 50%; }
+  .cal-arrow { width: 44px; height: 44px; border: 0; background: none; color: var(--cal-ink); font: 300 36px/1 'Helvetica Neue', Helvetica, Arial, sans-serif; cursor: pointer; border-radius: 50%; }
   .cal-arrow:hover:not(:disabled), .cal-arrow:focus-visible { color: var(--cal-ink); }
-  .cal-arrow:disabled { opacity: 0.25; cursor: default; }
+  .cal-arrow:disabled { opacity: 0.3; cursor: default; }
   .cal-arrow:focus-visible { outline: 1px solid var(--cal-soft); outline-offset: -4px; }
   .cal-track { position: relative; display: flex; flex-wrap: nowrap; width: 100%; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scroll-behavior: smooth;
     scrollbar-width: none; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }   /* the same as the projects' slider (#dv-grid), which works on iPhones */
@@ -3753,7 +3753,7 @@
   .air-pg-back:active { transform: scale(.94); transition-duration: .12s; transition-delay: 0s; }
   .air-pg-back:focus-visible { outline: 2px solid rgba(26,22,18,0.4); outline-offset: 2px; }
   @media (prefers-reduced-transparency: reduce) { .air-pg-back { background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; } }
-  .air-pg-card { position: relative; box-sizing: border-box; width: min(560px, calc(100% - 32px)); margin: calc(72px + env(safe-area-inset-top)) auto calc(48px + env(safe-area-inset-bottom));
+  .air-pg-card { position: relative; box-sizing: border-box; width: min(560px, calc(100% - 32px)); margin: calc(72px + env(safe-area-inset-top)) auto 40px;
     padding: 32px 24px; border-radius: 28px; isolation: isolate; text-align: left;
     background: linear-gradient(160deg, rgba(255,240,242,0.9) 0%, rgba(255,255,255,0.65) 45%, rgba(255,236,238,0.8) 100%);
     border: 1px solid rgba(255,255,255,0.9);
@@ -3771,15 +3771,32 @@
   .air-pg-focus { margin: 0; font: 400 24px/1.25 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #c8323c; }   /* red (Emmanuel, 1 Dec) */
   .air-page.no-anim, .air-page.no-anim * { transition: none !important; }   /* reopened by a refresh: simply there */
   .air-road { list-style: none; margin: 8px 0 0; padding: 0; }
-  .air-step { padding: 0 0 32px; }
+  .air-step { padding: 0 0 56px; scroll-margin-top: calc(80px + env(safe-area-inset-top)); }   /* more room between steps than between verses */
   .air-step:last-child { padding-bottom: 0; }
   .air-step-t { margin: 0 0 16px; font: 500 18px/1.3 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #1a1612; }
   .air-pg-verses { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 24px; }
   .air-pg-verses q { display: block; quotes: none; font: 300 18px/1.55 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #1a1612; }
-  .air-pg-verses cite { display: block; margin: 0 0 4px; font: 500 13px/1.4 'Helvetica Neue', Helvetica, Arial, sans-serif; font-style: normal; letter-spacing: 0.02em; color: #c8323c; }
+  .air-pg-verses cite { display: block; margin: 0 0 4px; font: 500 13px/1.4 'Helvetica Neue', Helvetica, Arial, sans-serif; font-style: normal; letter-spacing: 0.02em; color: rgba(26,22,18,0.66); }   /* dark grey: red kept for the title and focus (design pass, 1 Dec) */
   .air-pg-credit { margin: 32px 0 0; font: 400 11px/1.5 'Helvetica Neue', Helvetica, Arial, sans-serif; color: rgba(26,22,18,0.62); }
   @media (prefers-reduced-motion: reduce) { .air-page, .air-pg-card, .air-pg-back { transition: opacity .2s ease; transform: none; filter: none; } }
   @media (prefers-reduced-transparency: reduce) { .air-pg-card { background: #fff5f6; } }
+  /* Design pass (1 Dec): fade under the back button, scripture on the page, jump row, balanced titles */
+  .air-pg-fade { position: fixed; z-index: 1; top: 0; left: 0; right: 0; height: calc(76px + env(safe-area-inset-top)); pointer-events: none;
+    background: linear-gradient(to bottom, #fff 0%, #fff 55%, rgba(255,255,255,0) 100%); }
+  .air-pg-body { box-sizing: border-box; width: min(560px, calc(100% - 32px)); margin: 0 auto calc(48px + env(safe-area-inset-bottom)); padding: 0 24px; text-align: left;
+    opacity: 0; transform: translateY(16px); transition: opacity .7s cubic-bezier(.22,1,.36,1) .5s, transform .8s cubic-bezier(.22,1,.36,1) .5s; }
+  .air-page.on .air-pg-body { opacity: 1; transform: none; }
+  .air-pg-jump { display: flex; gap: 8px; overflow-x: auto; margin: 0 -24px 40px; padding: 4px 24px; scrollbar-width: none; scroll-snap-type: x proximity; }
+  .air-pg-jump::-webkit-scrollbar { display: none; }
+  .air-pg-jump button { position: relative; flex: 0 0 auto; scroll-snap-align: start; height: 36px; padding: 0 14px; border: 0; border-radius: 999px; cursor: pointer;
+    background: rgba(200,50,60,0.08); color: #1a1612; font: 400 14px/1 'Helvetica Neue', Helvetica, Arial, sans-serif; white-space: nowrap; }
+  .air-pg-jump button::after { content: ''; position: absolute; left: 0; right: 0; top: -4px; bottom: -4px; }
+  .air-pg-jump button:active { background: rgba(200,50,60,0.16); }
+  .air-pg-jump button:focus-visible { outline: 1px solid #c8323c; outline-offset: 2px; }
+  .air-step-t:focus { outline: none; }
+  .air-pg-h, .air-pg-focus, .air-step-t { text-wrap: balance; }
+  @media (prefers-reduced-motion: reduce) { .air-pg-body { transition: opacity .2s ease; transform: none; } }
+
   .cal-pop-list span { display: block; margin-top: 4px; font: 400 16px/1.4 'Helvetica Neue', Helvetica, Arial, sans-serif; letter-spacing: 0.01em; color: rgba(255,255,255,0.9); }
   .cal-pop-none { margin: 0; font: 400 16px/1.4 'Helvetica Neue', Helvetica, Arial, sans-serif; letter-spacing: 0.01em; color: rgba(255,255,255,0.9); }
   @media (prefers-reduced-motion: reduce) { .cal-pop, .cal-pop.on { transition: opacity .2s ease; transform: translate(-50%, -50%); } .cal-veil, .cal-veil.on { transition: opacity .2s ease; } .cal-day .n { transition: none; } }
@@ -3796,7 +3813,7 @@
   .dv-cal .cal-grid, .dv-cal .cal-arrow { opacity: 0; filter: blur(6px); transform: translateY(8px);
     transition: opacity 1.8s cubic-bezier(.25,.1,.25,1), filter 1.8s cubic-bezier(.25,.1,.25,1), transform 1.8s cubic-bezier(.22,1,.36,1); transition-delay: var(--cal-in, .9s); }   /* gentler (Emmanuel, 1 Dec: 'a bit abrupt'): out of soft focus, rising a little, over 1.8 s */   /* order (Emmanuel, 1 Dec): the three lines, then the calendar, then the countdown */
   .dv-cal.dv-in .cal-grid, .dv-cal.dv-in .cal-arrow { opacity: 1; filter: none; transform: none; }
-  .dv-cal.dv-in .cal-arrow:disabled { opacity: 0.25; }
+  .dv-cal.dv-in .cal-arrow:disabled { opacity: 0.3; }
   @media (prefers-reduced-motion: reduce) { .dv-cal .cal-grid, .dv-cal .cal-arrow { opacity: 1; filter: none; transform: none; transition: none; } .cal-track { scroll-behavior: auto; } .cal-day .n { transition: none; } }
   /* short phones (iPhone SE and the like): tighter, so the whole calendar fits one screen */
   @media (max-height: 740px) {
@@ -9076,8 +9093,10 @@ Lord you are Holy, Holy, Holy</p>
 </div>
 <!-- Air Support as a page of its own (Emmanuel, 1 Dec: 'let the page turn white, and then that glass pop-up be another page') -->
 <section class="air-page" id="air-page" role="dialog" aria-modal="true" aria-labelledby="air-pg-h" hidden>
+  <div class="air-pg-fade" aria-hidden="true"></div>
   <button class="air-pg-back" id="air-pg-back" type="button" aria-label="Back to the calendar">&#8249;</button>
   <div class="air-pg-card" id="air-pg-card"></div>
+  <div class="air-pg-body" id="air-pg-body"></div>
 </section>
 <script>
 /* 3 · the 2027 calendar (Emmanuel, 29 Nov 2026). Air Support: Monday to Friday. Formation Council (fellowship
@@ -9177,27 +9196,45 @@ Lord you are Holy, Holy, Holy</p>
   var AIR = {
     when: 'Monday to Friday', time: '7:00 – 7:15am', focus: 'Intercession for the hearts of our families, harness and the industry',
     road: [
-      { t: 'Adoring God for His nature and what He does with the heart', v: [
+      { s: 'Adoring God', t: 'Adoring God for His nature and what He does with the heart', v: [
         ['Isaiah 43:19', 'Behold, I will do a new thing. It springs out now. Don’t you know it? I will even make a way in the wilderness, and rivers in the desert.'],
-        ['Zechariah 4:6', '“Not by might, nor by power, but by my Spirit,” says Yahweh of Armies.'] ] },
-      { t: 'His will: what He wants to do with the heart', v: [
+        ['Zechariah 4:6', '“Not by might, nor by power, but by my Spirit,” says Yahweh of Armies.'],
+        ['Ezekiel 36:26', 'I will also give you a new heart, and I will put a new spirit within you. I will take away the stony heart out of your flesh, and I will give you a heart of flesh.'],
+        ['Psalm 51:10', 'Create in me a clean heart, O God. Renew a right spirit within me.'],
+        ['1 Samuel 16:7', 'But Yahweh said to Samuel, “Don’t look on his face, or on the height of his stature, because I have rejected him; for I don’t see as man sees. For man looks at the outward appearance, but Yahweh looks at the heart.”'] ] },
+      { s: 'His will', t: 'His will: what He wants to do with the heart', v: [
         ['Jeremiah 31:33', '“But this is the covenant that I will make with the house of Israel after those days,” says Yahweh: “I will put my law in their inward parts, and I will write it in their heart. I will be their God, and they shall be my people.”'],
-        ['Proverbs 4:23', 'Keep your heart with all diligence, for out of it is the wellspring of life.'] ] },
-      { t: 'Offering our hearts to Him', v: [
-        ['Psalm 139:23–24', 'Search me, God, and know my heart. Try me, and know my thoughts. See if there is any wicked way in me, and lead me in the everlasting way.'] ] },
-      { t: 'Bringing others before Him, asking Him to change their hearts', v: [
-        ['Ephesians 4:17', 'This I say therefore, and testify in the Lord, that you no longer walk as the rest of the Gentiles also walk, in the futility of their mind.'] ] },
-      { t: 'Our catalogue, used to touch hearts', v: [
+        ['Proverbs 4:23', 'Keep your heart with all diligence, for out of it is the wellspring of life.'],
+        ['Ezekiel 11:19', 'I will give them one heart, and I will put a new spirit within you. I will take the stony heart out of their flesh, and will give them a heart of flesh;'],
+        ['Deuteronomy 30:6', 'Yahweh your God will circumcise your heart, and the heart of your offspring, to love Yahweh your God with all your heart and with all your soul, that you may live.'],
+        ['Hebrews 8:10', '“For this is the covenant that I will make with the house of Israel. After those days,” says the Lord; “I will put my laws into their mind, I will also write them on their heart. I will be their God, and they will be my people.'] ] },
+      { s: 'Offering our hearts', t: 'Offering our hearts to Him', v: [
+        ['Psalm 139:23–24', 'Search me, God, and know my heart. Try me, and know my thoughts. See if there is any wicked way in me, and lead me in the everlasting way.'],
+        ['Proverbs 3:5–6', 'Trust in Yahweh with all your heart, and don’t lean on your own understanding. In all your ways acknowledge him, and he will make your paths straight.'],
+        ['Romans 12:1', 'Therefore I urge you, brothers, by the mercies of God, to present your bodies a living sacrifice, holy, acceptable to God, which is your spiritual service.'],
+        ['Psalm 19:14', 'Let the words of my mouth and the meditation of my heart be acceptable in your sight, Yahweh, my rock, and my redeemer.'] ] },
+      { s: 'Bringing others', t: 'Bringing others before Him, asking Him to change their hearts', v: [
+        ['Ephesians 4:17', 'This I say therefore, and testify in the Lord, that you no longer walk as the rest of the Gentiles also walk, in the futility of their mind.'],
+        ['1 Timothy 2:1', 'I exhort therefore, first of all, that petitions, prayers, intercessions, and givings of thanks be made for all men:'],
+        ['Ephesians 1:18', 'having the eyes of your hearts enlightened, that you may know what is the hope of his calling, and what are the riches of the glory of his inheritance in the saints,'],
+        ['2 Corinthians 4:6', 'seeing it is God who said, “Light will shine out of darkness,” who has shone in our hearts to give the light of the knowledge of the glory of God in the face of Jesus Christ.'] ] },
+      { s: 'Our catalogue', t: 'Our catalogue, used to touch hearts', v: [
         ['2 Corinthians 3:2–3', 'You are our letter, written in our hearts, known and read by all men, being revealed that you are a letter of Christ, served by us, written not with ink, but with the Spirit of the living God; not in tablets of stone, but in tablets that are hearts of flesh.'],
-        ['Matthew 5:16', 'Even so, let your light shine before men; that they may see your good works, and glorify your Father who is in heaven.'] ] },
-      { t: 'Petition for destiny helpers and resources', v: [
+        ['Matthew 5:16', 'Even so, let your light shine before men; that they may see your good works, and glorify your Father who is in heaven.'],
+        ['Colossians 3:16', 'Let the word of Christ dwell in you richly; in all wisdom teaching and admonishing one another with psalms, hymns, and spiritual songs, singing with grace in your heart to the Lord.'],
+        ['Psalm 40:3', 'He has put a new song in my mouth, even praise to our God. Many shall see it, and fear, and shall trust in Yahweh.'],
+        ['Isaiah 52:7', 'How beautiful on the mountains are the feet of him who brings good news, who publishes peace, who brings good news, who proclaims salvation, who says to Zion, “Your God reigns!”'] ] },
+      { s: 'Petition', t: 'Petition for destiny helpers and resources', v: [
         ['Exodus 17:12', 'But Moses’ hands were heavy; so they took a stone, and put it under him, and he sat on it. Aaron and Hur held up his hands, the one on the one side, and the other on the other side. His hands were steady until sunset.'],
-        ['Philippians 4:19', 'My God will supply every need of yours according to his riches in glory in Christ Jesus.'] ] }
+        ['Philippians 4:19', 'My God will supply every need of yours according to his riches in glory in Christ Jesus.'],
+        ['Genesis 22:14', 'Abraham called the name of that place “Yahweh Will Provide”. As it is said to this day, “On Yahweh’s mountain, it will be provided.”'],
+        ['Proverbs 16:3', 'Commit your deeds to Yahweh, and your plans shall succeed.'],
+        ['Ecclesiastes 4:9–10', 'Two are better than one, because they have a good reward for their labor. For if they fall, the one will lift up his fellow; but woe to him who is alone when he falls, and doesn’t have another to lift him up.'] ] }
     ],
     credit: 'Scripture from the World English Bible (public domain).'
   };
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
-  var airPage = document.getElementById('air-page'), airCard = document.getElementById('air-pg-card'), airBack = document.getElementById('air-pg-back');
+  var airPage = document.getElementById('air-page'), airCard = document.getElementById('air-pg-card'), airBack = document.getElementById('air-pg-back'), airBody = document.getElementById('air-pg-body');
   var airFrom = null, airT = 0;
   function fillAir() {
     airCard.textContent = '';
@@ -9205,17 +9242,23 @@ Lord you are Holy, Holy, Holy</p>
     var h = el('h2', 'air-pg-h', 'Air Support'); h.id = 'air-pg-h'; airCard.appendChild(h);
     airCard.appendChild(el('p', 'air-pg-time', AIR.time));
     var f = el('div', 'air-pg-sec'); f.appendChild(el('p', 'air-pg-lab', 'Focus')); f.appendChild(el('p', 'air-pg-focus', AIR.focus)); airCard.appendChild(f);
-    var sc = el('div', 'air-pg-sec'); sc.appendChild(el('p', 'air-pg-lab', 'Scripture'));
+    airBody.textContent = '';
+    var sc = el('div'); sc.appendChild(el('p', 'air-pg-lab', 'Scripture'));
+    var jump = el('nav', 'air-pg-jump'); jump.setAttribute('aria-label', 'Steps');   /* jump to a step (design pass, 1 Dec) */
+    sc.appendChild(jump);
     var road = el('ul', 'air-road');   /* the steps in order, each titled, its verses beneath with the reference above each (no numbers — Emmanuel, 1 Dec) */
     AIR.road.forEach(function (stp, n) {
       var li = el('li', 'air-step');
-      li.appendChild(el('h3', 'air-step-t', stp.t));
+      var ht = el('h3', 'air-step-t', stp.t); ht.tabIndex = -1; li.appendChild(ht);
+      var jb = el('button', null, stp.s || stp.t); jb.type = 'button';
+      jb.addEventListener('click', function () { var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches; li.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' }); try { ht.focus({ preventScroll: true }); } catch (_) {} });
+      jump.appendChild(jb);
       var vl = el('ul', 'air-pg-verses');
       stp.v.forEach(function (v) { var vi = el('li'); vi.appendChild(el('cite', null, v[0])); vi.appendChild(el('q', null, v[1])); vl.appendChild(vi); });
       li.appendChild(vl); road.appendChild(li);
     });
-    sc.appendChild(road); airCard.appendChild(sc);
-    airCard.appendChild(el('p', 'air-pg-credit', AIR.credit));
+    sc.appendChild(road); airBody.appendChild(sc);
+    airBody.appendChild(el('p', 'air-pg-credit', AIR.credit));
   }
   function bars(c) { var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', c); if (window.__tint) window.__tint(c, c); }
   function openAir(from, instant) {
@@ -9235,7 +9278,7 @@ Lord you are Holy, Holy, Holy</p>
     airPage.classList.remove('on'); window.__airOpen = false;
     try { sessionStorage.removeItem('dvAir'); } catch (_) {}
     if (window.__dvChrome) window.__dvChrome(); else bars('#000000');
-    airT = setTimeout(function () { airPage.hidden = true; airCard.textContent = ''; }, 520);
+    airT = setTimeout(function () { airPage.hidden = true; airCard.textContent = ''; airBody.textContent = ''; }, 520);
     if (airFrom) { try { airFrom.focus({ preventScroll: true }); } catch (_) {} airFrom = null; }
   }
   if (airPage) {
