@@ -3761,10 +3761,11 @@
     opacity: 0; transition: opacity .5s cubic-bezier(.4,0,.2,1); color: #1a1612; }
   .air-page.on { opacity: 1; }
   .air-page { scroll-snap-type: y mandatory; scroll-padding-top: calc(76px + env(safe-area-inset-top)); scroll-behavior: smooth; }   /* scrolling settles on the next verse (Emmanuel, 1 Dec) */
-  .air-pg-card, .air-step, .air-pg-verses > li:not(:first-child) { scroll-snap-align: start; }   /* each swipe lands on the next verse; a step's first verse arrives with its title */
+  .air-pg-card, .air-pg-verses > li { scroll-snap-align: start; scroll-snap-stop: always; }   /* each swipe lands on the next verse, one at a time (5 Dec) */
   .air-pg-credit { scroll-snap-align: end; }
-  .air-pg-verses > li { min-height: calc(100svh - 76px - env(safe-area-inset-top) - 24px); }   /* one verse (or a pair that belongs together) per screen (Emmanuel, 1 Dec) */
-  .air-pg-v + .air-pg-v { margin-top: 40px; }
+  .air-pg-verses > li { box-sizing: border-box; min-height: calc(100svh - 76px - env(safe-area-inset-top)); padding: 0 0 calc(72px + env(safe-area-inset-bottom));
+    display: flex; flex-direction: column; justify-content: center; }   /* one verse (or a pair that belongs together) per screen, centred in it, nothing of the next showing (Emmanuel, 1 & 5 Dec); the foot leaves room for Safari's toolbar */
+  .air-pg-v + .air-pg-v { margin-top: 48px; }
   @media (prefers-reduced-motion: reduce) { .air-page { scroll-behavior: auto; } }
   .air-page[hidden] { display: none; }
   /* the back circle as real liquid glass (Emmanuel, 1 Dec; DESIGN §6.1): a clear body that blurs and (on Chromium) bends what scrolls under it,
@@ -9401,14 +9402,14 @@ Lord you are Holy, Holy, Holy</p>
     var road = el('ul', 'air-road');   /* the steps in order, each titled, its verses beneath with the reference above each (no numbers — Emmanuel, 1 Dec) */
     AIR.road.forEach(function (stp, n) {
       var li = el('li', 'air-step');
-      var ht = el('h3', 'air-step-t', stp.t); ht.tabIndex = -1; li.appendChild(ht);
+      var ht = el('h3', 'air-step-t', stp.t); ht.tabIndex = -1;   /* the title sits on the same screen as its step's first verse (5 Dec) */
       var jb = el('button', null, stp.s || stp.t); jb.type = 'button';
       jb.addEventListener('click', function () { var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches; li.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' }); try { ht.focus({ preventScroll: true }); } catch (_) {} });
       jump.appendChild(jb);
       var vl = el('ul', 'air-pg-verses');
       var vi = null;
       stp.v.forEach(function (v) {   /* one verse per screen; a verse marked to go with the one before shares its screen (Emmanuel, 1 Dec) */
-        if (!v[2] || !vi) { vi = el('li'); vl.appendChild(vi); }
+        if (!v[2] || !vi) { vi = el('li'); if (!vl.children.length) vi.appendChild(ht); vl.appendChild(vi); }
         var vb = el('div', 'air-pg-v'); vb.appendChild(el('cite', null, v[0])); vb.appendChild(el('q', null, v[1])); vi.appendChild(vb);
       });
       li.appendChild(vl); road.appendChild(li);
