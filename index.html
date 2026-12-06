@@ -4001,14 +4001,43 @@ window.__tint = function (top, bot) {
     <!-- 1 · The dove. A sticky stage; scrolling through the tall hero
          drives the approach, the wingbeat speed and the light. -->
     <div class="dv-hero" id="dv-hero">
-      <div class="dv-stage" id="dv-stage" role="img" aria-label="A white dove, the Holy Spirit, made of points of light, hovers before you. Swipe up to go on to the projects.">
+      <div class="dv-stage" id="dv-stage" role="img" aria-label="A white dove, the Holy Spirit, made of points of light, hovers before you. Swipe up to go on to the calendar.">
         <canvas class="dv-canvas" id="dv-canvas" aria-hidden="true"></canvas>
         <div class="dv-white" id="dv-white" aria-hidden="true"></div>
         <p class="dv-hint" id="dv-hint" aria-hidden="true">swipe up</p>
       </div>
     </div>
 
-    <!-- 2 · The projects. One at a time, each a cloud of moving dots; swipe sideways between them. -->
+    <!-- 2 · The 2027 calendar (Emmanuel, 29 Nov; moved up to section 2 on 6 Dec: 'swap section 2 and 3 so that section 2 is the calendar page'). The days are worked out in the script below
+         (Air Support Monday–Friday; Formation Council the 4th Friday; TF: Alignment dates to come). -->
+    <section class="dv-cal" id="dv-cal" aria-labelledby="cal-h">
+      <h2 class="dv-sr" id="cal-h">Calendar 2027</h2>
+      <canvas class="cal-dots" id="cal-dots" aria-hidden="true"></canvas>
+      <ul class="cal-lines">
+        <li><span><button type="button" class="cal-name air" id="cal-air-open" aria-haspopup="dialog">TF: Air Support</button> 5 days a week.</span></li>
+        <li><span><button type="button" class="cal-name fc" id="cal-fc-open" aria-haspopup="dialog">Formation Council</button> once a month.</span></li>
+        <li><span><button type="button" class="cal-name tfa" id="cal-tfa-open" aria-haspopup="dialog">TF: Alignment</button> twice a year.</span></li>
+      </ul>
+      <div class="cal-year">
+        <div class="cal-head">
+          <button class="cal-arrow" type="button" id="cal-prev" aria-label="Previous month">&#8249;</button>
+          <p class="cal-title" id="cal-title" aria-live="polite">January 2027</p>
+          <button class="cal-arrow" type="button" id="cal-next" aria-label="Next month">&#8250;</button>
+        </div>
+        <div class="cal-track" id="cal-track" aria-roledescription="carousel" aria-label="Months of 2027"></div>
+      </div>
+      <div class="cal-foot">
+        <p class="cal-detail" id="cal-detail" aria-live="polite"></p>
+        <!-- countdowns (Emmanuel, 29 Nov; moved to the foot in place of the 'dates to come' line the same day): to the next Formation Council and to TF: Alignment; no start times given yet, so each counts to the start of its day -->
+        <p class="cal-cd-head" id="cal-cd-head">Next event</p>
+        <div class="cal-count" id="cal-count">
+          <div class="cal-cd" id="cd-fc"><p class="cal-cd-name">Formation Council</p><p class="cal-cd-date"></p><p class="cal-cd-time" aria-live="off"></p></div>
+          <div class="cal-cd" id="cd-tfa" hidden><p class="cal-cd-name">TF: Alignment</p><p class="cal-cd-date"></p><p class="cal-cd-time" aria-live="off"></p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 · The projects (section 3 since 6 Dec). One at a time, each a cloud of moving dots; swipe sideways between them. -->
     <div class="dv-seeds" id="dv-seeds">
       <canvas class="dv-dots" id="dv-dots" aria-hidden="true"></canvas>
       <h2 class="dv-sr">Projects</h2>
@@ -4042,35 +4071,6 @@ window.__tint = function (top, bot) {
       </form>
       <p class="dv-count dv-sr" id="dv-count" aria-live="polite">01 / 03</p>
     </div>
-
-    <!-- 3 · The 2027 calendar (Emmanuel, 29 Nov). The days are worked out in the script below
-         (Air Support Monday–Friday; Formation Council the 4th Friday; TF: Alignment dates to come). -->
-    <section class="dv-cal" id="dv-cal" aria-labelledby="cal-h">
-      <h2 class="dv-sr" id="cal-h">Calendar 2027</h2>
-      <canvas class="cal-dots" id="cal-dots" aria-hidden="true"></canvas>
-      <ul class="cal-lines">
-        <li><span><button type="button" class="cal-name air" id="cal-air-open" aria-haspopup="dialog">TF: Air Support</button> 5 days a week.</span></li>
-        <li><span><button type="button" class="cal-name fc" id="cal-fc-open" aria-haspopup="dialog">Formation Council</button> once a month.</span></li>
-        <li><span><button type="button" class="cal-name tfa" id="cal-tfa-open" aria-haspopup="dialog">TF: Alignment</button> twice a year.</span></li>
-      </ul>
-      <div class="cal-year">
-        <div class="cal-head">
-          <button class="cal-arrow" type="button" id="cal-prev" aria-label="Previous month">&#8249;</button>
-          <p class="cal-title" id="cal-title" aria-live="polite">January 2027</p>
-          <button class="cal-arrow" type="button" id="cal-next" aria-label="Next month">&#8250;</button>
-        </div>
-        <div class="cal-track" id="cal-track" aria-roledescription="carousel" aria-label="Months of 2027"></div>
-      </div>
-      <div class="cal-foot">
-        <p class="cal-detail" id="cal-detail" aria-live="polite"></p>
-        <!-- countdowns (Emmanuel, 29 Nov; moved to the foot in place of the 'dates to come' line the same day): to the next Formation Council and to TF: Alignment; no start times given yet, so each counts to the start of its day -->
-        <p class="cal-cd-head" id="cal-cd-head">Next event</p>
-        <div class="cal-count" id="cal-count">
-          <div class="cal-cd" id="cd-fc"><p class="cal-cd-name">Formation Council</p><p class="cal-cd-date"></p><p class="cal-cd-time" aria-live="off"></p></div>
-          <div class="cal-cd" id="cd-tfa" hidden><p class="cal-cd-name">TF: Alignment</p><p class="cal-cd-date"></p><p class="cal-cd-time" aria-live="off"></p></div>
-        </div>
-      </div>
-    </section>
 
     <!-- 4 · TF: LOOP (Emmanuel, 1 Dec): a nucleus, an inner circle and an outer circle, made of the calendar's specks -->
     <section class="dv-loop" id="dv-loop" aria-labelledby="loop-h">
@@ -6540,7 +6540,7 @@ Lord you are Holy, Holy, Holy</p>
   (function () {
     var seedsEl = document.getElementById('dv-seeds');
     if (!seedsEl) return;
-    var busy = false, coolUntil = 0, below = false, touchY = null, pulling = false, inCal = false, inLoop = false;
+    var busy = false, coolUntil = 0, below = false, touchY = null, pulling = false, inSeeds = false, inLoop = false;
     function seedsTop() { return seedsEl.offsetTop; }
     /* section 3, the 2027 calendar (29 Nov, Emmanuel: 'one scroll should take you to section 3') */
     var calEl = document.getElementById('dv-cal');
@@ -6548,7 +6548,14 @@ Lord you are Holy, Holy, Holy</p>
     /* section 4, TF: LOOP (1 Dec): one swipe from the foot of the calendar */
     var loopEl = document.getElementById('dv-loop');
     function loopTop() { return loopEl ? loopEl.offsetTop : 1e9; }
-    function calEnd() { var e = loopTop() - scroller.clientHeight, c = calTop(); return e - c < 160 ? c : e; }   /* the calendar's foot; a calendar only a little taller than the screen (a phone's notch and home bar) counts as one screen */
+    function calEnd() { var e = seedsTop() - scroller.clientHeight, c = calTop(); return e - c < 160 ? c : e; }   /* 6 Dec: the projects now follow the calendar */
+    function houseOut(v, now) { if (window.__dvHouseOut) window.__dvHouseOut(v, now); }   /* 1 = the house is faded away, 0 = it is there */
+    /* where a one-swipe move waits (6 Dec, new order dove · calendar · projects · TF: LOOP) */
+    function gate(top, dy) {
+      var ct = calTop(), ce = calEnd(), st = seedsTop(), lt = loopTop();
+      return top < ct - 1 || (top <= ct + 1 && dy < 0) || (top >= ce - 1 && top < st - 1 && dy > 0) || (top > ce + 1 && top <= st + 1 && dy < 0)
+        || (top >= st - 1 && top < lt - 1 && dy > 0) || (top > st + 1 && top <= lt + 1 && dy < 0);
+    }   /* the calendar's foot; a calendar only a little taller than the screen (a phone's notch and home bar) counts as one screen */
     function heroEnd() { return hero.offsetHeight - scroller.clientHeight; }
     /* a critically damped spring (23 Nov, Emmanuel: 'the whole spring feel'): starts gently, settles softly, never overshoots */
     var SPR = 1 - (1 + 7.4) * Math.exp(-7.4);
@@ -6595,16 +6602,16 @@ Lord you are Holy, Holy, Holy</p>
         requestAnimationFrame(stepV);
       })(t0);
     }
-    function finish(isBelow) { window.__dvTrip = 0; seedsEl.classList.toggle('dv-wait', !isBelow && !reduceQ.matches); busy = false; below = isBelow; coolUntil = performance.now() + 700; savePlace(); }
+    function finish(isBelow) { window.__dvTrip = 0; seedsEl.classList.toggle('dv-wait', !reduceQ.matches); busy = false; below = isBelow; coolUntil = performance.now() + 700; savePlace(); }
     /* a refresh keeps your place (Emmanuel, 23 Nov: 'refreshing on section 2 shouldn't take users back to
        section 1'): which section you're in is kept for this tab, and on load the page opens there */
-    function savePlace() { try { var tp = scroller.scrollTop; sessionStorage.setItem('dvAt', tp >= loopTop() - 2 ? 'loop' : tp >= calTop() - 2 ? 'cal' : tp >= seedsTop() - 2 ? 'seeds' : 'dove'); } catch (_) {} }
-    window.__dvToSeeds = function () { if (window.__dvNight) { window.__dvBar = { top: '#000000', bot: '#000000' }; window.__dvSnap = true; } scroller.scrollTop = seedsTop(); below = true; seedsEl.classList.remove('dv-wait'); requestAnimationFrame(function () { scroller.scrollTop = seedsTop(); savePlace(); if (window.__dvChrome) window.__dvChrome(); setTimeout(function () { if (window.__dvChrome) window.__dvChrome(); }, 400); }); };   /* the bars take the projects' black */
+    function savePlace() { try { var tp = scroller.scrollTop; sessionStorage.setItem('dvAt', tp >= loopTop() - 2 ? 'loop' : tp >= seedsTop() - 2 ? 'seeds' : tp >= calTop() - 2 ? 'cal' : 'dove'); } catch (_) {} }
+    window.__dvToSeeds = function () { if (window.__dvNight) { window.__dvBar = { top: '#000000', bot: '#000000' }; window.__dvSnap = true; } scroller.scrollTop = seedsTop(); below = true; inSeeds = true; houseOut(0, true); seedsEl.classList.remove('dv-wait'); requestAnimationFrame(function () { scroller.scrollTop = seedsTop(); savePlace(); if (window.__dvChrome) window.__dvChrome(); setTimeout(function () { if (window.__dvChrome) window.__dvChrome(); }, 400); }); };   /* the bars take the projects' black */
     (function restorePlace() {
       var at = null; try { at = sessionStorage.getItem('dvAt'); } catch (_) {}
       if ((at !== 'seeds' && at !== 'cal' && at !== 'loop') || location.hash) return;
       var to = at === 'loop' ? loopTop : at === 'cal' ? calTop : seedsTop;
-      scroller.scrollTop = to(); below = true;
+      scroller.scrollTop = to(); below = true; if (at !== 'cal') { inSeeds = true; seedsEl.classList.remove('dv-wait'); }
       requestAnimationFrame(function () { scroller.scrollTop = to(); if (at === 'cal' && window.__calShowNow) window.__calShowNow(); if (at === 'loop' && window.__loopShowNow) window.__loopShowNow(); });   /* again once the layout has settled */
     })();
     window.addEventListener('pagehide', savePlace);
@@ -6620,9 +6627,11 @@ Lord you are Holy, Holy, Holy</p>
         if (to) scroller.scrollTop = to();
       }, 160);
     });
-    if (!below && !reduceQ.matches) seedsEl.classList.add('dv-wait');   /* on the dove: the projects' words wait unseen until you arrive */
+    if (!inSeeds && !reduceQ.matches) seedsEl.classList.add('dv-wait');   /* on the dove: the projects' words wait unseen until you arrive */
     var NOEV = { preventDefault: function () {} };
     function springBack(to, v0) { busy = true; run(to, 520, function () { busy = false; }, v0); }
+    /* 6 Dec: the dove's dust falls onto the calendar's days (it used to fall into the house) */
+    window.__dvHandOver = function () { window.__dvFellTrip = 1; if (window.__calArrive) window.__calArrive([]); };
     function goDown(v0) {
       if (busy) return;
       busy = true;
@@ -6633,9 +6642,8 @@ Lord you are Holy, Holy, Holy</p>
       var gone = false;
       function on() {                                       // 3 · into the projects, carrying whatever speed it has
         if (gone) return; gone = true;
-        seedsEl.classList.remove('dv-wait');               /* the title and bars fade in as the house gathers */
-        if (!fell && !window.__dvFellTrip && window.__dvFall) { fell = true; window.__dvFall(); }   /* only if the dove's hand-over didn't start it */
-        var st = seedsTop(), rest = Math.max(1, st - scroller.scrollTop);
+        if (!fell && !window.__dvFellTrip) { fell = true; window.__dvHandOver(); }   /* only if the dove's hand-over didn't start it */
+        var st = calTop(), rest = Math.max(1, st - scroller.scrollTop);
         run(st, 2200, function () { finish(true); }, Math.min(curV, 0.6 * rest / 2200));   /* slow and smooth, like the way back (Emmanuel, 23 Nov): eases off from rest, the colours drain as it goes */
       }
       var fell = false; window.__dvGone = 0; window.__dvFellTrip = 0;
@@ -6651,60 +6659,67 @@ Lord you are Holy, Holy, Holy</p>
         })(t0);
       }, v0, sheet, true);
     }
-    /* 2 → 3: the house's dots fly down into the calendar's specks while the page moves on */
-    function goCal(v0) {
+    function land() { busy = false; coolUntil = performance.now() + 700; savePlace(); }
+    /* 2 → 3 (6 Dec): the month's specks leave their days and gather into the house while the page moves on */
+    function goSeeds(v0) {
+      if (busy) return;
+      busy = true; inSeeds = true;
+      var pts = window.__calSpecks ? window.__calSpecks() : [];
+      if (window.__calHide) window.__calHide();
+      houseOut(0, true); seedsEl.classList.remove('dv-wait');
+      if (pts.length && window.__dvGather) window.__dvGather(pts);
+      run(seedsTop(), 2200, land, Math.max(v0 || 0, 0.0001), null, true);
+    }
+    /* 3 → 2: the house's dots fly up onto the days */
+    function goCalBack(v0) {
       if (busy) return;
       busy = true;
       if (window.__calArrive) window.__calArrive();
-      /* an even, unhurried pace (like the dove → projects move) so you can watch the dots stream down into the days */
-      run(calTop(), 2200, function () { busy = false; coolUntil = performance.now() + 700; savePlace(); }, Math.max(v0 || 0, 0.0001), null, true);
+      run(calEnd(), 1700, function () { seedsEl.classList.toggle('dv-wait', !reduceQ.matches); inSeeds = false; land(); }, v0);
     }
-    /* 3 → 4 (1 Dec): the calendar's specks stream down into the three circles */
+    /* 3 → 4: the house's dots stream down into the three circles */
     function goLoop(v0) {
       if (busy) return;
       busy = true;
       if (window.__loopArrive) window.__loopArrive();
-      run(loopTop(), 2200, function () { busy = false; coolUntil = performance.now() + 700; savePlace(); }, Math.max(v0 || 0, 0.0001), null, true);
+      run(loopTop(), 2200, land, Math.max(v0 || 0, 0.0001), null, true);
     }
-    /* 4 → 3: the circles' light flies back up onto the days */
-    function goCalBack(v0) {
-      if (busy) return;
-      busy = true;
-      if (window.__loopLeave) window.__loopLeave();
-      run(calEnd(), 1700, function () { busy = false; coolUntil = performance.now() + 700; savePlace(); }, v0);
-    }
-    /* 3 → 2: the specks lift away and the house comes back */
+    /* 4 → 3: the circles' light flies back up and gathers into the house */
     function goSeedsBack(v0) {
       if (busy) return;
       busy = true;
-      if (window.__calLeave) window.__calLeave();
-      run(seedsTop(), 1700, function () { busy = false; coolUntil = performance.now() + 700; savePlace(); }, v0);   /* the pace of the way back to the dove */
+      if (window.__loopLeave) window.__loopLeave();
+      run(seedsTop(), 1700, land, v0);
     }
     function goUp(v0) {
       if (busy) return;
       busy = true;
       window.__dvRiseGo = 1;                             // the dust rises back into the dove
+      if (window.__calFade) window.__calFade();          // the days' specks fade as it does
       window.__dvTrip = 0; window.__dvGone = 0;
       run(0, 1700, function () { finish(false); }, v0);
     }
     function off() { return reduceQ.matches || !home.classList.contains('active'); }
     function intent(dir, e, v0) {                         // dir: +1 = onward (down the page), −1 = back; v0 = the finger's speed, carried on
       if (off()) return;
-      var top = scroller.scrollTop, st = seedsTop();
-      if (busy || performance.now() < coolUntil) { if (top < st + 2 || busy) e.preventDefault(); return; }
-      if (top < st - 1) {                                 // on the dove
+      var top = scroller.scrollTop, ct = calTop(), ce = calEnd(), st = seedsTop(), lt = loopTop();
+      if (busy || performance.now() < coolUntil) { if (top < ct + 2 || busy) e.preventDefault(); return; }
+      if (top < ct - 1) {                                 // on the dove
         e.preventDefault();
         if (dir > 0) goDown(v0); else if (top > 2) goUp(v0);
-      } else if (top <= st + 1 && dir < 0) {              // at the top of the projects, heading back
+      } else if (top <= ct + 1 && dir < 0) {              // at the top of the calendar, heading back
         e.preventDefault(); goUp(v0);
-      } else if (dir > 0 && top < calTop() - 1) {         // on the projects, heading on: one move to the calendar
-        e.preventDefault(); goCal(v0);
-      } else if (dir < 0 && top <= calTop() + 1) {        // at the top of the calendar, heading back to the projects
-        e.preventDefault(); goSeedsBack(v0);
-      } else if (dir > 0 && top >= calEnd() - 1 && top < loopTop() - 1) {   // at the foot of the calendar, heading on: one move to TF: LOOP
-        e.preventDefault(); goLoop(v0);
-      } else if (dir < 0 && top <= loopTop() + 1 && top > calEnd() + 1) {    // at the top of TF: LOOP, heading back to the calendar
+      } else if (v0 === undefined && ((dir > 0 && top < ce - 1) || (dir < 0 && top > ct + 1 && top <= ce + 1))) {   // inside a calendar taller than the screen (a phone on its side): the keys step through it (6 Dec: they did nothing there)
+        e.preventDefault(); busy = true;
+        run(Math.max(ct, Math.min(ce, top + dir * scroller.clientHeight * 0.8)), 420, function () { busy = false; savePlace(); });
+      } else if (dir > 0 && top >= ce - 1 && top < st - 1) {   // at the foot of the calendar, heading on: one move to the projects
+        e.preventDefault(); goSeeds(v0);
+      } else if (dir < 0 && top <= st + 1 && top > ce + 1) {   // on the projects, heading back to the calendar
         e.preventDefault(); goCalBack(v0);
+      } else if (dir > 0 && top >= st - 1 && top < lt - 1) {   // on the projects, heading on: one move to TF: LOOP
+        e.preventDefault(); goLoop(v0);
+      } else if (dir < 0 && top <= lt + 1 && top > st + 1) {   // at the top of TF: LOOP, heading back to the projects
+        e.preventDefault(); goSeedsBack(v0);
       }
     }
     /* 23 Nov (Emmanuel: 'I don't want to swipe all over the page and go to the next section with
@@ -6718,11 +6733,8 @@ Lord you are Holy, Holy, Holy</p>
       if (now - wLast > 250) { wAcc = 0; wLock = false; }
       wLast = now;
       var dy = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? scroller.clientHeight : 1);
-      var ct = calTop();
-      var lt = loopTop(), ce = calEnd();
-      var gate = top < st - 1 || (top <= st + 1 && dy < 0) || (top < ct - 1 && dy > 0) || (top >= st - 1 && top <= ct + 1 && dy < 0)
-        || (top >= ce - 1 && top < lt - 1 && dy > 0) || (top > ce + 1 && top <= lt + 1 && dy < 0);   /* and the calendar's foot ↔ TF: LOOP */   /* on the dove, at the top of the projects heading back, on the projects heading on, or at the top of the calendar heading back */
-      if (!gate && !busy) { wAcc = 0; return; }
+      var gate0 = gate(top, dy);
+      if (!gate0 && !busy) { wAcc = 0; return; }
       e.preventDefault();
       if (busy || wLock || now < coolUntil) return;
       wAcc += dy;
@@ -6741,16 +6753,14 @@ Lord you are Holy, Holy, Holy</p>
       if (now > lastT) { vel = vel * 0.6 + ((lastY - y) / (now - lastT)) * 0.4; lastY = y; lastT = now; }   /* px per ms, + = onward */
       if (busy) { if (e.cancelable) e.preventDefault(); return; }
       var ct0 = calTop();
-      var lt0 = loopTop(), ce0 = calEnd();
-      if (pulling || top0 < st - 1 || (top0 <= st + 1 && dy < 0) || (top0 < ct0 - 1 && dy > 0) || (top0 >= ct0 - 1 && top0 <= ct0 + 1 && dy < 0)
-          || (top0 >= ce0 - 1 && top0 < lt0 - 1 && dy > 0) || (top0 > ce0 + 1 && top0 <= lt0 + 1 && dy < 0)) {
+      if (pulling || gate(top0, dy)) {
         if (e.cancelable) e.preventDefault();
         /* 29 Nov: past the dove, the first 8px of a touch move nothing — a finger resting on a date always drifts a pixel or
            two, and that drift was nudging the page and cancelling the hold */
-        if (!pulling && top0 >= st - 1 && Math.abs(dy) < 8) return;
+        if (!pulling && top0 >= ct0 - 1 && Math.abs(dy) < 8) return;
         pulling = true; pullDy = dy;
         var H = scroller.clientHeight;
-        if (top0 < st - 1) {
+        if (top0 < ct0 - 1) {
           /* on the dove the thumb sets the pace (23 Nov, reel DgEyy8nRybB): the dove's whole flight is tied to the
              finger — a drag of about half the screen carries it all the way, a still finger holds it still, and
              dragging back takes it back */
@@ -6788,15 +6798,15 @@ Lord you are Holy, Holy, Holy</p>
       if (busy || off()) return;
       var top = scroller.scrollTop, st = seedsTop();
       if (pulling) return;
-      var ctS = calTop(), ltS = loopTop();
-      if (top >= ltS - 1) inLoop = true;
-      else if (inLoop && top > calEnd() + 1) { if (performance.now() >= coolUntil) scroller.scrollTop = ltS; return; }   /* a fling stops at TF: LOOP's top */
-      else inLoop = false;
-      if (top >= ctS - 1) inCal = true;
-      else if (inCal && top > st + 1) { if (performance.now() >= coolUntil) scroller.scrollTop = ctS; return; }   /* 29 Nov: a fling inside a tall calendar (a phone on its side) stops at the calendar's top instead of coasting to rest between sections */
-      else inCal = false;
-      if (top >= st - 1) { below = true; seedsEl.classList.remove('dv-wait'); }
-      else if (below && top > 2) { if (performance.now() < coolUntil) return; scroller.scrollTop = st; }   /* a fling stops at the top of the projects; a deliberate swipe back goes on */
+      var ctS = calTop(), ceS = calEnd(), ltS = loopTop(), cool = performance.now() < coolUntil;
+      if (top >= ltS - 1) { inLoop = true; return; }
+      if (top > st + 1) { if (!cool) scroller.scrollTop = inLoop ? ltS : st; return; }   /* between the projects and TF: LOOP: a fling settles on one of them */
+      inLoop = false;
+      if (top >= st - 1) { inSeeds = true; below = true; houseOut(0); seedsEl.classList.remove('dv-wait'); return; }
+      if (top > ceS + 1) { if (!cool) scroller.scrollTop = inSeeds ? st : ceS; return; }   /* between the calendar's foot and the projects */
+      inSeeds = false;
+      if (top >= ctS - 1) below = true;
+      else if (below && top > 2) { if (cool) return; scroller.scrollTop = ctS; }   /* a fling stops at the top of the calendar; a deliberate swipe back goes on */
       else if (top <= 2) below = false;
     }, { passive: true });
   })();
@@ -7783,7 +7793,7 @@ Lord you are Holy, Holy, Holy</p>
         var cw = canvas.clientWidth || window.innerWidth, ch = canvas.clientHeight || window.innerHeight, pts = [];
         for (var k9 = 0; k9 < 2000; k9++) { var a9 = Math.random() * 6.2832, r9 = Math.sqrt(Math.random()); pts.push(cw * (0.5 + 0.3 * r9 * Math.cos(a9)), ch * (0.4 + 0.2 * r9 * Math.sin(a9))); }
         window.__dvPts = pts; window.__dvPtsReal = false;
-        if (window.__dvFall) window.__dvFall();
+        if (window.__dvHandOver) window.__dvHandOver();
       }
       if (!canvas.classList.contains('drawn')) canvas.classList.add('drawn');   /* shown only once it has a picture: no black flash on load */
       if ((edgeN++ % 3) === 0) {   /* read the colours at the top and foot for the phone's bars */
@@ -9668,10 +9678,10 @@ Lord you are Holy, Holy, Holy</p>
   var fly = 0, flyOn = false, dust = [];
   function revealWords() { sec.classList.add('dv-in'); }
   /* arriving from the projects: each speck of the month in view sets off from a dot of the house */
-  window.__calArrive = function () {
+  window.__calArrive = function (from) {   /* from: the points to set off from; none given = the house's own dots; [] = from above (the dove's dust, 6 Dec) */
     leaving = false;
-    if (reduceQ.matches) { shownT = 1; shownA = 1; outT = 1; revealWords(); return; }
-    var pts = window.__dvHousePts ? window.__dvHousePts(900) : [];
+    if (reduceQ.matches) { shownT = 1; shownA = 1; revealWords(); return; }
+    var pts = from || (window.__dvHousePts ? window.__dvHousePts(900) : []);
     var list = SPECKS[cur], np = pts.length;
     for (var i = 0; i < list.length; i++) {
       var q = list[i];
@@ -9706,6 +9716,9 @@ Lord you are Holy, Holy, Holy</p>
   };
   /* 3 ↔ 4 (1 Dec): TF: LOOP takes the month's specks where they are on screen, and gives them back */
   window.__calSpecks = function () { var out = [], list = SPECKS[cur]; for (var i = 0; i < list.length; i++) { var q = list[i]; if (q.lx !== undefined) out.push([q.lx, q.ly, q.rgb]); } return out; };
+  window.__calFade = function () { flyOn = false; dust = []; leaving = true; shownT = 0; };   /* back to the dove: the specks fade where they are (6 Dec) */
+  window.__dvHouseOut = function (v, now) { outT = v; if (now) { outA = v; window.__dvCalOut = v; } };   /* the projects' house: 1 faded away, 0 there */
+  window.__calParseCol = parseCol;
   window.__calHide = function () { shownT = 0; shownA = 0; flyOn = false; leaving = true; };   /* leaving: the scroll check must not put them back on the days as the calendar slides away (6 Dec) */
   window.__calBack = function (pts) {
     leaving = false; dust = [];
@@ -9717,13 +9730,13 @@ Lord you are Holy, Holy, Holy</p>
     revealWords();
   };
   /* arriving any other way (a refresh on the calendar, Reduce Motion): everything is simply there */
-  window.__calShowNow = function () { shownT = 1; shownA = 1; outT = 1; outA = 1; window.__dvCalOut = 1; flyOn = false; SPECKS.forEach(function (l) { l.forEach(function (q) { q.fu = 1; }); }); revealWords(); };
+  window.__calShowNow = function () { shownT = 1; shownA = 1; flyOn = false;   /* 6 Dec: the house is left alone (it is its own section now, off screen) */ SPECKS.forEach(function (l) { l.forEach(function (q) { q.fu = 1; }); }); revealWords(); };
   /* reached by an ordinary scroll (a scrollbar, a screen reader): fade the specks and words in */
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(function (es) {
       es.forEach(function (en) {
         if (!en.isIntersecting) { leaving = false; return; }
-        if (en.intersectionRatio > 0.55 && shownT === 0 && !flyOn && !leaving) { shownT = 1; outT = 1; SPECKS.forEach(function (l) { l.forEach(function (q) { q.fu = 1; }); }); revealWords(); }
+        if (en.intersectionRatio > 0.55 && shownT === 0 && !flyOn && !leaving) { shownT = 1; SPECKS.forEach(function (l) { l.forEach(function (q) { q.fu = 1; }); }); revealWords(); }
       });
     }, { threshold: [0, 0.55, 0.8] }).observe(sec);
   }
@@ -9843,21 +9856,22 @@ Lord you are Holy, Holy, Holy</p>
   var shownA = 0, shownT = 0, fly = 0, flyOn = false, t = 0;
   window.__loopArrive = function () {
     if (reduceQ.matches) { shownT = shownA = 1; reveal(); return; }
-    var src = window.__calSpecks ? window.__calSpecks() : [], ns = src.length;
+    var hp = window.__dvHousePts ? window.__dvHousePts(900) : [], pc = window.__calParseCol, src = pc ? hp.map(function (h) { return [h[0], h[1], pc(h[2])]; }) : [], ns = src.length;   /* 6 Dec: the circles are made from the house's dots (the projects now come before TF: LOOP) */
     for (var i = 0; i < P.length; i++) {
       var q = P[i];
       if (ns) { var s0 = src[(Math.random() * ns) | 0]; q.fx = s0[0] + (Math.random() - 0.5) * 6; q.fy = s0[1] + (Math.random() - 0.5) * 6; q.frgb = s0[2]; }
       else { q.fx = W * (0.2 + Math.random() * 0.6); q.fy = -20 - Math.random() * 100; q.frgb = q.rgb; }
       q.fd = 0.15 + Math.random() * 0.9; q.fu = 0;
     }
-    if (window.__calHide) window.__calHide();   /* the specks on the days become these */
+    if (window.__dvHouseOut) window.__dvHouseOut(1);   /* the house's dots become these */
     fly = 0; flyOn = true; shownT = shownA = 1;
     setTimeout(reveal, 900);
   };
   window.__loopLeave = function () {
     var pts = [];
     for (var i = 0; i < P.length; i += 4) pts.push([P[i].lx, P[i].ly, P[i].rgb]);
-    if (window.__calBack) window.__calBack(pts);
+    if (window.__dvHouseOut) window.__dvHouseOut(0);
+    if (window.__dvGather) window.__dvGather(pts);   /* 6 Dec: back up into the house */
     flyOn = false; shownT = 0;   /* the circles fade as their light flies up */
   };
   window.__loopPts = function () { var out = []; for (var i = 0; i < P.length; i++) out.push([P[i].lx, P[i].ly, P[i].rgb, P[i].sz]); return out; };
