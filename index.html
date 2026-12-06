@@ -168,10 +168,6 @@
   /* Content cascade inside a wash-entering project view.
      The tag, title, and each section glide in on a stagger so the
      page introduces itself rather than landing all at once. */
-  .view.view-enter-wash .project-tag-row {
-    opacity: 0;
-    animation: projectContentRise 0.7s cubic-bezier(0.22, 0.61, 0.36, 1) 0.30s both;
-  }
   .view.view-enter-wash .pg-header .project-tag {
     opacity: 0;
     animation: projectContentRise 0.7s cubic-bezier(0.22, 0.61, 0.36, 1) 0.30s both;
@@ -221,19 +217,6 @@
     height: 100%;
   }
 
-  .site-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 28px 36px 0;
-    flex-shrink: 0;
-  }
-  .site-brand {
-    font-size: 13px;
-    color: rgba(255,255,255,0.55);
-    letter-spacing: 0.18em;
-    text-transform: lowercase;
-  }
   .site-meta {
     font-size: 11px;
     color: rgba(255,255,255,0.32);
@@ -333,36 +316,7 @@
 
   /* Handwritten name under each tile. Default dim grey — reads as
      a near-shadow against the black background. */
-  .tile-name {
-    font-family: 'Petapon', 'Caveat Brush', 'Marker Felt', cursive;
-    font-style: normal;
-    font-size: 30px;
-    font-weight: 400;
-    color: rgba(255,255,255,0.16);
-    text-align: center;
-    margin: 0;
-    line-height: 1;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    pointer-events: none;
-    transition: color 0.55s ease, text-shadow 0.55s ease, transform 0.55s ease;
-  }
-  .tile-stack:hover .tile-name {
-    transform: translateY(-2px);
-  }
   /* Per-tile glow on hover — the name lights up in the tile's hue */
-  .stack-grounding:hover .tile-name {
-    color: #c89bf2;
-    text-shadow: 0 0 22px rgba(180, 120, 230, 0.55), 0 0 6px rgba(180, 120, 230, 0.35);
-  }
-  .stack-righteous:hover .tile-name {
-    color: #f0807a;
-    text-shadow: 0 0 22px rgba(228, 80, 80, 0.55), 0 0 6px rgba(228, 80, 80, 0.35);
-  }
-  .stack-lifted:hover .tile-name {
-    color: #f4dfa3;
-    text-shadow: 0 0 24px rgba(232, 200, 120, 0.6), 0 0 6px rgba(232, 200, 120, 0.4);
-  }
 
   /* Shared 3D glass tile — colourless, translucent, sculpted by light.
      All three cards share this base. Differentiation is via label only. */
@@ -432,42 +386,10 @@
      mix-blend-mode: overlay makes the text take on the texture
      beneath it, so it reads as etched into the pane rather than
      printed on top. */
-  .card-label {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    font-family: 'Italiana', Georgia, serif;
-    font-size: 34px;
-    letter-spacing: 0.34em;
-    text-transform: uppercase;
-    color: rgba(255,255,255,0.95);
-    font-weight: 400;
-    text-align: center;
-    white-space: nowrap;
-    pointer-events: none;
-    mix-blend-mode: overlay;
-    text-shadow: 0 1px 2px rgba(0,0,0,0.2);
-    z-index: 3;
-  }
 
   /* Image-backed cards: GROUNDING (purple), RIGHTEOUS (red), LIFTED
      (white). The image sits below the ::before sheen so the glass
      highlight still reads. */
-  .thread-card.grounding .card-image,
-  .thread-card.righteous .card-image,
-  .thread-card.lifted .card-image,
-  .thread-card.unified .card-image {
-    position: absolute; inset: 0; border-radius: inherit;
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    z-index: 0;
-  }
-  .thread-card.grounding .card-image { background-image: url('grounding.jpg'); }
-  .thread-card.righteous .card-image { background-image: url('righteous.jpg'); }
-  .thread-card.lifted    .card-image { background-image: url('lifted.jpg'); }
-  .thread-card.unified   .card-image { background-image: url('unified.jpg'); }
 
   /* ============================================================
      IMMERSIVE TILE — three swipeable colour surfaces in one tile
@@ -491,99 +413,16 @@
     transform: translateY(-4px);
   }
   .home-dissolve { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 5; pointer-events: none; }
-  .tile-surface {
-    position: absolute;
-    inset: 0;
-    background-size: cover;
-    background-position: center;
-    opacity: 0;
-    transition: opacity 0.9s cubic-bezier(0.32, 0.04, 0.32, 1);
-  }
-  .tile-surface.is-active { opacity: 1; }
-  .tile-purple { background-image: url('grounding.jpg'); }
-  .tile-red    { background-image: url('righteous.jpg'); }
-  .tile-gold   { background-image: url('lifted.jpg'); }
 
   /* Each surface has a subtle character overlay matching its mood */
-  .tile-purple::after,
-  .tile-red::after,
-  .tile-gold::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-  }
-  .tile-purple::after {
-    /* stretching — soft vertical pull from top */
-    background: radial-gradient(ellipse at 50% -10%, rgba(180,120,230,0.25), transparent 55%);
-  }
-  .tile-red::after {
-    /* wrestling — friction at the centre */
-    background: radial-gradient(ellipse at 50% 50%, rgba(200,40,40,0.18), transparent 45%);
-  }
-  .tile-gold::after {
-    /* elevated — bright halo from above */
-    background: radial-gradient(ellipse at 50% 0%, rgba(245,225,170,0.32), transparent 60%);
-  }
 
   /* Dot nav — small indicators inside the tile */
-  .tile-nav {
-    position: absolute;
-    bottom: 18px;
-    left: 50%;
-    transform: translateX(-50%);
-    display: flex;
-    gap: 10px;
-    z-index: 3;
-  }
-  .tile-dot {
-    width: 8px; height: 8px;
-    border-radius: 50%;
-    background: rgba(255,255,255,0.35);
-    border: 1px solid rgba(255,255,255,0.45);
-    cursor: pointer;
-    padding: 0;
-    transition: all 0.4s ease;
-  }
-  .tile-dot.is-active {
-    background: rgba(255,255,255,0.95);
-    transform: scale(1.2);
-  }
 
   /* ============================================================
      SHADOW TINT — slow colour wash that fills the screen.
      A soft radial gradient that fades in/out as the active
      colour shifts. No particles — just atmosphere.
      ============================================================ */
-  .shadow-tint {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 1;
-    opacity: 0;
-    transition: opacity 5s ease-in-out, background 4s ease;
-    background: radial-gradient(ellipse at 50% 45%,
-      rgba(0,0,0,0) 0%, rgba(0,0,0,0) 100%);
-  }
-  .shadow-tint.is-on { opacity: 1; }
-  .shadow-tint[data-color="purple"] {
-    background: radial-gradient(ellipse at 50% 45%,
-      rgba(110, 50, 180, 0.42) 0%,
-      rgba(50, 18, 95, 0.22) 55%,
-      rgba(15, 5, 35, 0) 100%);
-  }
-  .shadow-tint[data-color="red"] {
-    background: radial-gradient(ellipse at 50% 45%,
-      rgba(190, 40, 40, 0.40) 0%,
-      rgba(90, 12, 12, 0.22) 55%,
-      rgba(30, 5, 5, 0) 100%);
-  }
-  .shadow-tint[data-color="gold"] {
-    background: radial-gradient(ellipse at 50% 45%,
-      rgba(225, 180, 80, 0.34) 0%,
-      rgba(120, 90, 25, 0.20) 55%,
-      rgba(35, 25, 5, 0) 100%);
-  }
 
   /* Homepage variant: blended tile shows all three textures at once.
      Animation removed — the painting now sits still. */
@@ -1226,20 +1065,7 @@
     flex-direction: column;
     height: 100%;
   }
-  .swipe-stage {
-    flex: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0 6vw 6vw;
-  }
-  .swipe-tile {
-    width: 70vw;
-    max-width: 900px;
-  }
   @media (max-width: 768px) {
-    .swipe-tile { width: 88vw; }
-    .swipe-stage { padding: 0 5vw 8vw; }
   }
 
   /* The unified tile takes the same glass-shell rules. Make the
@@ -1828,12 +1654,6 @@
   /* ============================================================
      PARTNER PASSWORD GATE
      ============================================================ */
-  #view-partner-gate {
-    background: #000;
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-  }
   .pg-header {
     display: flex;
     justify-content: space-between;
@@ -1841,52 +1661,6 @@
     padding: 28px 36px;
     flex-shrink: 0;
   }
-  .pg-body {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 0 36px;
-    gap: 22px;
-  }
-  .pg-prompt {
-    font-size: 12px;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: rgba(255,255,255,0.55);
-    margin: 0;
-    text-align: center;
-  }
-  .pg-input {
-    background: rgba(255,255,255,0.04);
-    border: 1px solid rgba(255,255,255,0.22);
-    border-radius: 999px;
-    color: #fff;
-    padding: 12px 22px;
-    font-size: 13px;
-    letter-spacing: 0.14em;
-    text-align: center;
-    width: min(260px, 80vw);
-    font-family: inherit;
-    outline: none;
-    transition: border-color 0.3s ease, background 0.3s ease;
-    caret-color: #fff;
-  }
-  .pg-input:focus {
-    border-color: rgba(255,255,255,0.6);
-    background: rgba(255,255,255,0.06);
-  }
-  .pg-error {
-    font-size: 11px;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: rgba(255,120,120,0.85);
-    min-height: 14px;
-    opacity: 0;
-    transition: opacity 0.3s ease;
-  }
-  .pg-error.show { opacity: 1; }
 
   /* ============================================================
      PARTNER WORKSHOP — moodboards / scripts / lyrics
@@ -1938,10 +1712,6 @@
 
   /* Tag row — pushes the tag to the right edge of the body, with
      a generous gap below it so the title sits far underneath. */
-  .project-tag-row {
-    text-align: right;
-    margin: 0 0 200px;
-  }
   .project-tag {
     display: inline-block;
     margin: 0;
@@ -1958,7 +1728,6 @@
     line-height: 1;
   }
   @media (max-width: 768px) {
-    .project-tag-row { margin-bottom: 140px; }
     .project-tag { font-size: 8px; padding: 2px 6px; }
   }
   .project-tag.thread-grounding {
@@ -2601,15 +2370,6 @@
     flex-direction: column;
     height: 100%;
   }
-  .threads-menu-body {
-    flex: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 24px;
-    padding: 0 36px;
-  }
   .thread-tab {
     background: transparent;
     border: 1px solid rgba(255,255,255,0.10);
@@ -2821,14 +2581,11 @@
      Responsive
      ============================================================ */
   @media (max-width: 768px) {
-    .site-header { padding: 22px 22px 0; }
     .site-meta { display: none; }
     .card-row { padding: 0 6vw; gap: 18px; justify-content: center; }
     .tile-stack { flex-basis: 56vw; max-width: none; gap: 16px; }
     .tile-stack.stack-unified { flex: 0 0 88vw; max-width: none; }
-    .threads-menu-body { flex-direction: column; gap: 16px; }
     .thread-tab { padding: 14px 30px; font-size: 12px; letter-spacing: 0.22em; }
-    .tile-name { font-size: 24px; }
     .home-center { gap: 20px; }
     .action-row { gap: 10px; padding: 0 22px; }
     .thread-header { padding: 20px 22px; }
@@ -3403,7 +3160,6 @@
   .hall-open-cds .cdx > .cdx-btn { order: 2; }   /* the CD on the right of its title */
   .hall-open-cds .cdx-label { order: 1; }
   .cdx-label { flex: 1; min-width: 0; padding: 4px 0; text-align: left; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; color: inherit; }
-  .cdx-no { display: block; margin: 0 0 4px; font: 400 11px/1.4 'Courier Prime', 'Courier New', monospace; letter-spacing: .2em; color: rgba(26,22,18,0.6); }
   .cdx-name { display: block; font: 300 20px/1.25 'Helvetica Neue', Helvetica, Arial, sans-serif; color: rgba(26,22,18,0.86); }
   .cdx-name.tbc { color: rgba(26,22,18,0.6); }
   .cdx-label:focus-visible { outline: 1.5px solid rgba(26,22,18,0.4); outline-offset: 4px; border-radius: 4px; }
@@ -3490,18 +3246,12 @@
   .cdd-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font: 300 16px/1.45 'Helvetica Neue', Helvetica, Arial, sans-serif; color: rgba(26,22,18,0.86); }
   .cdd-verses { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(var(--rows, 2), auto); grid-auto-flow: column; gap: 8px 12px; }   /* each column fills (at least two rows) before the next (Emmanuel, 27 Nov) */
   .cdd-verses li { font: 400 13px/1.35 'Helvetica Neue', Helvetica, Arial, sans-serif; color: var(--vc, #1a1612); overflow-wrap: anywhere; }
-  .cdd-line { margin: 0; font: 300 16px/1.5 'Helvetica Neue', Helvetica, Arial, sans-serif; color: rgba(26,22,18,0.86); }
   .cdd-lyrics { margin: 0; white-space: pre-line; font: 300 16px/1.6 'Helvetica Neue', Helvetica, Arial, sans-serif; color: rgba(26,22,18,0.86); }
   .cdd-time { font: 400 11px/1 'Courier Prime', 'Courier New', monospace; letter-spacing: .08em; color: rgba(26,22,18,0.6); font-variant-numeric: tabular-nums; min-width: 40px; text-align: right; }
   @media (prefers-reduced-motion: reduce) { .cdd-disc, .cdd-body, .cdd-veil { transition: none !important; } }
   @media (prefers-reduced-transparency: reduce) { .cdd.grown .cdd-veil { background: rgba(255,255,255,0.96); -webkit-backdrop-filter: none; backdrop-filter: none; } .hall-open.grown .hall-open-veil { background: rgba(255,255,255,0.9); } }
   .cdx-info { display: none; max-width: 420px; margin: 24px auto 0; text-align: center; }
   .hall-open.has-cds .cdx-info { display: block; }
-  .cdx-info-in { opacity: 0; transform: translateY(8px); transition: opacity .45s cubic-bezier(.22,1,.36,1), transform .45s cubic-bezier(.22,1,.36,1); }
-  .cdx-info.on .cdx-info-in { opacity: 1; transform: none; }
-  .cdx-kick { margin: 0 0 8px; font: 400 11px/1.4 'Courier Prime', 'Courier New', monospace; letter-spacing: .2em; text-transform: uppercase; color: rgba(26,22,18,0.6); }
-  .cdx-title { margin: 0 0 8px; font: 300 24px/1.2 'Helvetica Neue', Helvetica, Arial, sans-serif; color: var(--ink, rgba(26,22,18,0.86)); }
-  .cdx-line { margin: 0; font: 300 16px/1.5 'Helvetica Neue', Helvetica, Arial, sans-serif; color: rgba(26,22,18,0.68); }
   .cdx-hint { margin: 0; font: 400 11px/1.4 'Courier Prime', 'Courier New', monospace; letter-spacing: .2em; text-transform: uppercase; color: rgba(26,22,18,0.6); transition: opacity .3s ease; }
   .cdx-info.on .cdx-hint { display: none; }
   @media (prefers-reduced-motion: reduce) { .cdx-disc, .cdx-btn { animation: none; } .cdx, .cdx-info-in { transition: none; } }
@@ -3763,13 +3513,6 @@
   .cal-pop-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 16px; }
   .cal-pop-list b { display: block; font: 400 24px/1.2 'Helvetica Neue', Helvetica, Arial, sans-serif; letter-spacing: 0.01em; }
   .cal-pop-list b.air { color: #ff8f96; } .cal-pop-list b.fc { color: #d3b8fa; } .cal-pop-list b.tfa { color: #fff; }
-  .cal-pop-sec { margin: 24px 0 0; }
-  .cal-pop-lab { margin: 0 0 8px; font: 500 11px/1.4 'Helvetica Neue', Helvetica, Arial, sans-serif; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.72); }
-  .cal-pop-focus { margin: 0; font: 400 20px/1.3 'Helvetica Neue', Helvetica, Arial, sans-serif; letter-spacing: 0.01em; color: #fff; }
-  .cal-pop-verses { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 16px; }
-  .cal-pop-verses q { display: block; quotes: none; font: 400 16px/1.5 'Helvetica Neue', Helvetica, Arial, sans-serif; letter-spacing: 0.01em; color: rgba(255,255,255,0.9); }
-  .cal-pop-verses cite { display: block; margin-top: 4px; font: 500 13px/1.4 'Helvetica Neue', Helvetica, Arial, sans-serif; font-style: normal; color: #ff8f96; }
-  .cal-pop-credit { margin: 24px 0 0; font: 400 11px/1.5 'Helvetica Neue', Helvetica, Arial, sans-serif; color: rgba(255,255,255,0.62); }
   .cal-pop.tall { width: min(380px, calc(100vw - 32px)); max-height: calc(100vh - 96px); max-height: calc(100svh - 96px); }
   /* the Air Support page: white comes over the calendar first, then the glass card settles in as the page */
   .air-page { position: fixed; inset: 0; z-index: 2147482650; background: #fff; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
@@ -3848,8 +3591,6 @@
   @media (prefers-reduced-transparency: reduce) { .cal-pop { background: rgba(28,28,30,0.97); -webkit-backdrop-filter: none; backdrop-filter: none; } .cal-veil.on { background: rgba(0,0,0,0.8); -webkit-backdrop-filter: none; backdrop-filter: none; } }
   .cal-detail { min-height: 20px; margin: 8px 0 0; text-align: left; font: 300 13px/1.5 'Helvetica Neue', Helvetica, Arial, sans-serif; color: var(--cal-soft); }
   .cal-detail b { font-weight: 400; color: var(--cal-ink); }
-  .cal-note { margin: 16px 0 0; display: block; text-align: left; font: 300 13px/1.4 'Helvetica Neue', Helvetica, Arial, sans-serif; color: var(--cal-soft); }
-  .cal-note b { font: 400 13px/1.4 'Helvetica Neue', Helvetica, Arial, sans-serif; color: var(--cal-ink); }
   /* the specks above the days (and the dots flying in from the house) */
 
   /* ---- 4 · TF: LOOP (Emmanuel, 1 Dec): title, line, then three circles of light — nucleus, inner, outer —
@@ -5067,6 +4808,8 @@ Lord you are Holy, Holy, Holy</p>
   // View routing
   // ----------------------------------------------------------
   const views = document.querySelectorAll('.view');
+  window.addEventListener('keydown', function (e) { if (e.key === 'Tab') window.__kbNav = true; }, true);   /* someone is moving by keyboard … */
+  window.addEventListener('pointerdown', function () { window.__kbNav = false; }, true);                      /* … until they touch or click */
   views.forEach(v => { v.inert = !v.classList.contains('active'); });
   // Maps each view id to a URL hash so refresh keeps the user on
   // the same page. Empty string means root (no hash).
@@ -5242,90 +4985,6 @@ Lord you are Holy, Holy, Holy</p>
     if (window.paintingParticles) window.paintingParticles.reset();
   }
 
-  function revealStrip(stripV) {
-    showView('view-strip');
-    window.scrollTo(0, 0);
-    stripV.classList.remove('show-content', 'dir-left', 'dir-right');
-    stripV.classList.add('show-hint');
-    setTimeout(() => {
-      stripV.classList.remove('show-hint');
-      stripV.classList.add('show-content');
-    }, 2200);
-  }
-
-  function beginPaintingMorph(tile, stripV) {
-
-    // Capture current viewport rect of the painting
-    const rect = tile.getBoundingClientRect();
-
-    // Target lens-strip dimensions (must match .thread-strip CSS)
-    const targetWidth  = Math.min(280, window.innerWidth * 0.7);
-    const targetHeight = 14;
-    // Strip is centred vertically in the viewport
-    const targetTop    = (window.innerHeight - targetHeight) / 2;
-    const targetLeft   = (window.innerWidth  - targetWidth)  / 2;
-
-    // Compute scale + translate from current rect to target rect.
-    // Using transform-only animation = GPU-composited, no layout
-    // reflow on each frame → much smoother than animating size.
-    const sx = targetWidth  / rect.width;
-    const sy = targetHeight / rect.height;
-    const tx = (targetLeft + targetWidth/2)  - (rect.left + rect.width/2);
-    const ty = (targetTop  + targetHeight/2) - (rect.top  + rect.height/2);
-
-    // Pin the tile at its current visual position; size stays the
-    // same — only the transform changes during the morph.
-    tile.classList.add('morphing');
-    tile.style.position = 'fixed';
-    tile.style.top    = rect.top + 'px';
-    tile.style.left   = rect.left + 'px';
-    tile.style.width  = rect.width + 'px';
-    tile.style.height = rect.height + 'px';
-    tile.style.margin = '0';
-    tile.style.zIndex = '60';
-    tile.style.transformOrigin = 'center center';
-    tile.style.transform = 'translate(0,0) scale(1,1)';
-    void tile.offsetWidth; // reflow
-
-    // Kick the animation: transform + border-radius transition.
-    tile.classList.add('morph-target');
-    tile.style.transform = `translate(${tx}px, ${ty}px) scale(${sx}, ${sy})`;
-
-    // Strip-view crossfade starts a touch before the morph finishes
-    // so the swap from morphed tile → real strip is invisible.
-    setTimeout(() => {
-      showView('view-strip');
-      window.scrollTo(0, 0);
-      stripV.classList.remove('show-content');
-      stripV.classList.add('show-hint');
-      // The initial state is purple; don't actually call setStripColor
-      // (it's a no-op when nothing changes and we don't want the
-      // directional slide animation playing on the first appearance)
-      stripV.classList.remove('dir-left', 'dir-right');
-      tile.style.opacity = '0';
-
-      // Ignite the spark — warm radial flash at the lens position,
-      // signals the painting has landed inside the strip.
-      const spark = document.createElement('div');
-      spark.className = 'morph-spark';
-      document.body.appendChild(spark);
-      setTimeout(() => spark.remove(), 1000);
-    }, 1700);
-
-    // Cleanup so a return to the homepage finds the tile fresh
-    setTimeout(() => {
-      tile.classList.remove('morphing', 'morph-target');
-      tile.style.cssText = '';
-      tile.removeAttribute('data-dissolving');
-    }, 2800);
-
-    // Hint hold + content fade in
-    setTimeout(() => {
-      stripV.classList.remove('show-hint');
-      stripV.classList.add('show-content');
-    }, 1700 + 2200);
-  }
-
   // ----------------------------------------------------------
   // STRIP VIEW — swipe / click anywhere on the bar to switch
   // ----------------------------------------------------------
@@ -5483,13 +5142,14 @@ Lord you are Holy, Holy, Holy</p>
       // straight home to the circles (the scroll place is kept).
       if (currentView && (currentView.id === 'view-partner-welcome' ||   /* always (24 Nov): before, after a refresh Back fell through to the old list */
           currentView.id.startsWith('view-project-') || currentView.id === 'view-partner-shop')) {
-        window.__dvFromCircle = false;
         if (ppInput) { ppInput.value = ''; ppInput.blur(); }
         if (ppError) ppError.classList.remove('show');
         flashTo(() => {
           showView('view-home');
           document.getElementById('view-partner-welcome').classList.remove('prompt-shown');
           if (window.__dvToSeeds) window.__dvToSeeds();   /* back on the projects screen, not the dove */
+          var de0 = document.documentElement; de0.classList.remove('dv-to-hall'); clearTimeout(window.__dvToHallT);   /* 6 Dec: a quick Back must not leave the home waiting on the hall's fade */
+          if (window.__kbNav) setTimeout(function () { var hs = document.querySelector('.dv-seed[tabindex="0"]') || document.querySelector('.dv-seed'); if (hs) { try { hs.focus({ preventScroll: true }); } catch (_) {} } }, 80);   /* 6 Dec: keyboard users land on the house; the first Tab used to jump to the calendar */
         }, 'settle');
         return;
       }
@@ -5586,20 +5246,6 @@ Lord you are Holy, Holy, Holy</p>
   // PARTNER tab — cinematic welcome → tap to skip → tabs → gate
   // ----------------------------------------------------------
   let welcomeFastForwardTimer = null;
-
-  function fastForwardWelcome() {
-    const welcomeView = document.getElementById('view-partner-welcome');
-    if (!welcomeView.classList.contains('firing')) return;
-    if (welcomeFastForwardTimer) {
-      clearTimeout(welcomeFastForwardTimer);
-      welcomeFastForwardTimer = null;
-    }
-    welcomeView.classList.remove('firing');
-    welcomeView.classList.add('continue-shown');
-    // User has now seen (or chose to skip) the welcome — don't show it
-    // again this session
-    markWelcomeSeen();
-  }
 
   // Track whether the welcome ceremony has been shown this session.
   // First visit gets the full animation; subsequent visits skip
@@ -5731,14 +5377,6 @@ Lord you are Holy, Holy, Holy</p>
     return false;
   };
   window.__isTabAuthed = function (tab) { return getAuthedTabs().indexOf(tab) >= 0; };
-  function isViewAuthed(viewId) {
-    const authed = new Set(getAuthedTabs());
-    // A view is authed if ANY tab that routes to it has been authed
-    return Object.entries(PARTNER_VIEWS)
-      .filter(([_, v]) => v === viewId)
-      .some(([tab, _]) => authed.has(tab));
-  }
-
   document.querySelectorAll('.partner-tab-link').forEach(tab => {
     tab.addEventListener('click', () => {
       selectedPartnerTab = tab.dataset.tab;
@@ -6188,7 +5826,6 @@ Lord you are Holy, Holy, Holy</p>
   // box at render time with aspect compensation so proportions hold.
   function fseg(a,x1,y1,x2,y2,n){ for(var i=0;i<=n;i++){ var t=i/n; a.push([x1+(x2-x1)*t, y1+(y2-y1)*t]); } }
   function fcirc(a,cx,cy,r,n){ for(var i=0;i<n;i++){ var an=i/n*6.2832; a.push([cx+Math.cos(an)*r, cy+Math.sin(an)*r]); } }
-  function fblob(a,cx,cy,r,n){ for(var i=0;i<n;i++){ var an=Math.random()*6.2832, rr=r*Math.sqrt(Math.random()); a.push([cx+Math.cos(an)*rr, cy+Math.sin(an)*rr]); } }
   // Solid-silhouette fill: evenly rasterise a union of discs, capsules
   // and polygons so the particles form a filled body, not a wire outline.
   function segDist(px,py,x1,y1,x2,y2){ var dx=x2-x1,dy=y2-y1,L2=dx*dx+dy*dy; if(L2===0) return Math.hypot(px-x1,py-y1); var t=Math.max(0,Math.min(1,((px-x1)*dx+(py-y1)*dy)/L2)); return Math.hypot(px-(x1+dx*t), py-(y1+dy*t)); }
@@ -6553,10 +6190,10 @@ Lord you are Holy, Holy, Holy</p>
     if (!seedsEl) return;
     var busy = false, coolUntil = 0, below = false, touchY = null, pulling = false, inSeeds = false, inLoop = false;
     function seedsTop() { return seedsEl.offsetTop; }
-    /* section 3, the 2027 calendar (29 Nov, Emmanuel: 'one scroll should take you to section 3') */
+    /* section 2, the 2027 calendar (it came after the projects until 6 Dec) */
     var calEl = document.getElementById('dv-cal');
     function calTop() { return calEl ? calEl.offsetTop : 1e9; }
-    /* section 4, TF: LOOP (1 Dec): one swipe from the foot of the calendar */
+    /* section 4, TF: LOOP: one swipe on from the projects */
     var loopEl = document.getElementById('dv-loop');
     function loopTop() { return loopEl ? loopEl.offsetTop : 1e9; }
     function calEnd() { var e = seedsTop() - scroller.clientHeight, c = calTop(); return e - c < 160 ? c : e; }   /* 6 Dec: the projects now follow the calendar */
@@ -6613,7 +6250,7 @@ Lord you are Holy, Holy, Holy</p>
         requestAnimationFrame(stepV);
       })(t0);
     }
-    function finish(isBelow) { window.__dvTrip = 0; window.__dvUp = 0; seedsEl.classList.toggle('dv-wait', !reduceQ.matches); busy = false; below = isBelow; coolUntil = performance.now() + 700; savePlace(); }
+    function finish(isBelow) { window.__dvTrip = 0; seedsEl.classList.toggle('dv-wait', !reduceQ.matches); busy = false; below = isBelow; coolUntil = performance.now() + 700; savePlace(); }
     /* a refresh keeps your place (Emmanuel, 23 Nov: 'refreshing on section 2 shouldn't take users back to
        section 1'): which section you're in is kept for this tab, and on load the page opens there */
     function savePlace() { try { var tp = scroller.scrollTop; sessionStorage.setItem('dvAt', tp >= loopTop() - 2 ? 'loop' : tp >= seedsTop() - 2 ? 'seeds' : tp >= calTop() - 2 ? 'cal' : 'dove'); } catch (_) {} }
@@ -6661,7 +6298,7 @@ Lord you are Holy, Holy, Holy</p>
     var NOEV = { preventDefault: function () {} };
     function springBack(to, v0) { busy = true; run(to, 520, function () { busy = false; savePlace(); }, v0); }
     /* 6 Dec: the dove's dust falls onto the calendar's days (it used to fall into the house) */
-    window.__dvHandOver = function () { window.__dvFellTrip = 1; if (window.__calArrive) window.__calArrive([]); };
+    window.__dvHandOver = function () { window.__dvFellTrip = 1; if (window.__calArrive) window.__calArrive(); };
     function goDown(v0) {
       if (busy) return;
       busy = true;
@@ -6727,12 +6364,11 @@ Lord you are Holy, Holy, Holy</p>
       if (busy) return;
       busy = true;
       window.__dvRiseGo = 1;                             // the dust rises back into the dove
-      window.__dvUp = 1;                                 // marks the one-swipe way back (cleared in finish)
       if (window.__calFade) window.__calFade();          // the days' specks fade as it does
       window.__dvTrip = 0; window.__dvGone = 0;
       run(0, 1700, function () { finish(false); }, v0);
     }
-    function off() { return reduceQ.matches || !home.classList.contains('active') || !!window.__calPopOpen; }   /* 6 Dec: nor while a day's pop-up is open */
+    function off() { return reduceQ.matches || !home.classList.contains('active') || !!window.__calPopOpen || !!document.querySelector('.dv-seed[data-busy]'); }   /* 6 Dec: nor while a day's pop-up is open, nor while a house is opening its project */
     function intent(dir, e, v0) {                         // dir: +1 = onward (down the page), −1 = back; v0 = the finger's speed, carried on
       if (off()) return;
       var top = scroller.scrollTop, ct = calTop(), ce = calEnd(), st = seedsTop(), lt = loopTop();
@@ -7204,7 +6840,7 @@ Lord you are Holy, Holy, Holy</p>
   // then drawn by the background shader as graphite specks over the fire.
   // Time in the clip creeps forward in slow motion at rest and runs faster
   // as you swipe. ?dove=3d keeps the code-built dove instead.
-  var VID = window.__dvVid = { on: false, frames: [], dur: 8, T: 0, autoT: 0, capPhase: 0, W: 400, H: 225, ia: -1, ib: -1 };
+  var VID = { on: false, frames: [], dur: 8, T: 0, autoT: 0, capPhase: 0, W: 400, H: 225, ia: -1, ib: -1 };
   var TEXFMT = THREE.RedFormat;   // one channel: brightness (three.js 0.187 is WebGL 2 only; LuminanceFormat is gone)
   var texA = new THREE.DataTexture(new Uint8Array(VID.W * VID.H), VID.W, VID.H, TEXFMT, THREE.UnsignedByteType);
   var texB = new THREE.DataTexture(new Uint8Array(VID.W * VID.H), VID.W, VID.H, TEXFMT, THREE.UnsignedByteType);
@@ -7777,7 +7413,6 @@ Lord you are Holy, Holy, Holy</p>
        but it needs to feel smoother'; the colours and the break-up now move together, at the way back's pace) */
     /* 6 Dec (Emmanuel: 'the transition from 2 to section 1 has a colour flicker'): on the one-swipe way back from the calendar the page lands in about
        half a second, and the colours used to come back afterwards, red first and then purple; now they are back before the calendar has slid away */
-    var upNow = window.__dvUp ? 1 : 0;
     bSlow += (b - bSlow) * (1 - Math.exp(-dt * (trip ? 1.1 : 1.5)));   // the bleed eases after the swipe, slowly (Emmanuel)   // the bleed eases after the swipe, slowly (Emmanuel)
     bgMat.uniforms.uB.value = bSlow;
     bgMat.uniforms.uPulse.value = pulse;
@@ -7830,11 +7465,7 @@ Lord you are Holy, Holy, Holy</p>
     if (w < 0.999) {
       renderer.render(scene, camera);
       if (grabNow) {
-        /* the bird is fully gone by now, so nothing is read from the screen (a full read stalled phones for ~0.4 s);
-           the dust is taken across where the bird was */
-        var cw = canvas.clientWidth || window.innerWidth, ch = canvas.clientHeight || window.innerHeight, pts = [];
-        for (var k9 = 0; k9 < 2000; k9++) { var a9 = Math.random() * 6.2832, r9 = Math.sqrt(Math.random()); pts.push(cw * (0.5 + 0.3 * r9 * Math.cos(a9)), ch * (0.4 + 0.2 * r9 * Math.sin(a9))); }
-        window.__dvPts = pts; window.__dvPtsReal = false;
+        /* the bird is fully gone by now: its dust is handed on to the calendar's days */
         if (window.__dvHandOver) window.__dvHandOver();
       }
       if (!canvas.classList.contains('drawn')) canvas.classList.add('drawn');   /* shown only once it has a picture: no black flash on load */
@@ -7965,29 +7596,7 @@ Lord you are Holy, Holy, Holy</p>
   var t = 0, gather = 0, arr = 0, last = performance.now(), lastSL = 0;
   var TC = Math.cos(-0.36), TS = Math.sin(-0.36);   /* seen a little from above */
   var LX = -0.42, LY = -0.5, LZ = 0.757;            /* 2 · light from the top left, in front */
-  function rain() {
-    var vh = scroller.clientHeight || window.innerHeight;
-    for (var i = 0; i < parts.length; i++) {
-      var q = parts[i];
-      q.x = Math.random() * W;
-      q.y = -10 - Math.random() * vh * 0.9;                 // above the section, in the white
-      q.d = 0.1 + (-q.y / vh) * 1.2 + Math.random() * 0.35;  // higher dust lands later
-    }
-    gather = 0;
-  }
-  /* The dust floats down from the top (Emmanuel, 23 Nov: 'have the particles float from the top down into the
-     shape'). Arriving from the dove, every dot of the house starts just above the top of the screen, spread
-     across its width, and drifts down with a slow sway into its place, one after another over about two
-     seconds, on its own clock, not tied to the scroll. The way back to the dove is unchanged. */
   var fallOn = false, fallT = 0;
-  window.__dvFall = function () {
-    if (reduceQ.matches) return;
-    var vh0 = window.innerHeight || H;
-    var nt = window.__dvNight, P2 = nt && window.__dvPts, np = P2 ? P2.length / 2 : 0;   /* on black the dust leaves from the dove's own specks */
-    window.__dvFellTrip = 1; for (var i0 = 0; i0 < parts.length; i0++) parts[i0].fcol = 0;
-    for (var i = 0; i < parts.length; i++) { var q = parts[i]; if (np) { var gx9 = (Math.random() + Math.random() - 1) ; q.fx0 = window.__dvPtsReal ? P2[(Math.random() * np | 0) * 2] + (Math.random() - 0.5) * 10 : W * 0.5 + gx9 * W * 0.26; q.fs = vh0 * (-0.7 + Math.random() * 0.9); q.fa = 0; q.fcol = 1; continue; }   /* the dove's dust carries on falling from where it went in section 1: across the bird's own width (where its last specks were), coming down from above (Emmanuel, 23 Nov: 'it just needs to make sense placement wise') */ q.fs = nt ? vh0 * (0.27 + Math.random() * 0.24) : -(0.03 + Math.random() * 0.42) * vh0; q.fx0 = nt ? W * (0.5 + (Math.random() + Math.random() - 1) * 0.34) : W * (-0.05 + Math.random() * 1.1); q.fa = 0; }
-    fallOn = true; fallT = 0;
-  };
   /* Back from the project page by its ball (25 Nov): the ball's dots, where they were thrown, gather again into the
      house. pts are screen points; they are placed once the projects screen is showing (first frame). */
   var gatherPts = null;
@@ -8133,14 +7742,6 @@ Lord you are Holy, Holy, Holy</p>
         var gy0 = q.fs - srect.top;
         q.x = q.fx0 + (tx - q.fx0) * ge + 4 * ge * (1 - ge) * g.R * 0.12 * Math.sin(t * 1.3 + q.ph);
         q.y = gy0 + (ty - gy0) * ge; q.fa = 1;
-      } else if (fallOn && q.fs !== undefined) {
-        var fu = q.fcol ? clamp01((fallT - 0.25 - q.d * 1.0) / (2.0 + 0.7 * q.d2)) : clamp01((fallT - (window.__dvPts ? 0.25 : 0) - q.d * 1.25) / (2.5 + 0.9 * q.d2)), fe = fu * fu * fu * (fu * (fu * 6 - 15) + 10);   /* slower and softer (23 Nov): eases away and eases in, like the dust rising on the way back */
-        var fxu = q.fcol ? clamp01((fu - 0.3) / 0.7) : fu, fex = fxu * fxu * fxu * (fxu * (fxu * 6 - 15) + 10);   /* in the stream the dust falls first and only spreads into the house near the end */
-        var hold = 0;
-        fx = q.fx0 + (tx - q.fx0) * fex + 4 * fe * (1 - fe) * g.R * (q.fcol ? 0.06 : 0.2) * Math.sin(t * 1.15 + q.ph) + hold * 0.8 * Math.sin(t * 3.1 + q.ph * 7);   /* a slow sway mid-flight, none at either end; slight in the narrow stream */
-        fy = (q.fs - srect.top) + (ty - (q.fs - srect.top)) * fe;
-        q.fa = window.__dvPts ? clamp01((fallT - 0.25) / 0.8) * (0.5 + 0.5 * clamp01(fu * 4)) : clamp01(fu * 7);   /* only once the dove is fully gone (half a second of dark), then they emerge softly */
-        q.x = fx; q.y = fy;
       } else { q.fa = 1; q.x += (fx - q.x) * k; q.y += (fy - q.y) * k; }
       // liquid colour field
       var v = 0.5 + 0.5 * Math.sin(q.x * 0.0055 + 1.9 * Math.sin(q.y * 0.0047 + t * 0.32) + t * 0.22 + 1.3 * Math.sin((q.x + q.y) * 0.0028 - t * 0.17));
@@ -8150,7 +7751,7 @@ Lord you are Holy, Holy, Holy</p>
       buckets[q.cb].push(i);
     }
     var fade = clamp01(gather * 0.8);
-    var calKeep = 1 - (window.__dvCalOut || 0);   /* the house fades as its dots fly down into the calendar (29 Nov) */
+    var calKeep = 1 - (window.__dvCalOut || 0);   /* the house fades while its dots are away (as TF: LOOP's circles), see __dvHouseOut */
     /* no tinted disc behind the cloud: the page stays pure white (22 Nov) */
     for (var bb = 0; bb < FILL.length; bb++) {
       var list = buckets[bb]; if (!list.length) continue;
@@ -8210,7 +7811,7 @@ Lord you are Holy, Holy, Holy</p>
     }
     ctx.globalAlpha = 1;
   }
-  /* the house in view, as points on the screen (x, y, colour), for the calendar's specks to fly out of (29 Nov) */
+  /* the house in view, as points on the screen (x, y, colour, size): TF: LOOP's circles fly out of them and back to them */
   window.__dvHousePts = function (max) {
     var sr = sec.getBoundingClientRect(), c = Math.max(0, shown), list = [];
     for (var i = 0; i < parts.length; i++) { var q = parts[i]; if (q.ri === c && q.cb !== undefined) list.push(q); }
@@ -8254,10 +7855,7 @@ Lord you are Holy, Holy, Holy</p>
   requestAnimationFrame(frame);
 
   // ---- open a project: the same password door the Partner list uses ----
-  var openPartner = document.getElementById('open-partner');
-  if (openPartner) openPartner.addEventListener('click', function () { window.__dvFromCircle = false; });
   function openSeed(tab) {
-    window.__dvFromCircle = true;
     var dest = 'view-project-hall';
     var authed = window.__isTabAuthed && window.__isTabAuthed(tab);
     if (authed && window.__fillHall) window.__fillHall(tab);
@@ -8484,12 +8082,10 @@ Lord you are Holy, Holy, Holy</p>
       var rg = rings[i];
       /* Emmanuel, 24 Nov: 'let the light start to bleed before the particles disperse' — the light begins in
          the whole house first; the dots break away only once it is glowing */
-      /* 24 Nov, later (Emmanuel: 'zoom in and then a bright light … a light tunnel … entering the tunnel with speed of
-         light'): the light tunnel replaced the bleed (lightBleed is kept below, unused) */
       /* 25 Nov (Emmanuel: 'I don't like the light explosion' → a slow zoom was tried, then 'don't zoom into the text —
          let the text fade away and then the particles do their disperse thing'): the words fade first, then the house
-         breaks into dots and the dots gather into the project page's ball. No zoom, no flash. lightTunnel and
-         lightBleed are kept below, unused. */
+         breaks into dots and the dots gather into the project page's ball. No zoom, no flash. (The light tunnel
+         and light bleed that were tried first were removed on 6 Dec; they are in the backups.) */
       var calm = !reduceQ.matches && fadeWords();
       setTimeout(function () {
         if (rg && !reduceQ.matches) rg.doorT = 1;   /* the house disperses once the words have gone */
@@ -8518,6 +8114,8 @@ Lord you are Holy, Holy, Holy</p>
     function put(v) { var h = '#' + ('0' + v.toString(16)).slice(-2).repeat(3); if (m) m.setAttribute('content', h); document.documentElement.style.backgroundColor = h; document.body.style.backgroundColor = h; if (window.__tint) window.__tint(h, h); }
     put(0); last = 0;
     (function step(now) {
+      var hl = document.getElementById('view-project-hall');
+      if (hl && !hl.classList.contains('active')) { window.__dvBarsHold = false; if (window.__dvChrome) window.__dvChrome(); return; }   /* 6 Dec: left already (a quick Back): the bars go back to the page's own colour instead of ending white on black */
       var x = Math.min(1, (now - t0) / D), v = Math.round(255 * curve(x));
       if (v - last >= 4 || x >= 1) { put(v); last = v; }
       if (x < 1) requestAnimationFrame(step); else window.__dvBarsHold = false;
@@ -8534,143 +8132,6 @@ Lord you are Holy, Holy, Holy</p>
     return function () {
       setTimeout(function () { els.forEach(function (e) { e.style.transition = 'none'; e.style.opacity = ''; requestAnimationFrame(function () { e.style.transition = ''; }); }); }, 1500);
     };
-  }
-  /* The light tunnel (Emmanuel, 24 Nov: 'when a user clicks on the particles and puts in the password … a zoom in and
-     then a bright light, like a light tunnel … like entering the tunnel with the speed of light'). Three parts, one
-     move: the screen pushes into the house (the projects section grows from the house's centre and fades); each of the
-     house's specks, with more stars around it, becomes a streak of light racing outward from that centre, slow at first
-     and then faster and longer (light speed); a white light at the centre swells until the whole screen is white, the
-     project page is put in underneath and the light lifts away. */
-  var TUNNEL_FULL = 1600, TUNNEL_OUT = 600, TUNNEL_BURST = 250, STREAKS = false;
-  function lightTunnel(ri, rg) {
-    if (!rg) return false;
-    var cv = document.createElement('canvas'), ctx = cv.getContext('2d'); if (!ctx) return false;
-    var vw = window.innerWidth, vh = window.innerHeight, dpr = Math.min(2, window.devicePixelRatio || 1);
-    cv.width = Math.round(vw * dpr); cv.height = Math.round(vh * dpr); cv.setAttribute('aria-hidden', 'true');
-    cv.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2147481000';
-    document.body.appendChild(cv);
-    var sr = sec.getBoundingClientRect(), pal = rg.pal || FALLBACK, diag = Math.hypot(vw, vh);
-    /* the tunnel's heart: the middle of the house as it is drawn now */
-    var mine = [], cx = 0, cy = 0;
-    for (var k = 0; k < parts.length; k++) if (parts[k].ri === ri) { var q = parts[k]; mine.push(q); cx += q.x; cy += q.y; }
-    if (!mine.length) { cv.remove(); return false; }
-    cx = cx / mine.length + sr.left; cy = cy / mine.length + sr.top;
-    var stars = [], step = Math.max(1, Math.floor(mine.length / 240));
-    function star(dx, dy, own) {
-      var r0 = Math.hypot(dx, dy), a = r0 > 0.5 ? Math.atan2(dy, dx) : Math.random() * 6.2832, c = Math.random() < 0.72 ? [255, 255, 255] : pal[Math.floor(Math.random() * pal.length)];
-      stars.push({ a: a, ca: Math.cos(a), sa: Math.sin(a), r0: r0, sp: 0.65 + Math.random() * 0.8, c: c, own: own, w: 0.6 + Math.random() * 0.9 });
-    }
-    for (var k2 = 0; k2 < mine.length; k2 += step) star(mine[k2].x + sr.left - cx, mine[k2].y + sr.top - cy, true);   /* the house's own specks */
-    for (var k3 = 0; k3 < 170; k3++) { var ra = Math.random() * 6.2832, rr = diag * (0.08 + 0.5 * Math.sqrt(Math.random())); star(Math.cos(ra) * rr, Math.sin(ra) * rr, false); }   /* the stars around */
-    /* 1 · the zoom: the projects section grows from the house's heart and fades into the tunnel */
-    var seedsSec = document.getElementById('dv-seeds');
-    if (seedsSec) {
-      var or = seedsSec.getBoundingClientRect();
-      seedsSec.style.transformOrigin = (cx - or.left) + 'px ' + (cy - or.top) + 'px';
-      seedsSec.style.transition = 'transform 1.1s cubic-bezier(.55,0,.85,.35), opacity .9s ease-in .15s';
-      requestAnimationFrame(function () { seedsSec.style.transform = 'scale(3.2)'; seedsSec.style.opacity = '0'; });
-    }
-    var t0 = performance.now(), K = 4.4, EK = Math.exp(K) - 1;
-    var run = function (p) { return (Math.exp(K * p) - 1) / EK; };   /* slow, then light speed */
-    function frame(now) {
-      var e = now - t0;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, vw, vh);
-      if (e < TUNNEL_FULL) {
-        var p = e / TUNNEL_FULL, go = run(p), tail = 0.035 + 0.16 * p * p, shine = Math.min(1, p * 4);
-        /* 2 · the streaks — off (Emmanuel, 24 Nov: 'I just want the light explosion, not the streaks'); set
-           STREAKS = true to bring them back */
-        ctx.globalCompositeOperation = 'lighter'; ctx.lineCap = 'round';
-        for (var j = 0; STREAKS && j < stars.length; j++) {
-          var S = stars[j], pa = Math.max(0, p - tail), r1 = S.r0 + diag * 1.25 * go * S.sp, r2 = S.r0 + diag * 1.25 * run(pa) * S.sp;
-          if (r2 > diag) continue;
-          var x1 = cx + S.ca * r1, y1 = cy + S.sa * r1, x2 = cx + S.ca * r2, y2 = cy + S.sa * r2;
-          var al = shine * (S.own ? 0.95 : 0.7) * Math.min(1, 0.3 + r2 / (diag * 0.25));
-          var gr = ctx.createLinearGradient(x2, y2, x1, y1);
-          gr.addColorStop(0, 'rgba(' + S.c[0] + ',' + S.c[1] + ',' + S.c[2] + ',0)');
-          gr.addColorStop(1, 'rgba(' + S.c[0] + ',' + S.c[1] + ',' + S.c[2] + ',' + al.toFixed(3) + ')');
-          ctx.strokeStyle = gr; ctx.lineWidth = S.w * (0.8 + 2.6 * p);
-          ctx.beginPath(); ctx.moveTo(x2, y2); ctx.lineTo(x1, y1); ctx.stroke();
-        }
-        /* 3 · the light at the end of the tunnel swells */
-        /* a blinding white core with a soft glow round it in a lighter shade of the project's colour (no grey disc) */
-        var gw = Math.max(0, (p - (STREAKS ? 0.3 : 0.08)) / (STREAKS ? 0.7 : 0.92)), gR = diag * (0.05 + 1.5 * gw * gw * gw), tc = pal[0].map(function (v) { return Math.round(v + (255 - v) * 0.55); });
-        var g2 = ctx.createRadialGradient(cx, cy, 0, cx, cy, gR);
-        g2.addColorStop(0, 'rgba(255,255,255,1)'); g2.addColorStop(0.12, 'rgba(255,255,255,' + Math.min(1, 0.55 + gw).toFixed(3) + ')');
-        g2.addColorStop(0.32, 'rgba(255,255,255,' + Math.min(1, 0.18 + gw * 0.9).toFixed(3) + ')');
-        g2.addColorStop(0.62, 'rgba(' + tc[0] + ',' + tc[1] + ',' + tc[2] + ',' + Math.min(0.6, 0.06 + gw * 0.5).toFixed(3) + ')');
-        g2.addColorStop(1, 'rgba(' + tc[0] + ',' + tc[1] + ',' + tc[2] + ',0)');
-        ctx.fillStyle = g2; ctx.fillRect(0, 0, vw, vh);
-        var wf = Math.max(0, (p - 0.8) / 0.2);   /* and the last of the dark goes white */
-        if (wf > 0) { ctx.globalCompositeOperation = 'source-over'; ctx.fillStyle = 'rgba(255,255,255,' + (wf * wf).toFixed(3) + ')'; ctx.fillRect(0, 0, vw, vh); }
-        requestAnimationFrame(frame); return;
-      }
-      /* through: white, the project page underneath, the light lifts */
-      var o = Math.min(1, (e - TUNNEL_FULL) / TUNNEL_OUT);
-      ctx.globalCompositeOperation = 'source-over'; ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, vw, vh);
-      cv.style.opacity = String(1 - o * o * (3 - 2 * o));
-      if (o < 1) { requestAnimationFrame(frame); return; }
-      cv.remove();
-      /* the projects screen is put back only now, out of sight (resetting it earlier let it flash through the white) */
-      if (seedsSec) setTimeout(function () { seedsSec.style.transition = 'none'; seedsSec.style.transform = ''; seedsSec.style.opacity = ''; seedsSec.style.transformOrigin = ''; requestAnimationFrame(function () { seedsSec.style.transition = ''; }); }, 1000);   /* after the old page's own fade-out (1.2 s from the swap) has ended */
-    }
-    requestAnimationFrame(frame);
-    return true;
-  }
-  /* Light bleeds from the dust (Emmanuel, 24 Nov: 'a light bleed from the particles into the rest of the screen —
-     the white bleeds into the black from the particles'). As the house disperses, every speck starts to glow; the
-     glows swell and run together, tinted at their edges with the house's own colours, until the black is white.
-     The project page (white) is put in underneath, and the light then lifts away. Drawn on a small canvas
-     (a third of the pixels: it is only soft light) above the page, below the small house's dust. */
-  var BLEED_FULL = 1500, BLEED_OUT = 650, BLEED_LEAD = 550;   /* light alone for 0.55 s, then the dust flies inside it */
-  function lightBleed(ri, rg) {
-    if (!rg) return false;
-    var cv = document.createElement('canvas'), ctx = cv.getContext('2d'); if (!ctx) return false;
-    var vw = window.innerWidth, vh = window.innerHeight, S = 0.35;
-    cv.width = Math.max(1, Math.round(vw * S)); cv.height = Math.max(1, Math.round(vh * S));
-    cv.setAttribute('aria-hidden', 'true');
-    cv.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2147481000';
-    document.body.appendChild(cv);
-    var pal = rg.pal || FALLBACK, diag = Math.hypot(vw, vh);
-    /* the light is born where the house's specks were at the tap, so it swells out of the house's own shape
-       (following the flying dust scattered it into separate blobs); it drifts a little with the dust */
-    var sr0 = sec.getBoundingClientRect(), mine = [];
-    for (var k = 0; k < parts.length; k++) if (parts[k].ri === ri) mine.push(k);
-    var step = Math.max(1, Math.floor(mine.length / 120)), pts = [];
-    for (var k2 = 0; k2 < mine.length; k2 += step) { var q0 = parts[mine[k2]]; pts.push([mine[k2], q0.x + sr0.left, q0.y + sr0.top]); }
-    var t0 = performance.now(), FULL = BLEED_FULL, OUT = BLEED_OUT;
-    var ease = function (x) { return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
-    function frame(now) {
-      var e = now - t0, sr = sec.getBoundingClientRect();
-      ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height);
-      ctx.setTransform(S, 0, 0, S, 0, 0);
-      if (e < FULL) {
-        var p = e / FULL, g = ease(p);
-        /* each speck's glow: small at first (the house lights up), then swelling until the glows meet and flood out */
-        var rad = rg.R * (0.14 + 0.5 * p) + diag * 0.9 * g * g, a = Math.min(1, 0.3 + p * 1.4);
-        ctx.globalCompositeOperation = 'lighter';
-        for (var j = 0; j < pts.length; j++) {
-          var P = pts[j], q = parts[P[0]], x = P[1] + (q.x + sr.left - P[1]) * 0.18, y = P[2] + (q.y + sr.top - P[2]) * 0.18, c = pal[j % pal.length];
-          var gr = ctx.createRadialGradient(x, y, 0, x, y, rad);
-          gr.addColorStop(0, 'rgba(255,255,255,' + (a * 0.16).toFixed(3) + ')');
-          gr.addColorStop(0.5, 'rgba(255,255,255,' + (a * 0.07).toFixed(3) + ')');
-          gr.addColorStop(0.78, 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + (a * 0.05).toFixed(3) + ')');   /* the house's colour at the rim of the light */
-          gr.addColorStop(1, 'rgba(0,0,0,0)');
-          ctx.fillStyle = gr; ctx.fillRect(x - rad, y - rad, rad * 2, rad * 2);
-        }
-        /* the last of the black goes evenly */
-        var w = Math.max(0, (p - 0.72) / 0.28);
-        if (w > 0) { ctx.globalCompositeOperation = 'source-over'; ctx.fillStyle = 'rgba(255,255,255,' + (w * w).toFixed(3) + ')'; ctx.fillRect(0, 0, vw, vh); }
-        requestAnimationFrame(frame); return;
-      }
-      /* fully white: the project page is now underneath; the light lifts away */
-      var o = Math.min(1, (e - FULL) / OUT);
-      ctx.globalCompositeOperation = 'source-over'; ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, vw, vh);
-      cv.style.opacity = String(1 - o * o * (3 - 2 * o));
-      if (o < 1) { requestAnimationFrame(frame); return; }
-      cv.remove();
-    }
-    requestAnimationFrame(frame);
-    return true;
   }
 })();
 </script>
@@ -9215,7 +8676,7 @@ Lord you are Holy, Holy, Holy</p>
   cdVeil.addEventListener('click', cdHome); cdDisc.addEventListener('click', cdHome);
   cdBody.addEventListener('click', function (e) { if (e.target === cdBody || e.target === cdIn) cdHome(e); });
   cdDisc.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') cdHome(e); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && cdFrom) cdHome(e); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && cdFrom) cdHome(e); else if (e.key === 'Escape' && openFrom && !openBusy) tapHome(e); });   /* 6 Dec: and an open card with no song */
   window.addEventListener('resize', function () { if (cdFrom && !cdBusy) { var t = cdTarget(); cdPlace(t); cdBody.style.top = (t.top + t.height + 28) + 'px'; cdTracks.forEach(drawWave); } });
   var openLayer = document.createElement('div'); openLayer.className = 'hall-open'; openLayer.setAttribute('aria-hidden', 'true');
   openLayer.innerHTML = '<div class="hall-open-veil"></div><div class="hall-open-card"><span class="hall-open-label"></span></div><div class="hall-open-body"><ul class="hall-open-cds" aria-label="CDs"></ul><div class="cdx-info"></div><p class="hall-open-soon">Coming soon</p></div>';
@@ -9746,51 +9207,28 @@ Lord you are Holy, Holy, Holy</p>
 
   var shownA = 0, shownT = 0;       /* how present the specks are (0 … 1) */
   var outA = window.__dvCalOut || 0, outT = 0;   /* how far the house has faded (shared with the projects' dots) */
-  var fly = 0, flyOn = false, dust = [], flySt0 = 0, outK = 2.6, outK0 = 2.2;
+  var fly = 0, flyOn = false, outK = 2.6, outK0 = 2.2;
   var ndDone = false;
   function revealWords() { sec.classList.add('dv-in'); if (!ndDone) { ndDone = true; setTimeout(function () { [].forEach.call(sec.querySelectorAll('.cal-name'), function (nb) { nb.style.setProperty('--nd', '0s'); }); }, 4000); } }   /* once they have arrived, a hover or tap answers at once */
-  /* arriving from the projects: each speck of the month in view sets off from a dot of the house */
-  window.__calArrive = function (from) { inK = 6;   /* from: the points to set off from; none given = the house's own dots; [] = from above (the dove's dust, 6 Dec) */
+  /* arriving from the dove: each speck of the month in view falls in from above, as the dove's dust
+     (from the projects the house sends its own dots up instead: __dvScatter + __calFadeIn) */
+  window.__calArrive = function () { inK = 6;
     leaving = false;
     if (reduceQ.matches) { shownT = 1; shownA = 1; revealWords(); return; }
-    var pts = from || (window.__dvHousePts ? window.__dvHousePts(900) : []);
-    var list = SPECKS[cur], np = pts.length;
+    var list = SPECKS[cur];
     for (var i = 0; i < list.length; i++) {
       var q = list[i];
-      if (np) { var p = pts[(Math.random() * np) | 0]; q.fx = p[0]; q.fy = p[1]; q.frgb = parseCol(p[2]); }
-      else { q.fx = W * (0.3 + Math.random() * 0.4); q.fy = -20 - Math.random() * 120; q.frgb = q.rgb; }
-      q.fpg = !from && np > 0;   /* from the house (6 Dec): its start rides with the page, so it leaves the house as the house slides away */
-      q.fd = q.fpg ? Math.random() * 0.9 : 0.05 + Math.random() * 0.45; q.fu = 0;   /* they set off with the swipe and travel with the page (Emmanuel, 1 Dec: 'they stay in place, wait till the page lands … it's a bit weird') */
+      q.fx = W * (0.3 + Math.random() * 0.4); q.fy = -20 - Math.random() * 120; q.frgb = q.rgb;
+      q.fd = 0.05 + Math.random() * 0.45; q.fu = 0;   /* they set off with the swipe and travel with the page (Emmanuel, 1 Dec) */
     }
-    /* the rest of the house's dots drift down a little and fade, so the house dissolves rather than vanishes */
-    dust = []; flySt0 = scr ? scr.scrollTop : 0; outK = from ? 2.6 : 1.1;   /* the house fades slowly while its dots leave it */
-    for (var j = from ? 0 : np; j < np; j += 2) { var d = pts[j]; dust.push({ x: d[0], y: d[1], vx: (Math.random() - 0.5) * 40, vy: 40 + Math.random() * 110, rgb: parseCol(d[2]), sz: (d[3] || 1.2) * 0.9, life: 0.9 + Math.random() * 0.9, age: 0 }); }
     fly = 0; flyOn = true; shownT = 1; shownA = 1; outT = 1;
     setTimeout(revealWords, 700);
   };
-  /* leaving for the projects: the specks lift and fade, the house comes back */
   var leaving = false;   /* while it slides away, the scroll check below must not switch it back on */
-  /* leaving for the projects (Emmanuel, 29 Nov: 'swiping back up from section 3 to section 2 should also make the
-     particles go up like the way it does from section 2 to 1'): each speck of the month in view rises from its day
-     back into the house, following it as the page moves, and the house fills in as they arrive */
-  var riseOn = false, riseT = 0, scr = document.getElementById('dv-scroll');
-  window.__calLeave = function () {
-    flyOn = false; dust = []; leaving = true;
-    if (reduceQ.matches || shownA < 0.05 || !scr) { shownT = 0; outT = 0; return; }
-    var pts = window.__dvHousePts ? window.__dvHousePts(900) : [], np = pts.length, st0 = scr.scrollTop, list = SPECKS[cur];
-    for (var i = 0; i < list.length; i++) {
-      var q = list[i];
-      if (np) { var p = pts[(Math.random() * np) | 0]; q.bx = p[0]; q.by = p[1] + st0; q.brgb = parseCol(p[2]); }
-      else { q.bx = W * (0.3 + Math.random() * 0.4); q.by = st0 - H * (0.3 + Math.random() * 0.4); q.brgb = q.rgb; }
-      q.sx0 = q.lx === undefined ? q.bx : q.lx; q.sy0 = q.ly === undefined ? q.by - st0 : q.ly; q.bd = Math.random() * 0.4;
-    }
-    riseOn = true; riseT = 0;
-    setTimeout(function () { outT = 0; }, 650);   /* the house fills in as the specks reach it */
-  };
-  /* 3 ↔ 4 (1 Dec): TF: LOOP takes the month's specks where they are on screen, and gives them back */
+  /* the month's specks where they are on screen: the house gathers from them on the way to the projects */
   window.__calSpecks = function () { var out = [], list = SPECKS[cur]; for (var i = 0; i < list.length; i++) { var q = list[i]; if (q.lx !== undefined) out.push([q.lx, q.ly, q.rgb]); } return out; };
   var fadeK = 4, inK = 6;
-  window.__calFade = function (slow) { flyOn = false; dust = []; leaving = true; shownT = 0; fadeK = slow ? 1.5 : 4; };   /* back to the dove: the specks fade where they are (6 Dec) */
+  window.__calFade = function (slow) { flyOn = false; leaving = true; shownT = 0; fadeK = slow ? 1.5 : 4; };   /* back to the dove: the specks fade where they are (6 Dec) */
   window.__dvHouseOut = function (v, now, k) { outT = v; if (v) outK = k || 2.6; else outK0 = k || 2.2; if (now) { outA = v; window.__dvCalOut = v; } };   /* the projects' house: 1 faded away, 0 there */
   window.__calParseCol = parseCol;
   /* where the month's specks rest right now, on screen (worked out fresh: the calendar may be off screen) */
@@ -9800,19 +9238,9 @@ Lord you are Holy, Holy, Holy</p>
     return out;
   };
   window.__calFadeIn = function () {   /* the specks come up slowly on their days as the house's dots land on them */
-    leaving = false; flyOn = false; dust = []; SPECKS.forEach(function (l) { l.forEach(function (q) { q.fu = 1; }); });
+    leaving = false; flyOn = false; SPECKS.forEach(function (l) { l.forEach(function (q) { q.fu = 1; }); });
     shownA = 0; shownT = 0; inK = 1.6; setTimeout(function () { shownT = 1; }, 1300);
     setTimeout(revealWords, 700);
-  };
-  window.__calHide = function () { shownT = 0; shownA = 0; flyOn = false; leaving = true; };   /* leaving: the scroll check must not put them back on the days as the calendar slides away (6 Dec) */
-  window.__calBack = function (pts) {
-    leaving = false; dust = [];
-    if (reduceQ.matches || !pts || !pts.length) { window.__calShowNow(); return; }
-    var list = SPECKS[cur];
-    for (var i = 0; i < list.length; i++) { var q = list[i], p = pts[(Math.random() * pts.length) | 0]; q.fx = p[0]; q.fy = p[1]; q.frgb = p[2]; q.fd = Math.random() * 0.5; q.fu = 0; }
-    SPECKS.forEach(function (l, mi) { if (mi !== cur) l.forEach(function (q) { q.fu = 1; }); });
-    fly = 0; flyOn = true; shownT = 1; shownA = 1; outT = 1; outA = 1;   /* each lands on its day in about two seconds */
-    revealWords();
   };
   /* arriving any other way (a refresh on the calendar, Reduce Motion): everything is simply there */
   window.__calShowNow = function () { shownT = 1; shownA = 1; flyOn = false;   /* 6 Dec: the house is left alone (it is its own section now, off screen) */ SPECKS.forEach(function (l) { l.forEach(function (q) { q.fu = 1; }); }); revealWords(); };
@@ -9848,57 +9276,34 @@ Lord you are Holy, Holy, Holy</p>
     window.__dvCalOut = outA;
     var r0 = sec.getBoundingClientRect();
     var near = r0.top < H && r0.bottom > 0;
-    if (riseOn) { riseT += dt; if (riseT > 2.2) { riseOn = false; shownT = 0; shownA = 0; } }
-    if (!near && !flyOn && !riseOn && !dust.length) { if (cv.dataset.clear !== '1') { ctx.clearRect(0, 0, W, H); cv.dataset.clear = '1'; } return; }
+    if (!near && !flyOn) { if (cv.dataset.clear !== '1') { ctx.clearRect(0, 0, W, H); cv.dataset.clear = '1'; } return; }
     cv.dataset.clear = '0';
     ctx.clearRect(0, 0, W, H);
     if (flyOn) { fly += dt; if (fly > calIn + 3.2) flyOn = false; }
-    // the house's leftover dust
-    for (var di = dust.length - 1; di >= 0; di--) {
-      var d = dust[di]; d.age += dt; if (d.age > d.life) { dust.splice(di, 1); continue; }
-      d.x += d.vx * dt; d.y += d.vy * dt;
-      var da = (1 - d.age / d.life); ctx.globalAlpha = da * da * 0.7;
-      ctx.fillStyle = 'rgb(' + d.rgb[0] + ',' + d.rgb[1] + ',' + d.rgb[2] + ')';
-      ctx.fillRect(d.x - d.sz / 2, d.y - d.sz / 2, d.sz, d.sz);
-    }
     if (shownA < 0.01) { ctx.globalAlpha = 1; return; }
     var rects = new Map();
     var tr = track.getBoundingClientRect();   /* resting specks stay inside the calendar's width (the next month's peeked at the screen edge) */
     for (var mm = Math.max(0, cur - 1); mm <= Math.min(11, cur + 1); mm++) {
       var list = SPECKS[mm];
       for (var i = 0; i < list.length; i++) {
-        if (riseOn && mm !== cur) continue;   /* only the month in view rises */
         var q = list[i], rc = rects.get(q.btn);
         if (!rc) { rc = q.btn.getBoundingClientRect(); rects.set(q.btn, rc); }
         if (rc.right < -20 || rc.left > W + 20) continue;
         var cx = rc.left + rc.width / 2, cy = rc.bottom - 4 - 32 - 6;   /* just above the day's number */
-        if (!riseOn && q.fu >= 1 && (cx < tr.left - 1 || cx > tr.right + 1)) continue;
+        if (q.fu >= 1 && (cx < tr.left - 1 || cx > tr.right + 1)) continue;
         var wob = reduce ? 0 : 1;
         var tx = cx + q.ox + wob * 1.3 * Math.sin(t * q.sp + q.ph), ty = cy + q.oy + wob * 1.0 * Math.cos(t * q.sp * 0.8 + q.ph * 1.7);
         var x = tx, y = ty, rgb = q.rgb, a = q.al * (0.75 + 0.25 * Math.sin(t * 2.1 * q.sp + q.ph * 3) * wob);
         if (q.fu < 1) {
           var u = flyOn ? Math.max(0, Math.min(1, (fly - q.fd) / 2.0)) : 1; q.fu = u;
           var e = ease(u);
-          if (q.fpg) {   /* up from the house (6 Dec, Emmanuel: 'can we improve it so it moves well going from section 3 to 2 as well'): each rises in its turn, straight up first, and only spreads to its day near the end */
-            var fy0 = q.fy + (flySt0 - scr.scrollTop), xu = Math.max(0, Math.min(1, (u - 0.3) / 0.7)), ex = ease(xu);
-            x = q.fx + (tx - q.fx) * ex + Math.sin(e * 3.1416) * 7 * Math.sin(q.ph);
-            y = fy0 + (ty - fy0) * e;
-            a *= Math.min(1, u * 9);   /* it appears as it sets off */
-          } else {
           x = q.fx + (tx - q.fx) * e + Math.sin(e * 3.1416) * 18 * Math.sin(q.ph);
           y = q.fy + (ty - q.fy) * e;
-          }
           rgb = [q.frgb[0] + (q.rgb[0] - q.frgb[0]) * e | 0, q.frgb[1] + (q.rgb[1] - q.frgb[1]) * e | 0, q.frgb[2] + (q.rgb[2] - q.frgb[2]) * e | 0];
-        } else if (riseOn && q.sx0 !== undefined) {
-          var ru = Math.max(0, Math.min(1, (riseT - q.bd) / 1.5)), re = ease(ru);
-          x = q.sx0 + (q.bx - q.sx0) * re + Math.sin(re * 3.1416) * 16 * Math.sin(q.ph * 1.3);
-          y = q.sy0 + ((q.by - scr.scrollTop) - q.sy0) * re;   /* the house moves down into view as the page goes back; the specks follow it */
-          rgb = [q.rgb[0] + (q.brgb[0] - q.rgb[0]) * re | 0, q.rgb[1] + (q.brgb[1] - q.rgb[1]) * re | 0, q.rgb[2] + (q.brgb[2] - q.rgb[2]) * re | 0];
-          a *= 1 - Math.max(0, Math.min(1, (ru - 0.8) / 0.2));   /* and melt into it */
         } else if (!shownT) {
           y -= (1 - shownA) * 26;
         }
-        if (!riseOn) { q.lx = x; q.ly = y; }
+        q.lx = x; q.ly = y;
         if (y < -10 || y > H + 10) continue;
         ctx.globalAlpha = Math.min(1, a) * shownA;
         ctx.fillStyle = 'rgb(' + rgb[0] + ',' + rgb[1] + ',' + rgb[2] + ')';
@@ -10193,7 +9598,6 @@ Lord you are Holy, Holy, Holy</p>
     P.forEach(function (q, k) { var p = src.length ? src[k % src.length] : null; q.x = p ? p[0] : W / 2 + rnd(-40, 40); q.y = p ? p[1] : H / 2 + rnd(-40, 40); });
     t = 0; fade = 1; roomA = 0; setStep(at || 0, instant || reduceQ.matches);
     if (instant) page.classList.add('on'); else { void page.offsetWidth; page.classList.add('on'); }
-    window.__lpIsOpen = true;
     if (!(history.state && history.state.lppg)) { try { history.pushState({ dv: 0, lppg: 1 }, '', location.href); } catch (_) {} }
     if (!running) { running = true; last = performance.now(); requestAnimationFrame(frame); }
     setTimeout(function () { try { page.focus({ preventScroll: true }); } catch (_) {} }, 300);
@@ -10201,7 +9605,7 @@ Lord you are Holy, Holy, Holy</p>
   function close(fromPop) {
     if (page.hidden) return;
     if (!fromPop && history.state && history.state.lppg) { history.back(); return; }
-    page.classList.remove('on'); window.__lpIsOpen = false; var hv2 = document.getElementById('view-home'); if (hv2) hv2.inert = !hv2.classList.contains('active');
+    page.classList.remove('on'); var hv2 = document.getElementById('view-home'); if (hv2) hv2.inert = !hv2.classList.contains('active');
     try { sessionStorage.removeItem('dvLoopPg'); } catch (_) {}
     clearTimeout(closeT); closeT = setTimeout(function () { page.hidden = true; running = false; try { sessionStorage.removeItem('dvLoopPg'); } catch (_) {} }, 460);
     if (from && from.focus) { try { from.focus({ preventScroll: true }); } catch (_) {} }
