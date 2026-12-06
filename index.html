@@ -38,7 +38,7 @@
     var tm = document.createElement('meta'); tm.name = 'theme-color'; tm.content = (kind === 'hall' || kind === 'air') ? '#ffffff' : kind === 'seeds' ? '#000000' : '#7e48c0';   /* the purple at the very top of the dove page (24 Nov: the bar was a darker purple on refresh) */
     document.head.appendChild(tm);
     if (!kind) return;
-    c.classList.add('dv-boot', 'dv-boot-' + kind);
+    c.classList.add('dv-boot', 'dv-boot-' + kind, 'dv-low');   /* dv-low stays: the page opened below the dove (6 Dec, see .dv-low .dv-stage) */
     var cov = document.createElement('div'); cov.id = 'dv-cover'; cov.setAttribute('aria-hidden', 'true'); cov.style.backgroundColor = (kind === 'hall' || kind === 'air') ? '#fff' : '#000';
     c.appendChild(cov);
     if (kind === 'seeds' || kind === 'air') { window.__dvBar = { top: '#000000', bot: '#000000' }; window.__dvSnap = true; }   /* the dove's loop jumps to the end instead of easing there */   /* the projects' bar colours from the start */
@@ -2963,6 +2963,10 @@
        purple → red → black as the live gradient, painted in CSS while three.js loads, then covered by it */
     background: linear-gradient(180deg, rgb(126,72,192) 0%, rgb(118,64,182) 10%, rgb(96,38,140) 20%, rgb(122,32,90) 30%, rgb(146,29,50) 40%, rgb(140,25,31) 50%, rgb(68,10,15) 60%, rgb(12,2,4) 70%, #000 80%, #000 100%);   /* pure black at the foot (24 Nov) */
   }
+  /* 6 Dec (Emmanuel: 'the transition from 2 to section 1 has a colour flicker'): when the page opens below the dove (a refresh on the calendar, the
+     projects or TF: LOOP) the dove has not been drawn yet, so on the first swipe back its canvas faded in over this full-colour backdrop — a flash of
+     purple and red before the real bleed came in. Opened that way, the backdrop is black, so the canvas fades in from black */
+  .dv-low .dv-stage { background: #000; }
   .dv-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity .5s ease; }
   .dv-canvas.drawn { opacity: 1; }
   .dv-white {   /* the white comes as a sheet swiped down from the top, with a soft lower edge */
@@ -6697,7 +6701,7 @@ Lord you are Holy, Holy, Holy</p>
       if (busy) return;
       busy = true;
       window.__dvRiseGo = 1;                             // the dust rises back into the dove
-      window.__dvUp = 1;                                 // the colours return at once, under the calendar as it leaves
+      window.__dvUp = 1;                                 // marks the one-swipe way back (cleared in finish)
       if (window.__calFade) window.__calFade();          // the days' specks fade as it does
       window.__dvTrip = 0; window.__dvGone = 0;
       run(0, 1700, function () { finish(false); }, v0);
@@ -7721,7 +7725,7 @@ Lord you are Holy, Holy, Holy</p>
     /* on black, during the move, the dark closes over the dove in step with its breaking up (none left by the time it
        is dust), then fully once its dust is handed to the house — no ghost of the bird remains (Emmanuel, 23 Nov) */
     var wOn = window.__dvNight ? ((!window.__dvTrip && ps > 0.8 && dustS > 0.38) ? 1 : window.__dvTrip ? 0 : 0)   /* the dark waits: the bird is seen breaking up completely first */ : (ps > 0.8 && dustS > 0.38 ? 1 : 0);
-    wipeS += (wOn - wipeS) * (1 - Math.exp(-dt * (window.__dvGone ? 6.0 : window.__dvUp ? 16 : window.__dvNight ? 4.5 : 8)));   /* on the way back the dark lifts at once, with the colours */
+    wipeS += (wOn - wipeS) * (1 - Math.exp(-dt * (window.__dvGone ? 6.0 : window.__dvNight ? 4.5 : 8)));
     var w = wipeS > 0.995 ? 1 : wipeS;
     if (window.__dvNight) whiteEl.style.opacity = smooth(0.55, 1.0, w).toFixed(3);   /* trial: by now the colours have drained upward; this only closes the last of the dove's light */
     else whiteEl.style.transform = 'translateY(' + (-(1 - w) * 101).toFixed(2) + '%)';
@@ -7744,8 +7748,7 @@ Lord you are Holy, Holy, Holy</p>
     /* 6 Dec (Emmanuel: 'the transition from 2 to section 1 has a colour flicker'): on the one-swipe way back from the calendar the page lands in about
        half a second, and the colours used to come back afterwards, red first and then purple; now they are back before the calendar has slid away */
     var upNow = window.__dvUp ? 1 : 0;
-    if (upNow) bSlow = 0;   /* set while the calendar still covers the whole screen, so no change is ever seen */
-    else bSlow += (b - bSlow) * (1 - Math.exp(-dt * (trip ? 1.1 : 1.5)));   // the bleed eases after the swipe, slowly (Emmanuel)
+    bSlow += (b - bSlow) * (1 - Math.exp(-dt * (trip ? 1.1 : 1.5)));   // the bleed eases after the swipe, slowly (Emmanuel)   // the bleed eases after the swipe, slowly (Emmanuel)
     bgMat.uniforms.uB.value = bSlow;
     bgMat.uniforms.uPulse.value = pulse;
     if (ptMat) ptMat.uniforms.uT.value = reduce ? 0 : clock;
@@ -7765,7 +7768,7 @@ Lord you are Holy, Holy, Holy</p>
        comes from the top, so the top bar turns to paper as it starts down and the
        bottom bar as it arrives. */
     if (edgeT) {
-      var mt = smooth(0.0, 0.35, wipeS), mb = smooth(0.55, 1.0, wipeS), kk = 1 - Math.exp(-dt * (window.__dvUp ? 22 : 10)), ch = false;   /* and the phone's bars keep up on the way back */   /* follows a little closer (was 7) */
+      var mt = smooth(0.0, 0.35, wipeS), mb = smooth(0.55, 1.0, wipeS), kk = 1 - Math.exp(-dt * 10), ch = false;   /* follows a little closer (was 7) */
       for (var ci = 0; ci < 3; ci++) {
         barT[ci] += (edgeT[ci] + (PAPER[ci] - edgeT[ci]) * mt - barT[ci]) * kk;
         barB[ci] += (edgeB[ci] + (PAPER[ci] - edgeB[ci]) * mb - barB[ci]) * kk;
