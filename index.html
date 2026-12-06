@@ -32,8 +32,9 @@
   (function () {
     var c = document.documentElement, h = location.hash, at = null, tab = null, auth = [];
     try { at = sessionStorage.getItem('dvAt'); tab = sessionStorage.getItem('dvHall'); auth = JSON.parse(sessionStorage.getItem('pvathecreated:auth') || '[]') || []; } catch (e) {}
+    var hp = h === '#project';   /* 6 Dec: every other # ending is cleared and the saved place is restored, so it boots like no ending at all */
     var air = false; try { air = !h && at === 'cal' && /^(1|air|fc|tfa)$/.test(sessionStorage.getItem('dvAir') || ''); } catch (e) {}
-    var kind = (h === '#project' && tab && auth.indexOf(tab) >= 0) ? 'hall' : air ? 'air' : ((h === '#project') || (!h && (at === 'seeds' || at === 'cal' || at === 'loop'))) ? 'seeds' : '';   /* the calendar (section 3) is on the same black; its Air Support page is white */
+    var kind = (h === '#project' && tab && auth.indexOf(tab) >= 0) ? 'hall' : air ? 'air' : (hp || at === 'seeds' || at === 'cal' || at === 'loop') ? 'seeds' : '';   /* the calendar (section 3) is on the same black; its Air Support page is white */
     /* the bar colour (theme-color) is written here, already right, so Safari never sees the dove's purple first */
     var tm = document.createElement('meta'); tm.name = 'theme-color'; tm.content = (kind === 'hall' || kind === 'air') ? '#ffffff' : kind === 'seeds' ? '#000000' : '#7e48c0';   /* the purple at the very top of the dove page (24 Nov: the bar was a darker purple on refresh) */
     document.head.appendChild(tm);
@@ -2967,6 +2968,7 @@
      projects or TF: LOOP) the dove has not been drawn yet, so on the first swipe back its canvas faded in over this full-colour backdrop — a flash of
      purple and red before the real bleed came in. Opened that way, the backdrop is black, so the canvas fades in from black */
   .dv-low .dv-stage { background: #000; }
+  .dv-low .dv-canvas { transition: none; }   /* and it is simply there on its first draw, as on every later way back */
   .dv-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity .5s ease; }
   .dv-canvas.drawn { opacity: 1; }
   .dv-white {   /* the white comes as a sheet swiped down from the top, with a soft lower edge */
@@ -6610,7 +6612,7 @@ Lord you are Holy, Holy, Holy</p>
     /* a refresh keeps your place (Emmanuel, 23 Nov: 'refreshing on section 2 shouldn't take users back to
        section 1'): which section you're in is kept for this tab, and on load the page opens there */
     function savePlace() { try { var tp = scroller.scrollTop; sessionStorage.setItem('dvAt', tp >= loopTop() - 2 ? 'loop' : tp >= seedsTop() - 2 ? 'seeds' : tp >= calTop() - 2 ? 'cal' : 'dove'); } catch (_) {} }
-    window.__dvToSeeds = function () { if (window.__dvNight) { window.__dvBar = { top: '#000000', bot: '#000000' }; window.__dvSnap = true; } scroller.scrollTop = seedsTop(); below = true; inSeeds = true; houseOut(0, true); seedsEl.classList.remove('dv-wait'); requestAnimationFrame(function () { scroller.scrollTop = seedsTop(); savePlace(); if (window.__dvChrome) window.__dvChrome(); setTimeout(function () { if (window.__dvChrome) window.__dvChrome(); }, 400); }); };   /* the bars take the projects' black */
+    window.__dvToSeeds = function () { if (window.__dvNight) { window.__dvBar = { top: '#000000', bot: '#000000' }; window.__dvSnap = true; } scroller.scrollTop = seedsTop(); below = true; inSeeds = true; houseOut(0, true); if (seedsEl.classList.contains('dv-wait')) { var gp = seedsEl.querySelectorAll('.dv-grid, .dv-pager'); [].forEach.call(gp, function (el) { el.style.transition = 'none'; }); setTimeout(function () { [].forEach.call(gp, function (el) { el.style.transition = ''; }); }, 80); }   /* 6 Dec: no 3 s wait for the title when coming back from a project page */ seedsEl.classList.remove('dv-wait'); requestAnimationFrame(function () { scroller.scrollTop = seedsTop(); savePlace(); if (window.__dvChrome) window.__dvChrome(); setTimeout(function () { if (window.__dvChrome) window.__dvChrome(); }, 400); }); };   /* the bars take the projects' black */
     (function restorePlace() {
       var at = null; try { at = sessionStorage.getItem('dvAt'); } catch (_) {}
       if ((at !== 'seeds' && at !== 'cal' && at !== 'loop') || location.hash) return;
@@ -6823,6 +6825,7 @@ Lord you are Holy, Holy, Holy</p>
   // ---- no WebGL / no three.js: keep the journey, without the dove ----
   function fallback() {
     canvas.style.display = 'none';
+    if (window.__dvNight) { document.documentElement.classList.remove('dv-low'); return; }   /* 6 Dec: on black the stage keeps its own purple-red-black; it used to go white with the swipe, above a black calendar */
     (function loop() {
       var v = Math.round(255 * smooth(0, 0.9, p));
       stage.style.background = 'rgb(' + v + ',' + v + ',' + v + ')';
@@ -7685,7 +7688,7 @@ Lord you are Holy, Holy, Holy</p>
     if (window.__dvSnap && p > 0.5) {
       window.__dvSnap = false; ps = p; pPrev = p; velS = 0;
       dustS = smooth(0.34, 0.95, ps); bSlow = Math.pow(smooth(0.0, 0.94, ps), 1.7); wipeS = ps > 0.8 ? 1 : 0;
-      barT = PAPER.slice(); barB = PAPER.slice();
+      barT = PAPER.slice(); barB = PAPER.slice(); appS = 1;   /* and its size, so the first way back shrinks from full size like every other */
     }
     ps += (p - ps) * (1 - Math.exp(-dt * 2.4));   /* the same pace as the way back */
     var vel = Math.abs(p - pPrev) / dt; pPrev = p;
@@ -7962,6 +7965,7 @@ Lord you are Holy, Holy, Holy</p>
      house. pts are screen points; they are placed once the projects screen is showing (first frame). */
   var gatherPts = null;
   var gatherStream = false;
+  var prime = 0; try { if (sessionStorage.getItem('dvAt') === 'loop' && !location.hash) prime = 90; } catch (_) {}   /* 6 Dec: opened on TF: LOOP, the house is drawn unseen for a moment so its dots have places */
   window.__dvGather = function (pts, stream) {   /* stream (6 Dec): from another section, the dots leave one after another, fall first and spread into the house near the end */
     if (reduceQ.matches || !pts || !pts.length) return;
     gatherPts = pts; gatherStream = !!stream; fallOn = true; fallT = 0;
@@ -7976,7 +7980,7 @@ Lord you are Holy, Holy, Holy</p>
   function frame(now) {
     requestAnimationFrame(frame);
     var dt = Math.min(0.05, (now - last) / 1000); last = now;
-    if ((!visible && !fallOn) || !home.classList.contains('active')) return;
+    if ((!visible && !fallOn && !(prime-- > 0)) || !home.classList.contains('active')) return;
     if (fallOn) { fallT += dt; if (fallT > 5.0) fallOn = false; }
     var reduce = reduceQ.matches;
     if (!reduce) t += dt;
