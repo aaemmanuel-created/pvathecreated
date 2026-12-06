@@ -2370,6 +2370,15 @@
   }
   @media (min-width: 720px) { #view-project-hall .hall-stage { --tw: min(30vw, 27vh, 340px); } }
   #view-project-hall .hall-ball { justify-self: end; margin-right: calc(20px - (58vw - var(--tw) * var(--tin, 0.66))); }
+  /* 6 Dec (Emmanuel: 'let the card come all the way out with the particle ball next to it on the left', then 'do that only for the
+     desktop view'): on a wide screen the whole card is on screen with the ball beside it on the left, the pair centred. Phones (upright
+     and on their side) keep the card running past the right edge. */
+  @media (min-width: 720px) and (min-height: 521px) {
+    #view-project-hall .hall-stage { --tin: 1; --tw: min(30vw, 27vh, 340px); width: 100%; max-width: 820px; margin: 0 auto; padding: 0 24px; box-sizing: border-box;
+      grid-template-columns: minmax(0, 1fr) var(--tw); column-gap: 40px; }
+    #view-project-hall .hall-ball { width: min(100%, 72cqh, 360px); max-width: none; justify-self: center; margin: 0; }
+    #view-project-hall .hall-tile { left: 0; }
+  }
 
   /* The projects arrive softly (Emmanuel, 23 Nov: 'maybe it has to do with how section 2 fades in?'). Coming from
      the dove, the title and the bars used to ride up the white page as hard, finished things while the house was
