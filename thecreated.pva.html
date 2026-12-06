@@ -2378,6 +2378,9 @@
       grid-template-columns: minmax(0, 1fr) var(--tw); column-gap: 40px; }
     #view-project-hall .hall-ball { width: min(100%, 72cqh, 360px); max-width: none; justify-self: center; margin: 0; }
     #view-project-hall .hall-tile { left: 0; }
+    /* wider (Emmanuel, 6 Dec: 'make the tile wider on the desktop view'): a broader 4 : 5 card about as tall as before */
+    #view-project-hall .hall-stage { --tw: min(36vw, 36vh, 420px); height: calc(var(--tw) * 1.25 + 56px); }
+    #view-project-hall .hall-tile { aspect-ratio: 4 / 5; }
   }
 
   /* The projects arrive softly (Emmanuel, 23 Nov: 'maybe it has to do with how section 2 fades in?'). Coming from
@@ -7862,9 +7865,19 @@ Lord you are Holy, Holy, Holy</p>
     if (!names.length) names = Object.keys(J[tab].people);
     target.textContent = ''; target.classList.remove('has-pick');
     if (info) { info.classList.remove('on'); info.innerHTML = '<p class="cdx-hint">Tap your name</p>'; }
+    /* the names light up one at a time, top to bottom, each finishing before the next begins, then from the top again
+       (Emmanuel, 6 Dec: 'let it flicker the one at the top then go to the next name'); the songs' pulse is timed for five */
+    var N = names.length, calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches, kf = 'jrPulse' + N;
+    if (!calm && N > 0 && !document.getElementById('kf-' + kf)) {
+      var a1 = (50 / N).toFixed(3), a2 = (100 / N).toFixed(3), st = document.createElement('style'); st.id = 'kf-' + kf;
+      st.textContent = '@keyframes ' + kf + ' { 0% { opacity: .4; } ' + a1 + '% { opacity: 1; } ' + a2 + '%, 100% { opacity: .4; } }';
+      document.head.appendChild(st);
+    }
     names.forEach(function (n, i) {
       var li = el('li', 'cdx'), b = el('button', 'cdx-label'); li.style.setProperty('--d', (0.07 * i + 0.05).toFixed(2) + 's');
-      b.type = 'button'; b.appendChild(el('span', 'cdx-name', n)); b.setAttribute('aria-label', n + ': open the journey');
+      var nm = el('span', 'cdx-name', n);
+      if (!calm) nm.style.animation = kf + ' ' + (2 * N) + 's ease-in-out ' + (2 * i) + 's infinite backwards';
+      b.type = 'button'; b.appendChild(nm); b.setAttribute('aria-label', n + ': open the journey');
       b.addEventListener('click', function (e) { e.stopPropagation(); open(tab, n, b, false); });
       li.appendChild(b); target.appendChild(li);
     });
