@@ -5052,6 +5052,7 @@ Lord you are Holy, Holy, Holy</p>
   // View routing
   // ----------------------------------------------------------
   const views = document.querySelectorAll('.view');
+  views.forEach(v => { v.inert = !v.classList.contains('active'); });
   // Maps each view id to a URL hash so refresh keeps the user on
   // the same page. Empty string means root (no hash).
   const VIEW_HASHES = {
@@ -5076,7 +5077,7 @@ Lord you are Holy, Holy, Holy</p>
        on the projects screen (the houses), which has its own password tab */
     if (id === 'view-partner-welcome') { id = 'view-home'; if (window.__dvToSeeds) setTimeout(window.__dvToSeeds, 0); }
     const __prev = document.querySelector('.view.active');
-    views.forEach(v => v.classList.toggle('active', v.id === id));
+    views.forEach(v => { const on = v.id === id; v.classList.toggle('active', on); v.inert = !on; });   /* hidden pages can't take keyboard focus or be read out (6 Dec) */
     // Match the browser chrome (iOS Safari bars + safe areas + the
     // overscroll bounce) to the active view, so a light page blends
     // into the phone screen instead of sitting inside black borders.
@@ -8846,6 +8847,7 @@ Lord you are Holy, Holy, Holy</p>
   var stack = document.getElementById('hall-stack'), ball = document.getElementById('hall-ball');
   var tiles = [].slice.call(stack.querySelectorAll('.hall-tile')), cur = 0, lastStep = 0;
   function hallGo(i, quiet) {
+    if (!quiet) hall.classList.remove('hall-arriving');   /* a swipe during the arrival moves at once on the usual spring, not after the cards' 3–4 s wait (6 Dec) */
     var n = tiles.length; cur = ((i % n) + n) % n;
     tiles.forEach(function (el, k) {
       var d = ((k - cur) % n + n) % n;   /* 0 = in front, 1 = next, n-1 = before, else far */
@@ -9419,7 +9421,8 @@ Lord you are Holy, Holy, Holy</p>
   }
   function bars(c) { var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', c); if (window.__tint) window.__tint(c, c); }
   function openAir(from, instant, kind) {
-    if (!airPage || !airPage.hidden) return;
+    if (!airPage) return;
+    if (!airPage.hidden) { if (airPage.classList.contains('on')) return; clearTimeout(airT); airPage.hidden = true; }   /* tapped again while it was still fading out (6 Dec) */
     fillAir(kind); airFrom = from; window.__airOpen = true;
     try { sessionStorage.setItem('dvAir', airKind); } catch (_) {}
     if (instant) airPage.classList.add('no-anim');
@@ -9460,7 +9463,7 @@ Lord you are Holy, Holy, Holy</p>
     });
   });
   /* a refresh while the Air Support page was open reopens it at once (Emmanuel, 1 Dec: 'clicking refresh on that section should refresh it') */
-  (function () { var a = null, w = null; try { a = sessionStorage.getItem('dvAir'); w = sessionStorage.getItem('dvAt'); } catch (_) {} if (a === '1') a = 'air'; if (a && PGBTN[a] && w === 'cal' && !location.hash) setTimeout(function () { openAir(PGBTN[a], true, a); }, 0); })();   /* after the rest of this script has run (its dates) */
+  (function () { var a = null, w = null; try { a = sessionStorage.getItem('dvAir'); w = sessionStorage.getItem('dvAt'); } catch (_) {} if (a === '1') a = 'air'; if (/^(air|fc|tfa)$/.test(a || '') && PGBTN[a] && w === 'cal' && !location.hash) setTimeout(function () { openAir(PGBTN[a], true, a); }, 0); })();   /* after the rest of this script has run (its dates) */
   function closePop() {
     if (!pop || pop.hidden) return;
     pop.classList.remove('on'); veil.classList.remove('on');
@@ -9679,7 +9682,7 @@ Lord you are Holy, Holy, Holy</p>
   };
   /* 3 ↔ 4 (1 Dec): TF: LOOP takes the month's specks where they are on screen, and gives them back */
   window.__calSpecks = function () { var out = [], list = SPECKS[cur]; for (var i = 0; i < list.length; i++) { var q = list[i]; if (q.lx !== undefined) out.push([q.lx, q.ly, q.rgb]); } return out; };
-  window.__calHide = function () { shownT = 0; shownA = 0; flyOn = false; };
+  window.__calHide = function () { shownT = 0; shownA = 0; flyOn = false; leaving = true; };   /* leaving: the scroll check must not put them back on the days as the calendar slides away (6 Dec) */
   window.__calBack = function (pts) {
     leaving = false; dust = [];
     if (reduceQ.matches || !pts || !pts.length) { window.__calShowNow(); return; }
@@ -10020,7 +10023,7 @@ Lord you are Holy, Holy, Holy</p>
     ctx.globalAlpha = 1;
   }
   function open(instant, at) {
-    if (!page.hidden) return;
+    if (!page.hidden) { if (page.classList.contains('on')) return; clearTimeout(closeT); page.hidden = true; }   /* the frame loop is still going, so it just carries on; tapped again while it was still fading out (6 Dec) */
     from = document.activeElement;
     page.hidden = false; size();
     /* the circles' own specks gather into the ball */
@@ -10038,9 +10041,10 @@ Lord you are Holy, Holy, Holy</p>
     if (!fromPop && history.state && history.state.lppg) { history.back(); return; }
     page.classList.remove('on'); window.__lpIsOpen = false;
     try { sessionStorage.removeItem('dvLoopPg'); } catch (_) {}
-    setTimeout(function () { page.hidden = true; running = false; }, 460);
+    clearTimeout(closeT); closeT = setTimeout(function () { page.hidden = true; running = false; }, 460);
     if (from && from.focus) { try { from.focus({ preventScroll: true }); } catch (_) {} }
   }
+  var closeT = 0;
   window.__lpOpen = function () { open(false, 0); };
   back.addEventListener('click', function () { close(false); });
   window.addEventListener('popstate', function () { if (!page.hidden) close(true); });
