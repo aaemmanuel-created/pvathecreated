@@ -3002,7 +3002,7 @@
   #view-home .home-center { position: relative; margin-top: -1px; }
   #view-home .home-center { display: none; }   /* the last section (painting, Partner, Thought, powered by pvaOS) is hidden for now (Emmanuel, 23 Nov); delete this line to bring it back */   /* overlap by a pixel: the black page showed through the hairline where they met */
   #view-home .home-center > * { position: relative; z-index: 1; }
-  .dv-dots { position: absolute; left: 0; right: 0; top: -100vh; width: 100%; height: calc(100% + 100vh); pointer-events: none; display: block; z-index: 1; }   /* reaches up into the white, for the falling dust */
+  .dv-dots { position: absolute; left: 0; right: 0; top: -100vh; width: 100%; height: calc(100% + 100vh); pointer-events: none; display: block; z-index: 3; }   /* 6 Dec: above the calendar and TF: LOOP sections (z 2), so the dots show as they leave the days */   /* reaches up into the white, for the falling dust */
   .dv-sr {
     position: absolute; width: 1px; height: 1px; overflow: hidden;
     clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
@@ -6665,17 +6665,19 @@ Lord you are Holy, Holy, Holy</p>
       if (busy) return;
       busy = true; inSeeds = true;
       var pts = window.__calSpecks ? window.__calSpecks() : [];
-      if (window.__calHide) window.__calHide();
+      if (window.__calFade) window.__calFade(true);   /* they fade slowly as the house's dots lift off them */
       houseOut(0, true); seedsEl.classList.remove('dv-wait');
-      if (pts.length && window.__dvGather) window.__dvGather(pts);
+      if (pts.length && window.__dvGather) window.__dvGather(pts, true);
       run(seedsTop(), 2200, land, Math.max(v0 || 0, 0.0001), null, true);
     }
     /* 3 → 2: the house's dots fly up onto the days */
     function goCalBack(v0) {
       if (busy) return;
       busy = true;
-      if (window.__calArrive) window.__calArrive();
-      run(calEnd(), 1700, function () { seedsEl.classList.toggle('dv-wait', !reduceQ.matches); inSeeds = false; land(); }, v0);
+      var tg = window.__calTargets ? window.__calTargets() : [];
+      if (tg.length && window.__dvScatter && window.__dvScatter(tg)) { if (window.__calFadeIn) window.__calFadeIn(); }
+      else if (window.__calArrive) window.__calArrive();
+      run(calEnd(), 2200, function () { seedsEl.classList.toggle('dv-wait', !reduceQ.matches); inSeeds = false; land(); }, Math.min(v0 || 0, -0.0001), null, true);   /* the same even pace as the way down */
     }
     /* 3 → 4: the house's dots stream down into the three circles */
     function goLoop(v0) {
@@ -6689,7 +6691,7 @@ Lord you are Holy, Holy, Holy</p>
       if (busy) return;
       busy = true;
       if (window.__loopLeave) window.__loopLeave();
-      run(seedsTop(), 1700, land, v0);
+      run(seedsTop(), 2200, land, Math.min(v0 || 0, -0.0001), null, true);   /* the same even pace as the way down */
     }
     function goUp(v0) {
       if (busy) return;
@@ -7949,9 +7951,17 @@ Lord you are Holy, Holy, Holy</p>
   /* Back from the project page by its ball (25 Nov): the ball's dots, where they were thrown, gather again into the
      house. pts are screen points; they are placed once the projects screen is showing (first frame). */
   var gatherPts = null;
-  window.__dvGather = function (pts) {
+  var gatherStream = false;
+  window.__dvGather = function (pts, stream) {   /* stream (6 Dec): from another section, the dots leave one after another, fall first and spread into the house near the end */
     if (reduceQ.matches || !pts || !pts.length) return;
-    gatherPts = pts; fallOn = true; fallT = 0;
+    gatherPts = pts; gatherStream = !!stream; fallOn = true; fallT = 0;
+  };
+  /* 3 → 2 (6 Dec, Emmanuel: 'can we improve it so it moves well going from section 3 to 2 as well'): the way down played backward —
+     the house's own dots leave in turn, draw into columns as they rise, and land on the days, where they fade into the specks */
+  var scatterPts = null;
+  window.__dvScatter = function (pts) {
+    if (reduceQ.matches || !pts || !pts.length) return false;
+    scatterPts = pts; fallOn = true; fallT = 0; return true;
   };
   function frame(now) {
     requestAnimationFrame(frame);
@@ -7985,8 +7995,13 @@ Lord you are Holy, Holy, Holy</p>
     var srect = sec.getBoundingClientRect(), vh = window.innerHeight || H;
     if (gatherPts) {   /* the ball's dots become the house's starting places */
       var gn = gatherPts.length;
-      for (var gi0 = 0; gi0 < parts.length; gi0++) { var gq = parts[gi0], gp0 = gatherPts[(Math.random() * gn) | 0]; gq.fx0 = gp0[0] - srect.left + (Math.random() - 0.5) * 8; gq.fs = gp0[1] + (Math.random() - 0.5) * 8; gq.fcol = 2; gq.fa = 1; }
+      for (var gi0 = 0; gi0 < parts.length; gi0++) { var gq = parts[gi0], gp0 = gatherPts[(Math.random() * gn) | 0]; gq.fx0 = gp0[0] - srect.left + (Math.random() - 0.5) * 8; gq.fs = gp0[1] + (Math.random() - 0.5) * 8 - (gatherStream ? srect.top : 0); gq.fcol = gatherStream ? 3 : 2; gq.fa = gatherStream ? 0 : 1; }   /* a stream's starting places ride with the page (they stay on the days as the calendar slides away) */
       gatherPts = null; fallT = 0;
+    }
+    if (scatterPts) {   /* where each dot is going, kept in the section's own space so it rides with the page */
+      var sn = scatterPts.length;
+      for (var si0 = 0; si0 < parts.length; si0++) { var sq = parts[si0], sp0 = scatterPts[(Math.random() * sn) | 0]; sq.fx0 = sp0[0] - srect.left + (Math.random() - 0.5) * 6; sq.fs = sp0[1] - srect.top + (Math.random() - 0.5) * 6; sq.fcol = 4; sq.fa = 1; }
+      scatterPts = null; fallT = 0;
     }
     // the fall follows your scroll: it starts as the section rises into view and
     // finishes as it reaches the top, so you see the dust falling into place (Emmanuel)
@@ -8059,7 +8074,20 @@ Lord you are Holy, Holy, Holy</p>
       var f = clamp01(arr * 1.35 - q.d2 * 0.35); f = f * f * (3 - 2 * f);
       var fx = q.x0 + (tx - q.x0) * f, fy = q.y0 + (ty - q.y0) * f;
       var k = reduce ? 1 : 0.18;
-      if (fallOn && q.fcol === 2) {   /* gathering back from the project page's ball: eases from where it was thrown into the house */
+      if (fallOn && q.fcol === 4) {
+        /* they leave early and rise quicker than the page moves, so the house empties upward instead of sliding off whole */
+        var op = clamp01((fallT - q.d * 0.55) / (1.25 + 0.5 * q.d2)), opy = Math.pow(op, 0.75), oe = opy * opy * opy * (opy * (opy * 6 - 15) + 10);
+        var oxu = clamp01(op / 0.7), oex = oxu * oxu * oxu * (oxu * (oxu * 6 - 15) + 10);
+        if (op >= 1) { q.x = fx; q.y = fy; q.fa = 0; }   /* landed: unseen, and already home for when the house is next shown */
+        else { q.x = tx + (q.fx0 - tx) * oex + 4 * oe * (1 - oe) * g.R * 0.07 * Math.sin(t * 1.15 + q.ph); q.y = ty + (q.fs - ty) * oe; q.fa = clamp01((1 - op) * 7); }
+      } else if (fallOn && q.fcol === 3) {   /* streaming in from the calendar's days or TF: LOOP's circles (6 Dec, Emmanuel: 'moving from the current section 2 to section 3 isn't the best'):
+                                         each dot waits on its speck, lifts off in its turn, falls with the page and only spreads into the house near the end */
+        var su = clamp01((fallT - q.d * 1.0) / (1.7 + 0.7 * q.d2)), se = su * su * su * (su * (su * 6 - 15) + 10);
+        var sxu = clamp01((su - 0.3) / 0.7), sex = sxu * sxu * sxu * (sxu * (sxu * 6 - 15) + 10);
+        var sy0 = q.fs;
+        q.x = q.fx0 + (tx - q.fx0) * sex + 4 * se * (1 - se) * g.R * 0.07 * Math.sin(t * 1.15 + q.ph);
+        q.y = sy0 + (ty - sy0) * se; q.fa = clamp01(su * 9);   /* it appears as it sets off, while the speck it came from fades */
+      } else if (fallOn && q.fcol === 2) {   /* gathering back from the project page's ball: eases from where it was thrown into the house */
         var gu = clamp01((fallT - q.d * 0.45) / (1.3 + 0.5 * q.d2)), ge = gu * gu * gu * (gu * (gu * 6 - 15) + 10);
         var gy0 = q.fs - srect.top;
         q.x = q.fx0 + (tx - q.fx0) * ge + 4 * ge * (1 - ge) * g.R * 0.12 * Math.sin(t * 1.3 + q.ph);
@@ -9675,10 +9703,10 @@ Lord you are Holy, Holy, Holy</p>
 
   var shownA = 0, shownT = 0;       /* how present the specks are (0 … 1) */
   var outA = window.__dvCalOut || 0, outT = 0;   /* how far the house has faded (shared with the projects' dots) */
-  var fly = 0, flyOn = false, dust = [];
+  var fly = 0, flyOn = false, dust = [], flySt0 = 0, outK = 2.6;
   function revealWords() { sec.classList.add('dv-in'); }
   /* arriving from the projects: each speck of the month in view sets off from a dot of the house */
-  window.__calArrive = function (from) {   /* from: the points to set off from; none given = the house's own dots; [] = from above (the dove's dust, 6 Dec) */
+  window.__calArrive = function (from) { inK = 6;   /* from: the points to set off from; none given = the house's own dots; [] = from above (the dove's dust, 6 Dec) */
     leaving = false;
     if (reduceQ.matches) { shownT = 1; shownA = 1; revealWords(); return; }
     var pts = from || (window.__dvHousePts ? window.__dvHousePts(900) : []);
@@ -9687,11 +9715,12 @@ Lord you are Holy, Holy, Holy</p>
       var q = list[i];
       if (np) { var p = pts[(Math.random() * np) | 0]; q.fx = p[0]; q.fy = p[1]; q.frgb = parseCol(p[2]); }
       else { q.fx = W * (0.3 + Math.random() * 0.4); q.fy = -20 - Math.random() * 120; q.frgb = q.rgb; }
-      q.fd = 0.05 + Math.random() * 0.45; q.fu = 0;   /* they set off with the swipe and travel with the page (Emmanuel, 1 Dec: 'they stay in place, wait till the page lands … it's a bit weird') */
+      q.fpg = !from && np > 0;   /* from the house (6 Dec): its start rides with the page, so it leaves the house as the house slides away */
+      q.fd = q.fpg ? Math.random() * 0.9 : 0.05 + Math.random() * 0.45; q.fu = 0;   /* they set off with the swipe and travel with the page (Emmanuel, 1 Dec: 'they stay in place, wait till the page lands … it's a bit weird') */
     }
     /* the rest of the house's dots drift down a little and fade, so the house dissolves rather than vanishes */
-    dust = [];
-    for (var j = 0; j < np; j += 2) { var d = pts[j]; dust.push({ x: d[0], y: d[1], vx: (Math.random() - 0.5) * 40, vy: 40 + Math.random() * 110, rgb: parseCol(d[2]), sz: (d[3] || 1.2) * 0.9, life: 0.9 + Math.random() * 0.9, age: 0 }); }
+    dust = []; flySt0 = scr ? scr.scrollTop : 0; outK = from ? 2.6 : 1.1;   /* the house fades slowly while its dots leave it */
+    for (var j = from ? 0 : np; j < np; j += 2) { var d = pts[j]; dust.push({ x: d[0], y: d[1], vx: (Math.random() - 0.5) * 40, vy: 40 + Math.random() * 110, rgb: parseCol(d[2]), sz: (d[3] || 1.2) * 0.9, life: 0.9 + Math.random() * 0.9, age: 0 }); }
     fly = 0; flyOn = true; shownT = 1; shownA = 1; outT = 1;
     setTimeout(revealWords, 700);
   };
@@ -9716,9 +9745,21 @@ Lord you are Holy, Holy, Holy</p>
   };
   /* 3 ↔ 4 (1 Dec): TF: LOOP takes the month's specks where they are on screen, and gives them back */
   window.__calSpecks = function () { var out = [], list = SPECKS[cur]; for (var i = 0; i < list.length; i++) { var q = list[i]; if (q.lx !== undefined) out.push([q.lx, q.ly, q.rgb]); } return out; };
-  window.__calFade = function () { flyOn = false; dust = []; leaving = true; shownT = 0; };   /* back to the dove: the specks fade where they are (6 Dec) */
-  window.__dvHouseOut = function (v, now) { outT = v; if (now) { outA = v; window.__dvCalOut = v; } };   /* the projects' house: 1 faded away, 0 there */
+  var fadeK = 4, inK = 6;
+  window.__calFade = function (slow) { flyOn = false; dust = []; leaving = true; shownT = 0; fadeK = slow ? 1.5 : 4; };   /* back to the dove: the specks fade where they are (6 Dec) */
+  window.__dvHouseOut = function (v, now, k) { outT = v; outK = k || 2.6; if (now) { outA = v; window.__dvCalOut = v; } };   /* the projects' house: 1 faded away, 0 there */
   window.__calParseCol = parseCol;
+  /* where the month's specks rest right now, on screen (worked out fresh: the calendar may be off screen) */
+  window.__calTargets = function () {
+    var out = [], list = SPECKS[cur], rects = new Map();
+    for (var i = 0; i < list.length; i++) { var q = list[i], rc = rects.get(q.btn); if (!rc) { rc = q.btn.getBoundingClientRect(); rects.set(q.btn, rc); } out.push([rc.left + rc.width / 2 + q.ox, rc.bottom - 42 + q.oy]); }
+    return out;
+  };
+  window.__calFadeIn = function () {   /* the specks come up slowly on their days as the house's dots land on them */
+    leaving = false; flyOn = false; dust = []; SPECKS.forEach(function (l) { l.forEach(function (q) { q.fu = 1; }); });
+    shownA = 0; shownT = 0; inK = 1.6; setTimeout(function () { shownT = 1; }, 1300);
+    setTimeout(revealWords, 700);
+  };
   window.__calHide = function () { shownT = 0; shownA = 0; flyOn = false; leaving = true; };   /* leaving: the scroll check must not put them back on the days as the calendar slides away (6 Dec) */
   window.__calBack = function (pts) {
     leaving = false; dust = [];
@@ -9758,8 +9799,8 @@ Lord you are Holy, Holy, Holy</p>
     requestAnimationFrame(frame);
     var dt = Math.min(0.05, (now - last) / 1000); last = now; t += dt;
     var reduce = reduceQ.matches;
-    shownA += (shownT - shownA) * (1 - Math.exp(-dt * (shownT ? 6 : 4)));
-    outA += (outT - outA) * (1 - Math.exp(-dt * (outT ? 2.6 : 2.2)));
+    shownA += (shownT - shownA) * (1 - Math.exp(-dt * (shownT ? inK : fadeK)));
+    outA += (outT - outA) * (1 - Math.exp(-dt * (outT ? outK : 2.2)));
     window.__dvCalOut = outA;
     var r0 = sec.getBoundingClientRect();
     var near = r0.top < H && r0.bottom > 0;
@@ -9767,7 +9808,7 @@ Lord you are Holy, Holy, Holy</p>
     if (!near && !flyOn && !riseOn && !dust.length) { if (cv.dataset.clear !== '1') { ctx.clearRect(0, 0, W, H); cv.dataset.clear = '1'; } return; }
     cv.dataset.clear = '0';
     ctx.clearRect(0, 0, W, H);
-    if (flyOn) { fly += dt; if (fly > calIn + 2.6) flyOn = false; }
+    if (flyOn) { fly += dt; if (fly > calIn + 3.2) flyOn = false; }
     // the house's leftover dust
     for (var di = dust.length - 1; di >= 0; di--) {
       var d = dust[di]; d.age += dt; if (d.age > d.life) { dust.splice(di, 1); continue; }
@@ -9794,8 +9835,15 @@ Lord you are Holy, Holy, Holy</p>
         if (q.fu < 1) {
           var u = flyOn ? Math.max(0, Math.min(1, (fly - q.fd) / 2.0)) : 1; q.fu = u;
           var e = ease(u);
+          if (q.fpg) {   /* up from the house (6 Dec, Emmanuel: 'can we improve it so it moves well going from section 3 to 2 as well'): each rises in its turn, straight up first, and only spreads to its day near the end */
+            var fy0 = q.fy + (flySt0 - scr.scrollTop), xu = Math.max(0, Math.min(1, (u - 0.3) / 0.7)), ex = ease(xu);
+            x = q.fx + (tx - q.fx) * ex + Math.sin(e * 3.1416) * 7 * Math.sin(q.ph);
+            y = fy0 + (ty - fy0) * e;
+            a *= Math.min(1, u * 9);   /* it appears as it sets off */
+          } else {
           x = q.fx + (tx - q.fx) * e + Math.sin(e * 3.1416) * 18 * Math.sin(q.ph);
           y = q.fy + (ty - q.fy) * e;
+          }
           rgb = [q.frgb[0] + (q.rgb[0] - q.frgb[0]) * e | 0, q.frgb[1] + (q.rgb[1] - q.frgb[1]) * e | 0, q.frgb[2] + (q.rgb[2] - q.frgb[2]) * e | 0];
         } else if (riseOn && q.sx0 !== undefined) {
           var ru = Math.max(0, Math.min(1, (riseT - q.bd) / 1.5)), re = ease(ru);
@@ -9853,32 +9901,46 @@ Lord you are Holy, Holy, Holy</p>
   var dpr = 1, W = 1, H = 1;
   function size() { dpr = Math.min(window.devicePixelRatio || 1, 2); W = window.innerWidth; H = window.innerHeight; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
   size(); window.addEventListener('resize', size);
-  var shownA = 0, shownT = 0, fly = 0, flyOn = false, t = 0;
+  var shownA = 0, shownT = 0, fly = 0, flyOn = false, t = 0, flySt0 = 0, scr0 = document.getElementById('dv-scroll'), leaveOn = false, leaveT = 0;
   window.__loopArrive = function () {
+    leaveOn = false;
     if (reduceQ.matches) { shownT = shownA = 1; reveal(); return; }
-    var hp = window.__dvHousePts ? window.__dvHousePts(900) : [], pc = window.__calParseCol, src = pc ? hp.map(function (h) { return [h[0], h[1], pc(h[2])]; }) : [], ns = src.length;   /* 6 Dec: the circles are made from the house's dots (the projects now come before TF: LOOP) */
+    var hp = window.__dvHousePts ? window.__dvHousePts(900) : [], pc = window.__calParseCol, src = pc ? hp.map(function (h) { return [h[0], h[1], pc(h[2]), h[3]]; }) : [], ns = src.length;   /* 6 Dec: the circles are made from the house's dots (the projects now come before TF: LOOP) */
     for (var i = 0; i < P.length; i++) {
       var q = P[i];
       if (ns) { var s0 = src[(Math.random() * ns) | 0]; q.fx = s0[0] + (Math.random() - 0.5) * 6; q.fy = s0[1] + (Math.random() - 0.5) * 6; q.frgb = s0[2]; }
       else { q.fx = W * (0.2 + Math.random() * 0.6); q.fy = -20 - Math.random() * 100; q.frgb = q.rgb; }
-      q.fd = 0.15 + Math.random() * 0.9; q.fu = 0;
+      q.fpg = ns > 0; q.fd = q.fpg ? Math.random() * 0.55 : 0.15 + Math.random() * 0.9; q.fu = 0; q.fsz = ns ? Math.max(q.sz, (s0[3] || 1.2) * 1.7) : q.sz; q.ft = 1.5 + Math.random() * 0.5;
     }
-    if (window.__dvHouseOut) window.__dvHouseOut(1);   /* the house's dots become these */
+    flySt0 = scr0 ? scr0.scrollTop : 0;
+    if (window.__dvHouseOut) window.__dvHouseOut(1, false, 2.2);   /* the house's dots become these: it empties as they leave */
     fly = 0; flyOn = true; shownT = shownA = 1;
     setTimeout(reveal, 900);
   };
   window.__loopLeave = function () {
-    var pts = [];
-    for (var i = 0; i < P.length; i += 4) pts.push([P[i].lx, P[i].ly, P[i].rgb]);
-    if (window.__dvHouseOut) window.__dvHouseOut(0);
-    if (window.__dvGather) window.__dvGather(pts);   /* 6 Dec: back up into the house */
-    flyOn = false; shownT = 0;   /* the circles fade as their light flies up */
+    /* 4 → 3 (6 Dec, Emmanuel: 'Improve the movement from section 4 to 3'): the way down played backward — the circles' own light
+       lifts off in turn, draws together, rises with the page into the house's shape and fades into the house's dots as they come up */
+    var hp = (!reduceQ.matches && window.__dvHousePts) ? window.__dvHousePts(900) : [], pc = window.__calParseCol, nh = hp.length;
+    if (!nh || !pc || !scr0) {   /* nothing to fly to: the old way */
+      var pts = [];
+      for (var i = 0; i < P.length; i += 4) pts.push([P[i].lx, P[i].ly, P[i].rgb]);
+      if (window.__dvHouseOut) window.__dvHouseOut(0);
+      if (window.__dvGather) window.__dvGather(pts, true);
+      flyOn = false; shownT = 0; return;
+    }
+    for (var j = 0; j < P.length; j++) {
+      var q = P[j], h = hp[(Math.random() * nh) | 0];
+      q.hx = h[0] + (Math.random() - 0.5) * 5; q.hy = h[1] + (Math.random() - 0.5) * 5; q.hrgb = pc(h[2]); q.hsz = Math.max(q.sz, (h[3] || 1.2) * 1.7);
+      q.ld = Math.random() * 0.55; q.lt = 1.5 + Math.random() * 0.5; q.fu = 1;
+    }
+    flySt0 = scr0.scrollTop; flyOn = false; leaveOn = true; leaveT = 0;
+    if (window.__dvHouseOut) { window.__dvHouseOut(1, true); setTimeout(function () { window.__dvHouseOut(0, false, 1.5); }, 1100); }   /* the house comes up under the light as it lands */
   };
   window.__loopPts = function () { var out = []; for (var i = 0; i < P.length; i++) out.push([P[i].lx, P[i].ly, P[i].rgb, P[i].sz]); return out; };
   function openPage() { if (window.__lpOpen) window.__lpOpen(); }
   ring.addEventListener('click', openPage);
   ring.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); openPage(); } });
-  window.__loopShowNow = function () { flyOn = false; shownT = shownA = 1; P.forEach(function (q) { q.fu = 1; }); reveal(); };
+  window.__loopShowNow = function () { flyOn = false; leaveOn = false; shownT = shownA = 1; P.forEach(function (q) { q.fu = 1; }); reveal(); };
   /* reached by an ordinary scroll (a scrollbar, a screen reader, Reduce Motion) */
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(function (es) {
@@ -9893,32 +9955,50 @@ Lord you are Holy, Holy, Holy</p>
     var reduce = reduceQ.matches; if (!reduce) t += dt;
     shownA += (shownT - shownA) * (1 - Math.exp(-dt * (shownT ? 6 : 5)));
     var rs = sec.getBoundingClientRect(), near = rs.top < H && rs.bottom > 0;
-    if ((!near && !flyOn) || shownA < 0.01) { if (cv.dataset.clear !== '1') { ctx.clearRect(0, 0, W, H); cv.dataset.clear = '1'; } return; }
+    if (leaveOn) { leaveT += dt; if (leaveT > 2.7) { leaveOn = false; shownT = 0; shownA = 0; } }
+    if ((!near && !flyOn && !leaveOn) || shownA < 0.01) { if (cv.dataset.clear !== '1') { ctx.clearRect(0, 0, W, H); cv.dataset.clear = '1'; } return; }
     cv.dataset.clear = '0';
     ctx.clearRect(0, 0, W, H);
     if (flyOn) { fly += dt; if (fly > 3.4) flyOn = false; }
     var rc = ring.getBoundingClientRect(), cx = rc.left + rc.width / 2, cy = rc.top + rc.height / 2, Rr = rc.width / 2;
     /* the three circles, faint lines under the light */
-    ctx.globalAlpha = shownA * (night ? 0.16 : 0.18) * (flyOn ? Math.min(1, fly / 1.6) : 1);
+    ctx.globalAlpha = shownA * (night ? 0.16 : 0.18) * (flyOn ? Math.min(1, fly / 1.6) : 1) * (leaveOn ? Math.max(0, 1 - leaveT / 1.0) : 1);
     ctx.strokeStyle = 'rgb(' + C.line + ')'; ctx.lineWidth = 1;
     [R1, R2, R3].forEach(function (k) { ctx.beginPath(); ctx.arc(cx, cy, k * Rr, 0, 6.2832); ctx.stroke(); });
     for (var i = 0; i < P.length; i++) {
       var q = P[i];
       var ang = q.a + q.w * t, rr = q.r * Rr * (1 + 0.012 * Math.sin(t * 0.9 + q.ph));   /* the rings turn; the light breathes a little */
       var tx = cx + Math.cos(ang) * rr, ty = cy + Math.sin(ang) * rr;
-      var x = tx, y = ty, rgb = q.rgb, al = q.al * (0.78 + 0.22 * Math.sin(t * 2 * q.sp + q.ph * 3));
+      var x = tx, y = ty, rgb = q.rgb, al = q.al * (0.78 + 0.22 * Math.sin(t * 2 * q.sp + q.ph * 3)), fszN = q.sz;
       if (q.fu < 1) {
-        var u = flyOn ? Math.max(0, Math.min(1, (fly - q.fd) / 2.0)) : 1; q.fu = u;
-        var e = ease(u);
+        var u = flyOn ? Math.max(0, Math.min(1, (fly - q.fd) / (q.fpg ? q.ft : 2.0))) : 1; q.fu = u;
+        var e = ease(q.fpg ? Math.pow(u, 0.75) : u);   /* from the house they lead the page, so the house empties downward instead of sliding off whole */
+        if (q.fpg && scr0) {   /* down from the house (6 Dec, Emmanuel: 'Improve it from section 3 to 4 also'): each leaves the house in its turn, its start riding with the page,
+                                  falls first and only spreads to its place on the circles near the end */
+          var fy0 = q.fy - (scr0.scrollTop - flySt0), xu = Math.max(0, Math.min(1, (u - 0.3) / 0.7)), ex = ease(xu);
+          x = q.fx + (tx - q.fx) * ex + Math.sin(e * 3.1416) * 8 * Math.sin(q.ph);
+          y = fy0 + (ty - fy0) * e;
+          al = (1 + (al - 1) * e) * Math.min(1, u * 9);   /* it appears as it sets off, as bright as the house's dots, and settles into the circles' finer light */
+          fszN = q.fsz + (q.sz - q.fsz) * e;
+        } else {
         x = q.fx + (tx - q.fx) * e + Math.sin(e * 3.1416) * 22 * Math.sin(q.ph);
         y = q.fy + (ty - q.fy) * e;
+        }
         rgb = [q.frgb[0] + (q.rgb[0] - q.frgb[0]) * e | 0, q.frgb[1] + (q.rgb[1] - q.frgb[1]) * e | 0, q.frgb[2] + (q.rgb[2] - q.frgb[2]) * e | 0];
       }
-      q.lx = x; q.ly = y;
+      if (leaveOn) {
+        var lp = Math.max(0, Math.min(1, (leaveT - q.ld) / q.lt)), le = ease(Math.pow(lp, 0.75)), lex = ease(Math.min(1, lp / 0.7));
+        var hy1 = q.hy + (flySt0 - scr0.scrollTop);   /* the house comes down into view as the page goes back; the light follows it */
+        x = tx + (q.hx - tx) * lex + Math.sin(le * 3.1416) * 8 * Math.sin(q.ph);
+        y = ty + (hy1 - ty) * le;
+        rgb = [q.rgb[0] + (q.hrgb[0] - q.rgb[0]) * le | 0, q.rgb[1] + (q.hrgb[1] - q.rgb[1]) * le | 0, q.rgb[2] + (q.hrgb[2] - q.rgb[2]) * le | 0];
+        al = (al + (1 - al) * le) * Math.max(0, Math.min(1, (1 - lp) * 6));
+        fszN = q.sz + (q.hsz - q.sz) * le;
+      } else { q.lx = x; q.ly = y; }
       if (y < -10 || y > H + 10) continue;
       ctx.globalAlpha = Math.min(1, al) * shownA;
       ctx.fillStyle = 'rgb(' + rgb[0] + ',' + rgb[1] + ',' + rgb[2] + ')';
-      ctx.fillRect(x - q.sz / 2, y - q.sz / 2, q.sz, q.sz);
+      ctx.fillRect(x - fszN / 2, y - fszN / 2, fszN, fszN);
     }
     ctx.globalAlpha = 1;
   }
