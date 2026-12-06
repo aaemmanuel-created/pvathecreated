@@ -6602,7 +6602,7 @@ Lord you are Holy, Holy, Holy</p>
         requestAnimationFrame(stepV);
       })(t0);
     }
-    function finish(isBelow) { window.__dvTrip = 0; seedsEl.classList.toggle('dv-wait', !reduceQ.matches); busy = false; below = isBelow; coolUntil = performance.now() + 700; savePlace(); }
+    function finish(isBelow) { window.__dvTrip = 0; window.__dvUp = 0; seedsEl.classList.toggle('dv-wait', !reduceQ.matches); busy = false; below = isBelow; coolUntil = performance.now() + 700; savePlace(); }
     /* a refresh keeps your place (Emmanuel, 23 Nov: 'refreshing on section 2 shouldn't take users back to
        section 1'): which section you're in is kept for this tab, and on load the page opens there */
     function savePlace() { try { var tp = scroller.scrollTop; sessionStorage.setItem('dvAt', tp >= loopTop() - 2 ? 'loop' : tp >= seedsTop() - 2 ? 'seeds' : tp >= calTop() - 2 ? 'cal' : 'dove'); } catch (_) {} }
@@ -6697,6 +6697,7 @@ Lord you are Holy, Holy, Holy</p>
       if (busy) return;
       busy = true;
       window.__dvRiseGo = 1;                             // the dust rises back into the dove
+      window.__dvUp = 1;                                 // the colours return at once, under the calendar as it leaves
       if (window.__calFade) window.__calFade();          // the days' specks fade as it does
       window.__dvTrip = 0; window.__dvGone = 0;
       run(0, 1700, function () { finish(false); }, v0);
@@ -7720,7 +7721,7 @@ Lord you are Holy, Holy, Holy</p>
     /* on black, during the move, the dark closes over the dove in step with its breaking up (none left by the time it
        is dust), then fully once its dust is handed to the house — no ghost of the bird remains (Emmanuel, 23 Nov) */
     var wOn = window.__dvNight ? ((!window.__dvTrip && ps > 0.8 && dustS > 0.38) ? 1 : window.__dvTrip ? 0 : 0)   /* the dark waits: the bird is seen breaking up completely first */ : (ps > 0.8 && dustS > 0.38 ? 1 : 0);
-    wipeS += (wOn - wipeS) * (1 - Math.exp(-dt * (window.__dvGone ? 6.0 : window.__dvNight ? 4.5 : 8)));
+    wipeS += (wOn - wipeS) * (1 - Math.exp(-dt * (window.__dvGone ? 6.0 : window.__dvUp ? 16 : window.__dvNight ? 4.5 : 8)));   /* on the way back the dark lifts at once, with the colours */
     var w = wipeS > 0.995 ? 1 : wipeS;
     if (window.__dvNight) whiteEl.style.opacity = smooth(0.55, 1.0, w).toFixed(3);   /* trial: by now the colours have drained upward; this only closes the last of the dove's light */
     else whiteEl.style.transform = 'translateY(' + (-(1 - w) * 101).toFixed(2) + '%)';
@@ -7740,7 +7741,11 @@ Lord you are Holy, Holy, Holy</p>
        begins to fall (Emmanuel, 23 Nov) */
     /* (a hold until the bird had gone was tried and dropped: Emmanuel, 23 Nov — 'let them happen at the same time,
        but it needs to feel smoother'; the colours and the break-up now move together, at the way back's pace) */
-    bSlow += (b - bSlow) * (1 - Math.exp(-dt * (trip ? 1.1 : 1.5)));   // the bleed eases after the swipe, slowly (Emmanuel)
+    /* 6 Dec (Emmanuel: 'the transition from 2 to section 1 has a colour flicker'): on the one-swipe way back from the calendar the page lands in about
+       half a second, and the colours used to come back afterwards, red first and then purple; now they are back before the calendar has slid away */
+    var upNow = window.__dvUp ? 1 : 0;
+    if (upNow) bSlow = 0;   /* set while the calendar still covers the whole screen, so no change is ever seen */
+    else bSlow += (b - bSlow) * (1 - Math.exp(-dt * (trip ? 1.1 : 1.5)));   // the bleed eases after the swipe, slowly (Emmanuel)
     bgMat.uniforms.uB.value = bSlow;
     bgMat.uniforms.uPulse.value = pulse;
     if (ptMat) ptMat.uniforms.uT.value = reduce ? 0 : clock;
@@ -7760,7 +7765,7 @@ Lord you are Holy, Holy, Holy</p>
        comes from the top, so the top bar turns to paper as it starts down and the
        bottom bar as it arrives. */
     if (edgeT) {
-      var mt = smooth(0.0, 0.35, wipeS), mb = smooth(0.55, 1.0, wipeS), kk = 1 - Math.exp(-dt * 10), ch = false;   /* follows a little closer (was 7) */
+      var mt = smooth(0.0, 0.35, wipeS), mb = smooth(0.55, 1.0, wipeS), kk = 1 - Math.exp(-dt * (window.__dvUp ? 22 : 10)), ch = false;   /* and the phone's bars keep up on the way back */   /* follows a little closer (was 7) */
       for (var ci = 0; ci < 3; ci++) {
         barT[ci] += (edgeT[ci] + (PAPER[ci] - edgeT[ci]) * mt - barT[ci]) * kk;
         barB[ci] += (edgeB[ci] + (PAPER[ci] - edgeB[ci]) * mb - barB[ci]) * kk;
