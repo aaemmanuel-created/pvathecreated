@@ -3347,7 +3347,11 @@
     background: var(--mc); -webkit-backdrop-filter: none; backdrop-filter: none; border: 0;
     box-shadow: 0 1px 2px rgba(26,22,18,0.10), 0 18px 36px -18px rgba(26,22,18,0.38); }
   html #view-project-hall.hall-matte .hall-tile::before, html #view-project-hall.hall-matte .hall-open.has-cds .hall-open-card::before { display: none; }
-  html #view-project-hall.hall-matte .hall-tile::after, html #view-project-hall.hall-matte .hall-open.has-cds .hall-open-card::after { display: none; }
+  /* fine luxurious grain on the matte cards (Emmanuel, 6 Dec: 'make the film, music etc cards fine luxurious grain'): pale film-fine specks
+     over a soft dark dust, blended into the card's own colour, with a faint vellum shade from top to foot */
+  html #view-project-hall.hall-matte .hall-tile::after, html #view-project-hall.hall-matte .hall-open.has-cds .hall-open-card::after {
+    content: ""; display: block; position: absolute; inset: 0; pointer-events: none; border-radius: inherit; animation: none; filter: none; opacity: .8; mix-blend-mode: soft-light;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.35' numOctaves='3' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 .97  0 0 0 0 .92  0 0 0 1.6 -.72'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E") 0 0 / 180px 180px, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='d'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1.3 -.5'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23d)'/%3E%3C/svg%3E") 0 0 / 220px 220px, linear-gradient(180deg, rgba(255,255,255,.10), rgba(0,0,0,.14)); }
   #view-project-hall.hall-matte .hall-label, #view-project-hall.hall-matte .hall-open-label { color: rgba(255,255,255,0.94); }
   /* A card carried into the top half (24 Nov) */
   .hall-open { position: fixed; inset: 0; z-index: 2; pointer-events: none; visibility: hidden; }
@@ -5105,7 +5109,7 @@ Lord you are Holy, Holy, Holy</p>
       try {
         /* 23 Nov (phone feel, Jakob's law): leaving home adds a history step, so the iPhone back swipe
            and Android's back button come back inside the site instead of leaving it */
-        if (__prev && __prev.id === 'view-home' && id !== 'view-home' && !window.__dvPop) history.pushState({ dv: 1 }, '', target);
+        if (__prev && __prev.id === 'view-home' && id !== 'view-home' && !window.__dvPop && !(history.state && history.state.dv)) history.pushState({ dv: 1 }, '', target);
         else if (target !== window.location.hash) history.replaceState(history.state, '', target);
       } catch (_) {}
     }
@@ -6604,6 +6608,18 @@ Lord you are Holy, Holy, Holy</p>
       requestAnimationFrame(function () { scroller.scrollTop = to(); if (at === 'cal' && window.__calShowNow) window.__calShowNow(); if (at === 'loop' && window.__loopShowNow) window.__loopShowNow(); });   /* again once the layout has settled */
     })();
     window.addEventListener('pagehide', savePlace);
+    /* a resize or a turn of the phone keeps you lined up with the section you were on (6 Dec: the calendar ended up cut off,
+       with TF: LOOP peeking in, because every section below the dove changed height but the scroll stayed put) */
+    var reT = 0, reAt = null;
+    window.addEventListener('resize', function () {
+      if (reAt === null) { try { reAt = sessionStorage.getItem('dvAt'); } catch (_) {} }
+      clearTimeout(reT); reT = setTimeout(function () {
+        var at = reAt; reAt = null;
+        if (busy || !document.getElementById('view-home').classList.contains('active')) return;
+        var to = at === 'loop' ? loopTop : at === 'cal' ? calTop : at === 'seeds' ? seedsTop : null;
+        if (to) scroller.scrollTop = to();
+      }, 160);
+    });
     if (!below && !reduceQ.matches) seedsEl.classList.add('dv-wait');   /* on the dove: the projects' words wait unseen until you arrive */
     var NOEV = { preventDefault: function () {} };
     function springBack(to, v0) { busy = true; run(to, 520, function () { busy = false; }, v0); }
@@ -8876,10 +8892,14 @@ Lord you are Holy, Holy, Holy</p>
     leaving = true;
     var els = [].filter.call(hall.children, function (c) { return c.tagName !== 'CANVAS'; });
     els.forEach(function (e) { e.style.transition = 'opacity 450ms ease'; e.style.opacity = '0'; });
+    var undone = false, undo = function () { if (undone) return; undone = true; els.forEach(function (e) { e.style.transition = 'none'; e.style.opacity = ''; requestAnimationFrame(function () { e.style.transition = ''; }); }); leaving = false; };
+    var safety = setTimeout(undo, 1500);   /* a Back during the burst cancels it: the page must still come back whole next time (6 Dec) */
     window.__dvMark.burst(function (pts) {
+      clearTimeout(safety);
+      if (!hall.classList.contains('active')) { undo(); return; }
       if (pts && window.__dvGather) window.__dvGather(pts);
       bk.click();
-      setTimeout(function () { els.forEach(function (e) { e.style.transition = 'none'; e.style.opacity = ''; requestAnimationFrame(function () { e.style.transition = ''; }); }); leaving = false; }, 400);
+      setTimeout(undo, 400);
     });
   });
   ball.style.cursor = 'pointer';
@@ -9098,16 +9118,18 @@ Lord you are Holy, Holy, Holy</p>
     try { sessionStorage.setItem('dvCD', String(i)); } catch (_) {}
     if (!window.__dvRestoring && window.__cdKb) setTimeout(function () { try { cdDisc.focus({ preventScroll: true }); } catch (_) {} }, 60);   /* no focus ring when it reopens after a refresh */
   }
-  window.__cdOpenIs = function () { return !!cdFrom; };
+  var cdClosing = false;
+  window.__cdOpenIs = function () { return !!cdFrom && !cdClosing; };   /* a song already closing counts as closed, so a second quick Back goes to the next layer (6 Dec) */
   window.__cdClose = function (now) {
-    if (!cdFrom) return;
+    if (!cdFrom || cdClosing) return;
+    cdClosing = true;
     var btn = cdFrom, r = btn.getBoundingClientRect();
     stopAll(); cdBusy = true;
     try { sessionStorage.removeItem('dvCD'); } catch (_) {}
     cdd.classList.remove('grown');
     if (now || reduceM.matches) cdDisc.style.transition = 'none';
     cdPlace(r);
-    setTimeout(function () { btn.style.visibility = ''; cdd.classList.remove('on'); cdd.setAttribute('aria-hidden', 'true'); cdFrom = null; cdBusy = false; cdTracks.forEach(function (T) { if (T.audio) T.audio.src = ''; }); cdTracks = []; }, (now || reduceM.matches) ? 0 : 560);
+    setTimeout(function () { btn.style.visibility = ''; cdd.classList.remove('on'); cdd.setAttribute('aria-hidden', 'true'); cdFrom = null; cdBusy = false; cdClosing = false; cdTracks.forEach(function (T) { if (T.audio) T.audio.src = ''; }); cdTracks = []; }, (now || reduceM.matches) ? 0 : 560);
   };
   function cdHome(e) { if (!cdFrom || cdBusy) return; if (e) { e.preventDefault(); e.stopPropagation(); } try { history.back(); } catch (_) { window.__cdClose(); } }
   cdVeil.addEventListener('click', cdHome); cdDisc.addEventListener('click', cdHome);
@@ -9131,7 +9153,8 @@ Lord you are Holy, Holy, Holy</p>
   oCard.addEventListener('click', tapHome);
   openLayer.querySelector('.hall-open-veil').addEventListener('click', tapHome);
   oBody.addEventListener('click', function (e) { if (e.target === oBody || e.target === oCDs || e.target === oInfo || e.target.classList.contains('hall-open-soon') || e.target.classList.contains('cdx-hint')) tapHome(e); });
-  window.__hallOpenIs = function () { return !!openFrom; };
+  var openClosing = false;
+  window.__hallOpenIs = function () { return !!openFrom && !openClosing; };
   /* swiping up the open card's page shrinks the card, pixel for pixel, down to a slim bar (Emmanuel, 25 Nov:
      'when I start swiping up to see more of the page the tile should reduce'); swiping back down grows it again */
   var oT = null, MINH = 64;
@@ -9183,7 +9206,8 @@ Lord you are Holy, Holy, Holy</p>
     var bk = hall.querySelector('.hall-back'); if (bk) bk.setAttribute('aria-label', 'Back to the project');
   };
   window.__hallClose = function (now) {
-    if (!openFrom) return;
+    if (!openFrom || openClosing) return;
+    openClosing = true;
     var tile = openFrom, r = tile.getBoundingClientRect();
     openBusy = true;
     openLayer.classList.remove('grown'); hall.classList.remove('hall-opened');
@@ -9191,7 +9215,7 @@ Lord you are Holy, Holy, Holy</p>
     try { sessionStorage.removeItem('dvOpen'); sessionStorage.removeItem('dvCD'); } catch (_) {}
     oCard.style.transition = (now || reduceM.matches) ? 'none' : '';
     place(r);
-    setTimeout(function () { tile.style.visibility = ''; openLayer.classList.remove('on'); openLayer.setAttribute('aria-hidden', 'true'); openFrom = null; openBusy = false; }, (now || reduceM.matches) ? 0 : 480);
+    setTimeout(function () { tile.style.visibility = ''; openLayer.classList.remove('on'); openLayer.setAttribute('aria-hidden', 'true'); openFrom = null; openBusy = false; openClosing = false; }, (now || reduceM.matches) ? 0 : 480);
     var bk = hall.querySelector('.hall-back'); if (bk) bk.setAttribute('aria-label', 'Back');
   };
   /* leaving the project page closes an open card at once */
