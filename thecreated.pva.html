@@ -3753,6 +3753,11 @@
   .cal-pop::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: -1;
     background: radial-gradient(120% 70% at 18% 0%, rgba(255,255,255,0.2), rgba(255,255,255,0) 55%), radial-gradient(90% 60% at 100% 100%, rgba(255,255,255,0.08), rgba(255,255,255,0) 60%); }
   .cal-pop[hidden] { display: none; }
+  /* 6 Dec: while one of these pages fades out it lets touches through and its keys go quiet (it used to swallow a swipe or tap for half a second) */
+  .air-page:not(.on), .lp-page:not(.on) { pointer-events: none; }
+  /* 6 Dec: the finger is still down when the pop-up appears under it, and the phone began selecting its words (blue handles on 'Support');
+     the same for the scrim, the month's name and the countdown, which sit under long presses too */
+  .cal-pop, .cal-pop *, .cal-veil, .dv-cal .cal-head, .dv-cal .cal-foot, .dv-cal .cal-lines { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
   .cal-pop:focus { outline: none; }
   .cal-pop-date { margin: 0 0 16px; font: 500 11px/1.4 'Helvetica Neue', Helvetica, Arial, sans-serif; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.82); }
   .cal-pop-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 16px; }
@@ -6621,6 +6626,25 @@ Lord you are Holy, Holy, Holy</p>
       requestAnimationFrame(function () { scroller.scrollTop = to(); if (at === 'cal' && window.__calShowNow) window.__calShowNow(); if (at === 'loop' && window.__loopShowNow) window.__loopShowNow(); });   /* again once the layout has settled */
     })();
     window.addEventListener('pagehide', savePlace);
+    /* 6 Dec: keyboard focus that lands in another section (Tab) takes the page there in one step; the browser used to
+       scroll to it and the fling stops snapped the page back, leaving focus on something off screen */
+    scroller.addEventListener('focusin', function (e) {
+      if (busy || !home.classList.contains('active')) return;
+      var t = e.target, to = calEl && calEl.contains(t) ? 'cal' : seedsEl.contains(t) ? 'seeds' : loopEl && loopEl.contains(t) ? 'loop' : '';
+      if (!to) return;
+      var tp = scroller.scrollTop, cur = tp >= loopTop() - 2 ? 'loop' : tp >= seedsTop() - 2 ? 'seeds' : tp >= calTop() - 2 ? 'cal' : 'dove';
+      if (cur === to) return;
+      function go() {
+        if (busy) return;
+        if (cur === 'dove' && window.__dvNight) { window.__dvBar = { top: '#000000', bot: '#000000' }; window.__dvSnap = true; }
+        below = true; inSeeds = to !== 'cal'; inLoop = to === 'loop';
+        scroller.scrollTop = to === 'loop' ? loopTop() : to === 'seeds' ? seedsTop() : calTop();
+        if (to === 'cal') { seedsEl.classList.toggle('dv-wait', !reduceQ.matches); if (window.__calShowNow) window.__calShowNow(); }
+        else { seedsEl.classList.remove('dv-wait'); houseOut(to === 'loop' ? 1 : 0, true); if (to === 'loop' && window.__loopShowNow) window.__loopShowNow(); }
+        savePlace(); if (window.__dvChrome) window.__dvChrome();
+      }
+      go(); requestAnimationFrame(go);   /* again after the browser's own scroll-into-view */
+    });
     /* a resize or a turn of the phone keeps you lined up with the section you were on (6 Dec: the calendar ended up cut off,
        with TF: LOOP peeking in, because every section below the dove changed height but the scroll stayed put) */
     var reT = 0, reAt = null;
@@ -6679,7 +6703,7 @@ Lord you are Holy, Holy, Holy</p>
     /* 3 → 2: the house's dots fly up onto the days */
     function goCalBack(v0) {
       if (busy) return;
-      busy = true;
+      busy = true; if (window.__dvPassClose) window.__dvPassClose();
       var tg = window.__calTargets ? window.__calTargets() : [];
       if (tg.length && window.__dvScatter && window.__dvScatter(tg)) { if (window.__calFadeIn) window.__calFadeIn(); }
       else if (window.__calArrive) window.__calArrive();
@@ -6688,7 +6712,7 @@ Lord you are Holy, Holy, Holy</p>
     /* 3 → 4: the house's dots stream down into the three circles */
     function goLoop(v0) {
       if (busy) return;
-      busy = true;
+      busy = true; if (window.__dvPassClose) window.__dvPassClose();
       if (window.__loopArrive) window.__loopArrive();
       run(loopTop(), 2200, land, Math.max(v0 || 0, 0.0001), null, true);
     }
@@ -6708,7 +6732,7 @@ Lord you are Holy, Holy, Holy</p>
       window.__dvTrip = 0; window.__dvGone = 0;
       run(0, 1700, function () { finish(false); }, v0);
     }
-    function off() { return reduceQ.matches || !home.classList.contains('active'); }
+    function off() { return reduceQ.matches || !home.classList.contains('active') || !!window.__calPopOpen; }   /* 6 Dec: nor while a day's pop-up is open */
     function intent(dir, e, v0) {                         // dir: +1 = onward (down the page), −1 = back; v0 = the finger's speed, carried on
       if (off()) return;
       var top = scroller.scrollTop, ct = calTop(), ce = calEnd(), st = seedsTop(), lt = loopTop();
@@ -6751,10 +6775,13 @@ Lord you are Holy, Holy, Holy</p>
     }, { passive: false });
     var touchX = null, top0 = 0, lastY = 0, lastT = 0, vel = 0, pullDy = 0, gain = 1;
     scroller.addEventListener('touchstart', function (e) {
+      if (e.touches.length > 1) { if (pulling && !busy) { pulling = false; springBack(top0, 0); } touchY = null; return; }   /* 6 Dec: a second finger (a pinch) ends the pull cleanly */
       touchY = e.touches[0].clientY; touchX = e.touches[0].clientX; top0 = scroller.scrollTop;
       lastY = touchY; lastT = performance.now(); vel = 0; pullDy = 0; pulling = false;
     }, { passive: true });
     scroller.addEventListener('touchmove', function (e) {
+      if (e.touches.length > 1) return;
+      if (window.__calPopOpen) { if (e.cancelable) e.preventDefault(); return; }   /* a day's pop-up is open: the finger that opened it must not drag the page behind it */
       if (off() || touchY === null) return;
       var y = e.touches[0].clientY, dy = touchY - y, st = seedsTop();
       if (!pulling && !busy && Math.abs(touchX - e.touches[0].clientX) >= Math.abs(dy)) return;   /* a sideways swipe: always leave it to the slider (23 Nov: it had been caught as a vertical pull, so swiping between projects did nothing on iPhones) */
@@ -8408,6 +8435,7 @@ Lord you are Holy, Holy, Holy</p>
     passIn.tabIndex = 0;
     try { passIn.focus({ preventScroll: true }); } catch (_) { passIn.focus(); }
   }
+  window.__dvPassClose = function () { closePass(); };   /* 6 Dec: a move to another section closes it (it used to stay open and focused off screen, keyboard up) */
   function closePass() {
     if (!pass.classList.contains('on')) return;
     pass.classList.remove('on', 'bad'); pass.setAttribute('aria-hidden', 'true'); passFor = null;
@@ -9395,6 +9423,7 @@ Lord you are Holy, Holy, Holy</p>
     showPop(btn);
   }
   function showPop(from) {
+    window.__calPopOpen = true;
     var r = from.getBoundingClientRect();
     pop.style.setProperty('--fx', (r.left + r.width / 2 - window.innerWidth / 2).toFixed(0) + 'px');
     pop.style.setProperty('--fy', (r.top + r.height / 2 - window.innerHeight / 2).toFixed(0) + 'px');
@@ -9499,7 +9528,7 @@ Lord you are Holy, Holy, Holy</p>
   function openAir(from, instant, kind) {
     if (!airPage) return;
     if (!airPage.hidden) { if (airPage.classList.contains('on')) return; clearTimeout(airT); airPage.hidden = true; }   /* tapped again while it was still fading out (6 Dec) */
-    fillAir(kind); airFrom = from; window.__airOpen = true;
+    fillAir(kind); airFrom = from; window.__airOpen = true; var hv = document.getElementById('view-home'); if (hv) hv.inert = true;   /* 6 Dec: Tab stays inside the open page */
     try { sessionStorage.setItem('dvAir', airKind); } catch (_) {}
     if (instant) airPage.classList.add('no-anim');
     clearTimeout(airT); airPage.hidden = false; airPage.scrollTop = 0; void airPage.offsetWidth;
@@ -9511,7 +9540,7 @@ Lord you are Holy, Holy, Holy</p>
   function closeAir(fromPop) {
     if (!airPage || airPage.hidden) return;
     if (!fromPop && history.state && history.state.airpg) { history.back(); return; }   /* our own back: let the browser step back so its history stays in step */
-    airPage.classList.remove('on'); window.__airOpen = false;
+    airPage.classList.remove('on'); window.__airOpen = false; var hv2 = document.getElementById('view-home'); if (hv2) hv2.inert = !hv2.classList.contains('active');
     try { sessionStorage.removeItem('dvAir'); } catch (_) {}
     if (window.__dvChrome) window.__dvChrome(); else bars('#000000');
     airT = setTimeout(function () { airPage.hidden = true; airCard.textContent = ''; airBody.textContent = ''; }, 520);
@@ -9522,7 +9551,7 @@ Lord you are Holy, Holy, Holy</p>
     window.addEventListener('popstate', function () { if (!airPage.hidden) closeAir(true); });
     /* while it is open the keys belong to it: Escape closes; the arrow keys scroll it, not the page behind */
     window.addEventListener('keydown', function (e) {
-      if (airPage.hidden) return;
+      if (airPage.hidden || !airPage.classList.contains('on')) return;
       e.stopImmediatePropagation();
       if (e.key === 'Escape') { e.preventDefault(); closeAir(false); }
     }, true);
@@ -9542,7 +9571,7 @@ Lord you are Holy, Holy, Holy</p>
   (function () { var a = null, w = null; try { a = sessionStorage.getItem('dvAir'); w = sessionStorage.getItem('dvAt'); } catch (_) {} if (a === '1') a = 'air'; if (/^(air|fc|tfa)$/.test(a || '') && PGBTN[a] && w === 'cal' && !location.hash) setTimeout(function () { openAir(PGBTN[a], true, a); }, 0); })();   /* after the rest of this script has run (its dates) */
   function closePop() {
     if (!pop || pop.hidden) return;
-    pop.classList.remove('on'); veil.classList.remove('on');
+    pop.classList.remove('on'); veil.classList.remove('on'); window.__calPopOpen = false;
     popT = setTimeout(function () { pop.hidden = true; }, 240);
     if (popFrom) { try { popFrom.focus({ preventScroll: true }); } catch (_) {} popFrom = null; }
   }
@@ -10157,7 +10186,7 @@ Lord you are Holy, Holy, Holy</p>
   }
   function open(instant, at) {
     if (!page.hidden) { if (page.classList.contains('on')) return; clearTimeout(closeT); page.hidden = true; }   /* the frame loop is still going, so it just carries on; tapped again while it was still fading out (6 Dec) */
-    from = document.activeElement;
+    from = document.activeElement; var hv = document.getElementById('view-home'); if (hv) hv.inert = true;   /* 6 Dec: Tab stays inside the open page */
     page.hidden = false; size();
     /* the circles' own specks gather into the ball */
     var src = window.__loopPts ? window.__loopPts() : [];
@@ -10172,9 +10201,9 @@ Lord you are Holy, Holy, Holy</p>
   function close(fromPop) {
     if (page.hidden) return;
     if (!fromPop && history.state && history.state.lppg) { history.back(); return; }
-    page.classList.remove('on'); window.__lpIsOpen = false;
+    page.classList.remove('on'); window.__lpIsOpen = false; var hv2 = document.getElementById('view-home'); if (hv2) hv2.inert = !hv2.classList.contains('active');
     try { sessionStorage.removeItem('dvLoopPg'); } catch (_) {}
-    clearTimeout(closeT); closeT = setTimeout(function () { page.hidden = true; running = false; }, 460);
+    clearTimeout(closeT); closeT = setTimeout(function () { page.hidden = true; running = false; try { sessionStorage.removeItem('dvLoopPg'); } catch (_) {} }, 460);
     if (from && from.focus) { try { from.focus({ preventScroll: true }); } catch (_) {} }
   }
   var closeT = 0;
@@ -10203,7 +10232,7 @@ Lord you are Holy, Holy, Holy</p>
   }, { passive: false });
   page.addEventListener('click', function (e) { if (e.target === back) return; if (step < LAST) setStep(step + 1); });   /* a tap goes on too */
   window.addEventListener('keydown', function (e) {
-    if (page.hidden) return;
+    if (page.hidden || !page.classList.contains('on')) return;
     e.stopImmediatePropagation();
     var k = e.key;
     if (k === 'Escape') { e.preventDefault(); close(false); }
