@@ -6629,7 +6629,7 @@ Lord you are Holy, Holy, Holy</p>
     });
     if (!inSeeds && !reduceQ.matches) seedsEl.classList.add('dv-wait');   /* on the dove: the projects' words wait unseen until you arrive */
     var NOEV = { preventDefault: function () {} };
-    function springBack(to, v0) { busy = true; run(to, 520, function () { busy = false; }, v0); }
+    function springBack(to, v0) { busy = true; run(to, 520, function () { busy = false; savePlace(); }, v0); }
     /* 6 Dec: the dove's dust falls onto the calendar's days (it used to fall into the house) */
     window.__dvHandOver = function () { window.__dvFellTrip = 1; if (window.__calArrive) window.__calArrive([]); };
     function goDown(v0) {
@@ -6796,7 +6796,9 @@ Lord you are Holy, Holy, Holy</p>
     });
     // anything that slips past (a scrollbar drag, momentum): if you end up back
     // above the projects after having been in them, finish the trip to the dove
+    var spT = 0;
     scroller.addEventListener('scroll', function () {
+      if (!busy && !pulling && home.classList.contains('active')) { clearTimeout(spT); spT = setTimeout(function () { if (!busy && !pulling) savePlace(); }, 250); }   /* 6 Dec: a section reached by plain scrolling (Reduce Motion, a scrollbar) is remembered too, so a resize or refresh keeps it */
       if (busy || off()) return;
       var top = scroller.scrollTop, st = seedsTop();
       if (pulling) return;
@@ -8000,7 +8002,7 @@ Lord you are Holy, Holy, Holy</p>
     }
     if (scatterPts) {   /* where each dot is going, kept in the section's own space so it rides with the page */
       var sn = scatterPts.length;
-      for (var si0 = 0; si0 < parts.length; si0++) { var sq = parts[si0], sp0 = scatterPts[(Math.random() * sn) | 0]; sq.fx0 = sp0[0] - srect.left + (Math.random() - 0.5) * 6; sq.fs = sp0[1] - srect.top + (Math.random() - 0.5) * 6; sq.fcol = 4; sq.fa = 1; }
+      for (var si0 = 0; si0 < parts.length; si0++) { var sq = parts[si0], sp0 = scatterPts[(Math.random() * sn) | 0]; sq.fx0 = sp0[0] - srect.left + (Math.random() - 0.5) * 6; sq.fs = sp0[1] - srect.top + (Math.random() - 0.5) * 6; sq.fcol = 4; sq.fa = 1; sq.kx0 = sq.x; sq.ky0 = sq.y; }   /* from where it is now, so a dot still on its way in doesn't jump home first */
       scatterPts = null; fallT = 0;
     }
     // the fall follows your scroll: it starts as the section rises into view and
@@ -8079,7 +8081,7 @@ Lord you are Holy, Holy, Holy</p>
         var op = clamp01((fallT - q.d * 0.55) / (1.25 + 0.5 * q.d2)), opy = Math.pow(op, 0.75), oe = opy * opy * opy * (opy * (opy * 6 - 15) + 10);
         var oxu = clamp01(op / 0.7), oex = oxu * oxu * oxu * (oxu * (oxu * 6 - 15) + 10);
         if (op >= 1) { q.x = fx; q.y = fy; q.fa = 0; }   /* landed: unseen, and already home for when the house is next shown */
-        else { q.x = tx + (q.fx0 - tx) * oex + 4 * oe * (1 - oe) * g.R * 0.07 * Math.sin(t * 1.15 + q.ph); q.y = ty + (q.fs - ty) * oe; q.fa = clamp01((1 - op) * 7); }
+        else { q.x = q.kx0 + (q.fx0 - q.kx0) * oex + 4 * oe * (1 - oe) * g.R * 0.07 * Math.sin(t * 1.15 + q.ph); q.y = q.ky0 + (q.fs - q.ky0) * oe; q.fa = clamp01((1 - op) * 7); }
       } else if (fallOn && q.fcol === 3) {   /* streaming in from the calendar's days or TF: LOOP's circles (6 Dec, Emmanuel: 'moving from the current section 2 to section 3 isn't the best'):
                                          each dot waits on its speck, lifts off in its turn, falls with the page and only spreads into the house near the end */
         var su = clamp01((fallT - q.d * 1.0) / (1.7 + 0.7 * q.d2)), se = su * su * su * (su * (su * 6 - 15) + 10);
@@ -9703,7 +9705,7 @@ Lord you are Holy, Holy, Holy</p>
 
   var shownA = 0, shownT = 0;       /* how present the specks are (0 … 1) */
   var outA = window.__dvCalOut || 0, outT = 0;   /* how far the house has faded (shared with the projects' dots) */
-  var fly = 0, flyOn = false, dust = [], flySt0 = 0, outK = 2.6;
+  var fly = 0, flyOn = false, dust = [], flySt0 = 0, outK = 2.6, outK0 = 2.2;
   function revealWords() { sec.classList.add('dv-in'); }
   /* arriving from the projects: each speck of the month in view sets off from a dot of the house */
   window.__calArrive = function (from) { inK = 6;   /* from: the points to set off from; none given = the house's own dots; [] = from above (the dove's dust, 6 Dec) */
@@ -9747,7 +9749,7 @@ Lord you are Holy, Holy, Holy</p>
   window.__calSpecks = function () { var out = [], list = SPECKS[cur]; for (var i = 0; i < list.length; i++) { var q = list[i]; if (q.lx !== undefined) out.push([q.lx, q.ly, q.rgb]); } return out; };
   var fadeK = 4, inK = 6;
   window.__calFade = function (slow) { flyOn = false; dust = []; leaving = true; shownT = 0; fadeK = slow ? 1.5 : 4; };   /* back to the dove: the specks fade where they are (6 Dec) */
-  window.__dvHouseOut = function (v, now, k) { outT = v; outK = k || 2.6; if (now) { outA = v; window.__dvCalOut = v; } };   /* the projects' house: 1 faded away, 0 there */
+  window.__dvHouseOut = function (v, now, k) { outT = v; if (v) outK = k || 2.6; else outK0 = k || 2.2; if (now) { outA = v; window.__dvCalOut = v; } };   /* the projects' house: 1 faded away, 0 there */
   window.__calParseCol = parseCol;
   /* where the month's specks rest right now, on screen (worked out fresh: the calendar may be off screen) */
   window.__calTargets = function () {
@@ -9777,7 +9779,7 @@ Lord you are Holy, Holy, Holy</p>
     new IntersectionObserver(function (es) {
       es.forEach(function (en) {
         if (!en.isIntersecting) { leaving = false; return; }
-        if (en.intersectionRatio > 0.55 && shownT === 0 && !flyOn && !leaving) { shownT = 1; SPECKS.forEach(function (l) { l.forEach(function (q) { q.fu = 1; }); }); revealWords(); }
+        if ((en.intersectionRect.height > 0.55 * Math.min(en.boundingClientRect.height, (en.rootBounds ? en.rootBounds.height : window.innerHeight))) && shownT === 0 && !flyOn && !leaving) { shownT = 1;   /* 6 Dec: judged by the screen it fills, not by its own height (a phone on its side never reached 55%) */ SPECKS.forEach(function (l) { l.forEach(function (q) { q.fu = 1; }); }); revealWords(); }
       });
     }, { threshold: [0, 0.55, 0.8] }).observe(sec);
   }
@@ -9800,7 +9802,7 @@ Lord you are Holy, Holy, Holy</p>
     var dt = Math.min(0.05, (now - last) / 1000); last = now; t += dt;
     var reduce = reduceQ.matches;
     shownA += (shownT - shownA) * (1 - Math.exp(-dt * (shownT ? inK : fadeK)));
-    outA += (outT - outA) * (1 - Math.exp(-dt * (outT ? outK : 2.2)));
+    outA += (outT - outA) * (1 - Math.exp(-dt * (outT ? outK : outK0)));
     window.__dvCalOut = outA;
     var r0 = sec.getBoundingClientRect();
     var near = r0.top < H && r0.bottom > 0;
@@ -9944,7 +9946,7 @@ Lord you are Holy, Holy, Holy</p>
   /* reached by an ordinary scroll (a scrollbar, a screen reader, Reduce Motion) */
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(function (es) {
-      es.forEach(function (en) { if (en.isIntersecting && en.intersectionRatio > 0.55 && shownT === 0 && !flyOn) window.__loopShowNow(); });
+      es.forEach(function (en) { if (en.isIntersecting && (en.intersectionRect.height > 0.55 * Math.min(en.boundingClientRect.height, (en.rootBounds ? en.rootBounds.height : window.innerHeight))) && shownT === 0 && !flyOn) window.__loopShowNow(); });
     }, { threshold: [0, 0.55] }).observe(sec);
   }
   function ease(u) { return u * u * u * (u * (u * 6 - 15) + 10); }
