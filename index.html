@@ -2142,11 +2142,12 @@
     background: var(--mc); -webkit-backdrop-filter: none; backdrop-filter: none; border: 0;
     box-shadow: 0 1px 2px rgba(26,22,18,0.10), 0 18px 36px -18px rgba(26,22,18,0.38); }
   html #view-project-hall.hall-matte .hall-tile::before, html #view-project-hall.hall-matte .hall-open.has-cds .hall-open-card::before { display: none; }
+  /* more grain (Emmanuel, 6 Dec: 'add more grain to the film music conversation tiles'): full strength, denser specks and dust */
   /* fine luxurious grain on the matte cards (Emmanuel, 6 Dec: 'make the film, music etc cards fine luxurious grain'): pale film-fine specks
      over a soft dark dust, blended into the card's own colour, with a faint vellum shade from top to foot */
   html #view-project-hall.hall-matte .hall-tile::after, html #view-project-hall.hall-matte .hall-open.has-cds .hall-open-card::after {
-    content: ""; display: block; position: absolute; inset: 0; pointer-events: none; border-radius: inherit; animation: none; filter: none; opacity: .8; mix-blend-mode: soft-light;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.35' numOctaves='3' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 .97  0 0 0 0 .92  0 0 0 1.6 -.72'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E") 0 0 / 180px 180px, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='d'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1.3 -.5'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23d)'/%3E%3C/svg%3E") 0 0 / 220px 220px, linear-gradient(180deg, rgba(255,255,255,.10), rgba(0,0,0,.14)); }
+    content: ""; display: block; position: absolute; inset: 0; pointer-events: none; border-radius: inherit; animation: none; filter: none; opacity: 1; mix-blend-mode: soft-light;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.35' numOctaves='3' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 .97  0 0 0 0 .92  0 0 0 2.4 -.95'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E") 0 0 / 180px 180px, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='d'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 2.1 -.75'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23d)'/%3E%3C/svg%3E") 0 0 / 220px 220px, linear-gradient(180deg, rgba(255,255,255,.10), rgba(0,0,0,.14)); }
   #view-project-hall.hall-matte .hall-label, #view-project-hall.hall-matte .hall-open-label { color: rgba(255,255,255,0.94); }
   /* A card carried into the top half (24 Nov) */
   .hall-open { position: fixed; inset: 0; z-index: 2; pointer-events: none; visibility: hidden; }
@@ -2378,9 +2379,11 @@
       grid-template-columns: minmax(0, 1fr) var(--tw); column-gap: 40px; }
     #view-project-hall .hall-ball { width: min(100%, 72cqh, 360px); max-width: none; justify-self: center; margin: 0; }
     #view-project-hall .hall-tile { left: 0; }
-    /* wider (Emmanuel, 6 Dec: 'make the tile wider on the desktop view'): a broader 4 : 5 card about as tall as before */
-    #view-project-hall .hall-stage { --tw: min(36vw, 36vh, 420px); height: calc(var(--tw) * 1.25 + 56px); }
-    #view-project-hall .hall-tile { aspect-ratio: 4 / 5; }
+    /* wider (Emmanuel, 6 Dec: 'make the tile wider on the desktop view', then 'make the card tiles wider … on the desktop view'):
+       square cards, as wide as they are tall, with more room for the pair */
+    #view-project-hall .hall-stage { --tw: min(44vw, 44vh, 520px); max-width: 1040px; height: calc(var(--tw) + 56px); }
+    #view-project-hall .hall-tile { aspect-ratio: 1 / 1; }
+    #view-project-hall .hall-in { max-width: 1080px; }   /* room for the ball beside the bigger card (the page was held to 760px) */
   }
 
   /* The projects arrive softly (Emmanuel, 23 Nov: 'maybe it has to do with how section 2 fades in?'). Coming from
@@ -2547,8 +2550,9 @@
   /* the names under the ball open each person's journey */
   .hall-names .hall-name { position: relative; margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; letter-spacing: inherit; cursor: pointer;
     text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); -webkit-tap-highlight-color: transparent; }
-  .hall-names .hall-name::after { content: ''; position: absolute; left: -4px; right: -4px; top: 50%; height: 44px; transform: translateY(-50%); }
+  .hall-names .hall-name::after { content: ''; position: absolute; left: -4px; right: -4px; top: -2px; bottom: -2px; }   /* its own row only: a taller area reached the row above and opened the wrong person (6 Dec) */
   .hall-names .hall-name:active { opacity: .6; }
+  #view-project-hall:not(.hall-formed) .hall-name { pointer-events: none; }   /* not before they have appeared (6 Dec) */
   .hall-names .hall-name:focus-visible { outline: 1px solid currentColor; outline-offset: 3px; }
   /* 6 Dec: the finger is still down when the pop-up appears under it, and the phone began selecting its words (blue handles on 'Support');
      the same for the scrim, the month's name and the countdown, which sit under long presses too */
@@ -7751,6 +7755,7 @@ Lord you are Holy, Holy, Holy</p>
   var page = document.getElementById('jr-page'); if (!page) return;
   var back = document.getElementById('jr-back'), card = document.getElementById('jr-card'), body = document.getElementById('jr-body');
   var hall = document.getElementById('view-project-hall');
+  try { if (location.hash !== '#project') sessionStorage.removeItem('dvJr'); } catch (_) {}   /* opened anywhere but a project page: forget any journey (6 Dec) */
   var J = {
     overseer: {
       title: 'The Overseer', thread: 'Grounding', colour: '#4a1d80',
@@ -7823,23 +7828,23 @@ Lord you are Holy, Holy, Holy</p>
     if (pd && pd.add) { [].forEach.call(page.querySelectorAll('canvas.particle-diagram'), pd.add); pd.start(); }
   }
 
-  var from = null, closeT = 0, closing = false;
+  var from = null, closeT = 0, closing = false, backPending = false;
   function open(tab, name, src, instant) {
     if (!J[tab] || typeof name !== 'string' || !name || name.length > 120) return;
     if (!page.hidden) { if (page.classList.contains('on')) return; clearTimeout(closeT); page.hidden = true; }
-    fill(tab, name); from = src || document.activeElement; closing = false;
+    fill(tab, name); from = src || document.activeElement; closing = false; backPending = false;
     if (hall) hall.inert = true;   /* Tab stays inside the journey */
     try { sessionStorage.setItem('dvJr', tab + '|' + name); } catch (_) {}
     if (instant) page.classList.add('no-anim');
     page.hidden = false; page.scrollTop = 0; void page.offsetWidth; page.classList.add('on');
     if (instant) requestAnimationFrame(function () { requestAnimationFrame(function () { page.classList.remove('no-anim'); }); });
     try { if (instant) history.replaceState({ dv: 3, jr: 1 }, '', location.href); else if (!(history.state && history.state.jr)) history.pushState({ dv: 3, jr: 1 }, '', location.href); } catch (_) {}
-    setTimeout(function () { try { page.focus({ preventScroll: true }); } catch (_) {} }, 400);
+    setTimeout(function () { if (!page.classList.contains('on') || closing) return; try { page.focus({ preventScroll: true }); } catch (_) {} }, 400);   /* not if it closed in the meantime (6 Dec) */
   }
   function close(fromPop) {
     if (page.hidden || closing) return;
-    if (!fromPop && history.state && history.state.jr) { history.back(); return; }   /* our own ‹: let the browser step back */
-    closing = true;
+    if (!fromPop && history.state && history.state.jr) { if (backPending) return; backPending = true; history.back(); return; }   /* our own ‹: let the browser step back (once: a double tap or a held Escape used to step back twice, 6 Dec) */
+    backPending = false; closing = true;
     page.classList.remove('on');
     if (hall) hall.inert = !hall.classList.contains('active');
     try { sessionStorage.removeItem('dvJr'); } catch (_) {}
@@ -7888,7 +7893,9 @@ Lord you are Holy, Holy, Holy</p>
     var v = null; try { v = sessionStorage.getItem('dvJr'); } catch (_) {}
     if (!v) return;
     var i = v.indexOf('|'), tab = i > 0 ? v.slice(0, i) : '', name = i > 0 ? v.slice(i + 1) : '';
-    if (!/^[a-z0-9-]{1,40}$/.test(tab) || !J[tab] || !hall || !hall.classList.contains('active')) { try { sessionStorage.removeItem('dvJr'); } catch (_) {} return; }
+    var cur = null; try { cur = sessionStorage.getItem('dvHall'); } catch (_) {}
+    var listed = [].some.call(document.querySelectorAll('#hall-names li'), function (li) { return li.textContent.trim() === name; });
+    if (!/^[a-z0-9-]{1,40}$/.test(tab) || !J[tab] || tab !== cur || !listed || !hall || !hall.classList.contains('active')) { try { sessionStorage.removeItem('dvJr'); } catch (_) {} return; }   /* only that project's own names (6 Dec) */
     open(tab, name, null, true);
   };
 })();
