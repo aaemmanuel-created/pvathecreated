@@ -2511,6 +2511,33 @@
   .cal-pop[hidden] { display: none; }
   /* 6 Dec: while one of these pages fades out it lets touches through and its keys go quiet (it used to swallow a swipe or tap for half a second) */
   .air-page:not(.on), .lp-page:not(.on) { pointer-events: none; }
+
+  /* ---- Journeys (Emmanuel, 6 Dec: 'recreate the journey look so that each individual working on the project can know what they
+     need to focus on'). The page wears the TF: Air Support page's look (air-page / air-pg-* classes); these are its own parts. */
+  .jr-page { --pg: #4a1d80; }
+  .jr-page .air-pg-h { font-size: 36px; line-height: 1.1; text-wrap: balance; }
+  .jr-role { margin: 0 0 8px; font: 400 20px/1.35 'Helvetica Neue', Helvetica, Arial, sans-serif; color: var(--pg); text-wrap: pretty; }
+  .jr-role + .jr-role { font-weight: 300; font-size: 17px; color: rgba(26,22,18,0.72); }
+  .jr-sec { box-sizing: border-box; min-height: calc(100svh - 76px - env(safe-area-inset-top)); padding: 0 0 calc(72px + env(safe-area-inset-bottom));
+    display: flex; flex-direction: column; justify-content: center; scroll-snap-align: start; scroll-snap-stop: always; }
+  .jr-p { margin: 0 0 12px; font: 300 20px/1.5 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #1a1612; text-wrap: pretty; }
+  .jr-p strong { font-weight: 500; color: var(--pg); }
+  .jr-part-n { margin: 0 0 8px; font: 500 11px/1.4 'Helvetica Neue', Helvetica, Arial, sans-serif; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(26,22,18,0.68); }
+  .jr-part-t { margin: 0 0 24px; font: 300 36px/1.1 'Helvetica Neue', Helvetica, Arial, sans-serif; color: var(--pg); text-wrap: balance; }
+  .jr-dia { width: min(300px, 76vw); aspect-ratio: 14 / 9; margin: 0 0 24px; color: #1a1612; }
+  .jr-dia.gold { color: #a07818; }
+  .jr-dia canvas { display: block; width: 100%; height: 100%; }
+  .jr-moment { margin: 0 0 12px; font: 500 11px/1.4 'Helvetica Neue', Helvetica, Arial, sans-serif; letter-spacing: 0.14em; text-transform: uppercase; color: var(--pg); }
+  .jr-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; margin: 0; }
+  .jr-grid figure { margin: 0; }
+  .jr-grid .jr-dia { width: 100%; margin: 0 0 8px; }
+  .jr-grid figcaption { font: 500 11px/1.4 'Helvetica Neue', Helvetica, Arial, sans-serif; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(26,22,18,0.68); }
+  /* the names under the ball open each person's journey */
+  .hall-names .hall-name { position: relative; margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; letter-spacing: inherit; cursor: pointer;
+    text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); -webkit-tap-highlight-color: transparent; }
+  .hall-names .hall-name::after { content: ''; position: absolute; left: -4px; right: -4px; top: 50%; height: 44px; transform: translateY(-50%); }
+  .hall-names .hall-name:active { opacity: .6; }
+  .hall-names .hall-name:focus-visible { outline: 1px solid currentColor; outline-offset: 3px; }
   /* 6 Dec: the finger is still down when the pop-up appears under it, and the phone began selecting its words (blue handles on 'Support');
      the same for the scrim, the month's name and the countdown, which sit under long presses too */
   .cal-pop, .cal-pop *, .cal-veil, .dv-cal .cal-head, .dv-cal .cal-foot, .dv-cal .cal-lines { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
@@ -2806,12 +2833,13 @@ window.__tint = function (top, bot) {
     <h2 class="hall-title" id="hall-title">Project</h2>
     <p class="hall-desc" id="hall-desc"></p>
     <div class="hall-stage">
-      <div class="hall-ball" id="hall-ball" tabindex="0" role="slider" aria-label="Swipe up or down to move between the parts of this project; tap to go back to the projects" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1" aria-valuetext="Music"></div>
+      <div class="hall-ball" id="hall-ball" tabindex="0" role="slider" aria-label="Swipe up or down to move between the parts of this project; tap to go back to the projects" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1" aria-valuetext="Music"></div>
       <ul class="hall-stack" id="hall-stack" aria-label="Parts of this project">
         <li class="hall-tile is-cur"><span class="hall-label">Music</span></li>
         <li class="hall-tile is-next"><span class="hall-label">Film</span></li>
         <li class="hall-tile is-far-d"><span class="hall-label">Conversations</span></li>
-        <li class="hall-tile is-prev"><span class="hall-label">Paintings</span></li>
+        <li class="hall-tile is-far-u"><span class="hall-label">Paintings</span></li>
+        <li class="hall-tile is-prev"><span class="hall-label">Journey</span></li>   <!-- each person's journey (Emmanuel, 6 Dec) -->
       </ul>
     </div>
     <div class="hall-people" id="hall-people" hidden>
@@ -3773,6 +3801,7 @@ Lord you are Holy, Holy, Holy</p>
       /* our own back button on a pushed step: let the browser go back, so its history stays in step */
       if (!window.__dvPop && history.state && history.state.dv) { history.back(); return; }
       const currentView = document.querySelector('.view.active');
+      if (window.__jrOpenIs && window.__jrOpenIs()) { window.__jrClose(true); return; }   /* an open journey goes first (6 Dec) */
       if (window.__cdOpenIs && window.__cdOpenIs()) { window.__cdClose(); return; }   /* an open CD goes home first */
       if (currentView && currentView.id === 'view-project-hall' && window.__hallOpenIs && window.__hallOpenIs()) { window.__hallClose(); return; }   /* an open card goes home first */
 
@@ -3844,7 +3873,7 @@ Lord you are Holy, Holy, Holy</p>
     if (hallTab && !/^[a-z0-9-]{1,40}$/.test(hallTab)) hallTab = null;   /* only ever a project's simple key */
     const clearHash = () => { try { history.replaceState(null, '', location.pathname + location.search); } catch (_) {} };
     if (hash === '#project' && hallTab && getAuthedTabs().indexOf(hallTab) >= 0) {   /* that project's password was given in this tab */
-      const reopen = () => { if (window.__fillHall) window.__fillHall(hallTab); showView('view-project-hall'); document.getElementById('view-project-hall').classList.add('hall-on'); setTimeout(() => { if (window.__hallRestore) window.__hallRestore(); requestAnimationFrame(() => requestAnimationFrame(() => { if (window.__bootDone) window.__bootDone(); })); }, 0); };   /* 27 Nov: and the Music card / song page that was open */
+      const reopen = () => { if (window.__fillHall) window.__fillHall(hallTab); showView('view-project-hall'); document.getElementById('view-project-hall').classList.add('hall-on'); setTimeout(() => { if (window.__hallRestore) window.__hallRestore(); if (window.__jrRestore) window.__jrRestore(); requestAnimationFrame(() => requestAnimationFrame(() => { if (window.__bootDone) window.__bootDone(); })); }, 0); };   /* 27 Nov: and the Music card / song page that was open */
       if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', reopen); else setTimeout(reopen, 0);
       return;
     }
@@ -3992,7 +4021,7 @@ Lord you are Holy, Holy, Holy</p>
     for(var i=0;i<pts.length;i++) ps.push({hx:pts[i][0], hy:pts[i][1], p1:Math.random()*6.2832, p2:Math.random()*6.2832, p3:Math.random()*6.2832, f1:0.5+Math.random()*0.9, f2:0.5+Math.random()*0.9, f3:0.6+Math.random()*1.0, amp:1.1+Math.random()*2.1, rad:0.55+Math.random()*0.65, base:0.4+Math.random()*0.5});
     var d={c:c, ctx:c.getContext('2d'), ps:ps, color:'#0c0a08', scale:1, ox:0, oy:0, dscale:1, ready:false};
     ds.push(d); measure(d);
-    if(window.ResizeObserver){ try{ new ResizeObserver(function(){ measure(d); }).observe(c); }catch(e){} }
+    if(window.ResizeObserver){ try{ new ResizeObserver(function(){ requestAnimationFrame(function(){ measure(d); }); }).observe(c); }catch(e){} }   /* a frame later: resizing the canvas inside the observer looped (6 Dec) */
   }
   function measure(d){
     var r=d.c.getBoundingClientRect();
@@ -4026,7 +4055,9 @@ Lord you are Holy, Holy, Holy</p>
     var ov=document.querySelector('.project-view.active');
     if(ov) start();
   }
-  window.particleDiagrams={start:start, stop:stop};
+  window.particleDiagrams={start:start, stop:stop,
+    add:function(c){ if(c && !c.__pd){ c.__pd=1; setup(c); } },                      /* the journey page adds its own (6 Dec) */
+    prune:function(){ ds=ds.filter(function(d){ return d.c.isConnected; }); } };       /* … and lets them go when it closes */
   if(document.readyState!=='loading') init(); else document.addEventListener('DOMContentLoaded', init);
 })();
 </script>
@@ -4054,7 +4085,7 @@ Lord you are Holy, Holy, Holy</p>
     }
     var d={c:c, ctx:c.getContext('2d'), ps:ps, off:off, link:link};
     nodes.push(d); measure(d);
-    if(window.ResizeObserver){ try{ new ResizeObserver(function(){ measure(d); }).observe(c); }catch(e){} }
+    if(window.ResizeObserver){ try{ new ResizeObserver(function(){ requestAnimationFrame(function(){ measure(d); }); }).observe(c); }catch(e){} }   /* a frame later: resizing the canvas inside the observer looped (6 Dec) */
   }
   function measure(d){
     var r=d.c.getBoundingClientRect();
@@ -6418,7 +6449,10 @@ Lord you are Holy, Holy, Holy</p>
     (MORE[tab] || []).forEach(function (n) { if (!seen[n]) { seen[n] = 1; names.push(n); } });
     if (ORDER[tab]) names = ORDER[tab].slice();
     list.textContent = '';
-    names.forEach(function (n, k) { var li = document.createElement('li'); li.textContent = n; li.style.setProperty('--d', (1.3 + k * 0.28).toFixed(2) + 's'); list.appendChild(li); });
+    names.forEach(function (n, k) { var li = document.createElement('li');
+      if (window.__jrHas && window.__jrHas(tab)) { var nb = document.createElement('button'); nb.type = 'button'; nb.className = 'hall-name'; nb.textContent = n; nb.setAttribute('aria-label', n + ': open the journey');
+        nb.addEventListener('click', function (e) { e.stopPropagation(); window.__jrOpen(tab, n, nb); }); li.appendChild(nb); }   /* each name opens that person's journey (6 Dec) */
+      else li.textContent = n; li.style.setProperty('--d', (1.3 + k * 0.28).toFixed(2) + 's'); list.appendChild(li); });
     window.__hallCardsIn = names.length ? 1.4 + (names.length - 1) * 0.28 + 1.0 : 1.6;   /* the card and the tag slide in once the names are there (Emmanuel, 1 Dec) */
     hall.style.setProperty('--cards-in', window.__hallCardsIn.toFixed(2) + 's');
     hallGo(0, true);
@@ -6765,7 +6799,8 @@ Lord you are Holy, Holy, Holy</p>
     var r = tile.getBoundingClientRect(), name = tile.textContent.trim(), kind = name.toLowerCase();
     openFrom = tile; openBusy = true;
     oLabel.textContent = name;
-    if (kind === 'music') { buildCDs(oCDs); openLayer.classList.add('has-cds'); } else { oCDs.textContent = ''; openLayer.classList.remove('has-cds'); }
+    if (kind === 'music') { buildCDs(oCDs); openLayer.classList.add('has-cds'); }
+    else if (kind === 'journey' && window.__jrList && window.__jrList(oCDs, oInfo)) { openLayer.classList.add('has-cds'); }   /* the names, each opening its journey (6 Dec) */ else { oCDs.textContent = ''; openLayer.classList.remove('has-cds'); }
     openLayer.classList.add('on'); openLayer.setAttribute('aria-hidden', 'false');
     oCard.style.transition = 'none'; place(r); oCard.getBoundingClientRect();
     tile.style.visibility = 'hidden'; hall.classList.add('hall-opened');
@@ -6824,6 +6859,12 @@ Lord you are Holy, Holy, Holy</p>
   <button class="air-pg-back" id="air-pg-back" type="button" aria-label="Back to the calendar">&#8249;</button>
   <div class="air-pg-card" id="air-pg-card"></div>
   <div class="air-pg-body" id="air-pg-body"></div>
+</section>
+<!-- Journeys (Emmanuel, 6 Dec): one page per person, opened from their name on a project page or from its Journey card -->
+<section class="air-page jr-page" id="jr-page" role="dialog" aria-modal="true" aria-labelledby="jr-h" tabindex="-1" hidden>
+  <button class="air-pg-back" id="jr-back" type="button" aria-label="Back to the project">&#8249;</button>
+  <div class="air-pg-card" id="jr-card"></div>
+  <div class="air-pg-body" id="jr-body"></div>
 </section>
 <!-- TF: LOOP, opened from its circles (Emmanuel, 1 Dec): a particle ball → figures in a wide room with incense rising →
      the four plans of the warehouse (Emmanuel's drawings, loop-plans/). One swipe per step. -->
@@ -7688,6 +7729,146 @@ Lord you are Holy, Holy, Holy</p>
     if (s0 === null || at !== 'loop' || location.hash) return;
     setTimeout(function () { open(true, parseInt(s0, 10) || 0); }, 0);
   })();
+})();
+</script>
+<script>
+/* Journeys (Emmanuel, 6 Dec: 'recreate the journey look so that each individual working on the project can know what they need to
+   focus on'). Plan: thecreated-docs/Journey-Plan.md. Every word below is moved from the old journey page (#view-project-overseer),
+   word for word; nothing is written here that Emmanuel did not write. Text between *stars* is shown in the project's colour. */
+(function () {
+  var page = document.getElementById('jr-page'); if (!page) return;
+  var back = document.getElementById('jr-back'), card = document.getElementById('jr-card'), body = document.getElementById('jr-body');
+  var hall = document.getElementById('view-project-hall');
+  var J = {
+    overseer: {
+      title: 'The Overseer', thread: 'Grounding', colour: '#4a1d80',
+      story: ['This seed is called *THE OVERSEER*.', 'It is a revelation of *God as sovereign over our souls*.',
+        'It is also a study of *Psalm 24:3-4, Psalm 55:22, Psalm 135:1-3, Ezekiel 18:4, Acts 2:25-28*.',
+        "*THE OVERSEER* is broken up into *5 parts*, it's not just one song:",
+        "1. *The Overseer's Interlude*", '2. *The Overseer*', '3. *Right Here (Behold)*', '4. *Instruction*', '5. *Abba Figure*'],
+      elements: [['gather', 'gathering'], ['atmosphereHarness', 'atmosphere harnessing'], ['transitionLine', 'transition'], ['rings', 'fire', 1], ['harness', 'harness'], ['guide', 'guide']],
+      parts: [
+        { n: 'part 1', t: "The Overseer's Interlude", lines: ['This is contemplation and yearning for the Lord.'] },
+        { n: 'part 2', t: 'The Overseer', moments: [
+          ['gather', 'gathering', ['We start the session with Worship, Prayer and Offer up incense to Our Father.', 'You are to pray, worship and offer up incense with the rest of us.', 'This prayer and worship will be recorded.']],
+          ['transitionLine', 'transition', ['the padded siren gets louder introducing the atmosphere we are in.', 'prayer and worship continues.']],
+          ['atmosphereHarness', 'atmosphere harnessing', ['our worship and prayer becomes the stitching that frames the song.']],
+          ['rings', 'fire', ['then the scripture is spoken.'], 1],
+          ['harness', 'harness', ['then the praise vocal harness frames the worship.']],
+          ['guide', 'guide', ['then the vocal solos guide the adoration.']],
+          ['harness', 'harness', ['we end with the praise vocal harness.']]] },
+        { n: 'part 3', t: 'Right Here (Behold)' },
+        { n: 'part 4', t: 'Instruction', lines: ['3 women relay what God says from *Ezekiel 18:4-9*.'] },
+        { n: 'part 5', t: 'Abba Figure' }],
+      people: {
+        'Simon Kobina "Korby" Nyamekye Imbrah': {
+          role: ['Simon, your primary role is producer on this seed.', 'Please understand you are not limited to this role.'],
+          read: { intro: 'Simon, you need to read:',
+            refs: [['Psalm 24:3-4', 'Who may ascend to Yahweh’s hill? Who may stand in his holy place? He who has clean hands and a pure heart; who has not lifted up his soul to falsehood, and has not sworn deceitfully.'],
+              ['Psalm 55:22', 'Cast your burden on Yahweh and he will sustain you. He will never allow the righteous to be moved.'],
+              ['Psalm 135:1-3', 'Praise Yah! Praise Yahweh’s name! Praise him, you servants of Yahweh, you who stand in Yahweh’s house, in the courts of our God’s house. Praise Yah, for Yahweh is good. Sing praises to his name, for that is pleasant.'],
+              ['Ezekiel 18:4', 'Behold, all souls are mine; as the soul of the father, so also the soul of the son is mine. The soul who sins, he shall die.'],
+              ['Acts 2:25-28', 'For David says concerning him, ‘I saw the Lord always before my face, for he is on my right hand, that I should not be moved. Therefore my heart was glad, and my tongue rejoiced. Moreover my flesh also will dwell in hope; because you will not leave my soul in Hades, neither will you allow your Holy One to see decay. You made known to me the ways of life. You will make me full of gladness with your presence.’']],
+            after: ['When you are done, read it again.', 'And read it again.', 'Now ask yourself, what do you see visually?'] } },
+        'Marika "Marika" Bastien': {},
+        'Dean "Deano" Dobson': {}
+      }
+    }
+  };
+  var CREDIT = 'Scripture from the World English Bible (public domain).';
+  function esc(t) { return String(t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function para(t) { var e = el('p', 'jr-p'); e.innerHTML = esc(t).replace(/\*(.+?)\*/g, '<strong>$1</strong>'); return e; }   /* escaped first; only the stars become emphasis */
+  function dia(shape, gold) { var d = el('div', 'jr-dia' + (gold ? ' gold' : '')), c = el('canvas', 'particle-diagram'); c.setAttribute('data-shape', shape); c.setAttribute('aria-hidden', 'true'); d.appendChild(c); return d; }
+  function sec(lab) { var s0 = el('section', 'jr-sec'); if (lab) s0.appendChild(el('p', 'air-pg-lab', lab)); return s0; }
+
+  function fill(tab, name) {
+    var P = J[tab], who = P.people[name] || null;
+    page.style.setProperty('--pg', P.colour);
+    card.textContent = ''; body.textContent = '';
+    card.appendChild(el('p', 'air-pg-when', P.title + ' · ' + P.thread));
+    var h = el('h2', 'air-pg-h', name); h.id = 'jr-h'; card.appendChild(h);
+    if (who && who.role) { var rs = el('div', 'air-pg-sec'); rs.appendChild(el('p', 'air-pg-lab', 'Your role')); who.role.forEach(function (t) { rs.appendChild(el('p', 'jr-role', t)); }); card.appendChild(rs); }
+    else card.appendChild(el('p', 'air-pg-time', 'Your part is coming.'));
+    if (who && who.read) {   /* what to read: the instruction, then each passage on its own screen, then what to do with it */
+      var r0 = sec('Read'); r0.appendChild(para(who.read.intro)); who.read.refs.forEach(function (v) { r0.appendChild(para('*' + v[0] + '*')); }); body.appendChild(r0);
+      var vl = el('ul', 'air-pg-verses');
+      who.read.refs.forEach(function (v) { var li = el('li'), vb = el('div', 'air-pg-v'); vb.appendChild(el('cite', null, v[0])); vb.appendChild(el('q', null, v[1])); li.appendChild(vb); vl.appendChild(li); });
+      body.appendChild(vl);
+      var r1 = sec(); who.read.after.forEach(function (t) { r1.appendChild(para(t)); }); body.appendChild(r1);
+    }
+    var st = sec('The seed'); P.story.forEach(function (t) { st.appendChild(para(t)); }); body.appendChild(st);
+    var es = sec('The song'); es.appendChild(el('p', 'jr-part-t', 'The Elements'));
+    var g = el('div', 'jr-grid'); P.elements.forEach(function (x) { var f = el('figure'); f.appendChild(dia(x[0], x[2])); f.appendChild(el('figcaption', null, x[1])); g.appendChild(f); });
+    es.appendChild(g); body.appendChild(es);
+    P.parts.forEach(function (pt) {
+      var ps = sec(); ps.appendChild(el('p', 'jr-part-n', pt.n)); ps.appendChild(el('p', 'jr-part-t', pt.t));
+      (pt.lines || []).forEach(function (t) { ps.appendChild(para(t)); }); body.appendChild(ps);
+      (pt.moments || []).forEach(function (m) { var ms = sec(); ms.appendChild(dia(m[0], m[3])); ms.appendChild(el('p', 'jr-moment', m[1])); m[2].forEach(function (t) { ms.appendChild(para(t)); }); body.appendChild(ms); });
+    });
+    if (who && who.read) body.appendChild(el('p', 'air-pg-credit', CREDIT));
+    var pd = window.particleDiagrams;
+    if (pd && pd.add) { [].forEach.call(page.querySelectorAll('canvas.particle-diagram'), pd.add); pd.start(); }
+  }
+
+  var from = null, closeT = 0, closing = false;
+  function open(tab, name, src, instant) {
+    if (!J[tab] || typeof name !== 'string' || !name || name.length > 120) return;
+    if (!page.hidden) { if (page.classList.contains('on')) return; clearTimeout(closeT); page.hidden = true; }
+    fill(tab, name); from = src || document.activeElement; closing = false;
+    if (hall) hall.inert = true;   /* Tab stays inside the journey */
+    try { sessionStorage.setItem('dvJr', tab + '|' + name); } catch (_) {}
+    if (instant) page.classList.add('no-anim');
+    page.hidden = false; page.scrollTop = 0; void page.offsetWidth; page.classList.add('on');
+    if (instant) requestAnimationFrame(function () { requestAnimationFrame(function () { page.classList.remove('no-anim'); }); });
+    try { if (instant) history.replaceState({ dv: 3, jr: 1 }, '', location.href); else if (!(history.state && history.state.jr)) history.pushState({ dv: 3, jr: 1 }, '', location.href); } catch (_) {}
+    setTimeout(function () { try { page.focus({ preventScroll: true }); } catch (_) {} }, 400);
+  }
+  function close(fromPop) {
+    if (page.hidden || closing) return;
+    if (!fromPop && history.state && history.state.jr) { history.back(); return; }   /* our own ‹: let the browser step back */
+    closing = true;
+    page.classList.remove('on');
+    if (hall) hall.inert = !hall.classList.contains('active');
+    try { sessionStorage.removeItem('dvJr'); } catch (_) {}
+    clearTimeout(closeT); closeT = setTimeout(function () { page.hidden = true; card.textContent = ''; body.textContent = ''; closing = false; if (window.particleDiagrams && window.particleDiagrams.prune) window.particleDiagrams.prune(); }, 520);
+    if (from && from.focus && from.isConnected) { try { from.focus({ preventScroll: true }); } catch (_) {} } from = null;
+  }
+  back.addEventListener('click', function () { close(false); });
+  window.addEventListener('keydown', function (e) {   /* while it is open the keys belong to it */
+    if (page.hidden || !page.classList.contains('on')) return;
+    e.stopImmediatePropagation();
+    if (e.key === 'Escape') { e.preventDefault(); close(false); }
+  }, true);
+
+  window.__jrHas = function (tab) { return !!J[tab]; };
+  window.__jrOpen = function (tab, name, src) { open(tab, name, src, false); };
+  window.__jrOpenIs = function () { return !page.hidden && !closing; };
+  window.__jrClose = function (fromPop) { close(fromPop); };
+  /* the Journey card: the project's names, each opening its journey (the same list as the Music card's songs) */
+  window.__jrList = function (target, info) {
+    var tab = null; try { tab = sessionStorage.getItem('dvHall'); } catch (_) {}
+    if (!J[tab]) return false;
+    var names = [].map.call(document.querySelectorAll('#hall-names li'), function (li) { return li.textContent.trim(); }).filter(Boolean);
+    if (!names.length) names = Object.keys(J[tab].people);
+    target.textContent = ''; target.classList.remove('has-pick');
+    if (info) { info.classList.remove('on'); info.innerHTML = '<p class="cdx-hint">Tap your name</p>'; }
+    names.forEach(function (n, i) {
+      var li = el('li', 'cdx'), b = el('button', 'cdx-label'); li.style.setProperty('--d', (0.07 * i + 0.05).toFixed(2) + 's');
+      b.type = 'button'; b.appendChild(el('span', 'cdx-name', n)); b.setAttribute('aria-label', n + ': open the journey');
+      b.addEventListener('click', function (e) { e.stopPropagation(); open(tab, n, b, false); });
+      li.appendChild(b); target.appendChild(li);
+    });
+    return true;
+  };
+  /* a refresh on a journey reopens it, on top of the project page (and its Journey card, if that was open) */
+  window.__jrRestore = function () {
+    var v = null; try { v = sessionStorage.getItem('dvJr'); } catch (_) {}
+    if (!v) return;
+    var i = v.indexOf('|'), tab = i > 0 ? v.slice(0, i) : '', name = i > 0 ? v.slice(i + 1) : '';
+    if (!/^[a-z0-9-]{1,40}$/.test(tab) || !J[tab] || !hall || !hall.classList.contains('active')) { try { sessionStorage.removeItem('dvJr'); } catch (_) {} return; }
+    open(tab, name, null, true);
+  };
 })();
 </script>
 </body>
